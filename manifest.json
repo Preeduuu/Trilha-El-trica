@@ -1,20 +1,23 @@
 {
-  "name": "EE LAB // 2030",
-  "short_name": "EE Lab 2030",
+  "name": "VoltTrilha",
+  "short_name": "VoltTrilha",
+  "description": "Trilha prática de Engenharia Elétrica (nível MIT/Stanford + Normas e Economia).",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0F766E",
   "theme_color": "#0F766E",
   "icons": [
     {
-      "src": "icon.jpg",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png"
     },
     {
-      "src": "icon.jpg",
+      "src": "icon.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

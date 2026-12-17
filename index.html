@@ -1,1907 +1,884 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0F766E">
-
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eng. Elétrica 2030 — Roadmap &amp; SRS</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
-          colors: {
-            brand: { DEFAULT: '#0F766E', hover: '#0D9488', light: '#CCFBF1' }
-          }
-        }
-      }
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VoltTrilha</title>
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      width: 100%;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 15px;
-      -webkit-font-smoothing: antialiased;
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-soft: #ccfbf1;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --danger: #ef4444;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --node-shadow: 0 6px 0 #0d5c56;
     }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #131c31;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #14b8a6;
+      --primary-light: #2dd4bf;
+      --primary-soft: #134e4a;
+      --amber: #fbbf24;
+      --amber-soft: #451a03;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --node-shadow: 0 6px 0 #0f766e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: #F8FAFC;
-      color: #0F172A;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
     }
-    html.dark body {
-      background-color: #0B1120;
-      color: #F1F5F9;
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      display: flex; align-items: center; justify-content: center; color: #fde047; font-size: 16px;
+    }
+    .stats-row { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+    .pill {
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 4px 9px; border-radius: 999px; display: flex; align-items: center; gap: 4px;
+    }
+    .icon-btn {
+      background: none; border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 5px 8px; cursor: pointer; font-size: 14px;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-title { font-size: 15px; font-weight: 800; margin: 0 0 8px 0; display: flex; justify-content: space-between; align-items: center; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .progress-bar {
+      height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 6px;
+    }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); transition: width 0.25s ease; }
 
-    .surface-card {
-      background-color: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    /* Pomodoro */
+    .pomo-display { font-size: 38px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 10px; }
+    .btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 12px;
+      padding: 9px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
-    html.dark .surface-card {
-      background-color: #111827;
-      border-color: #1F2937;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-    }
+    .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn.amber { background: var(--amber); color: #111827; }
+    .btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
-    .clean-check {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
-      min-width: 22px;
-      border-radius: 7px;
-      border: 1.5px solid #CBD5E1;
-      background-color: #FFFFFF;
-      cursor: pointer;
-      display: grid;
-      place-content: center;
-      transition: all 0.15s ease;
-    }
-    html.dark .clean-check {
-      border-color: #475569;
-      background-color: #0F172A;
-    }
-    .clean-check:checked {
-      background-color: #0F766E;
-      border-color: #0F766E;
-    }
-    .clean-check:checked::before {
-      content: '';
-      width: 6px;
-      height: 11px;
-      border: solid #FFFFFF;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg) translate(-1px, -1px);
-    }
-    .clean-check:disabled { opacity: 0.4; cursor: not-allowed; }
+    /* Heatmap */
+    .heatmap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+    .hm-col { display: flex; flex-direction: column; gap: 4px; }
+    .hm-cell { aspect-ratio: 1; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); }
+    .hm-1 { background: #99f6e4; border-color: #5eead4; }
+    .hm-2 { background: #2dd4bf; border-color: #14b8a6; }
+    .hm-3 { background: #0f766e; border-color: #0d5c56; }
 
-    .drawer-panel {
-      transform: translateX(100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Trilha Visual (Winding Path) */
+    .phase-banner {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff; border-radius: 16px; padding: 14px 16px; margin: 18px 0 14px;
+      box-shadow: 0 5px 0 #115e59;
     }
-    .drawer-panel.open { transform: translateX(0); }
-
-    .view-fade { animation: viewFade 0.18s ease-out; }
-    @keyframes viewFade {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .phase-banner h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .phase-banner p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+    .path-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 8px 0 16px; }
+    .node-row { display: flex; flex-direction: column; align-items: center; width: 100%; position: relative; }
+    .node-btn {
+      width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--card);
+      background: var(--primary); color: #fff; font-weight: 900; font-size: 20px;
+      cursor: pointer; box-shadow: var(--node-shadow);
+      display: flex; align-items: center; justify-content: center; transition: transform 0.1s;
     }
+    .node-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0d5c56; }
+    .node-btn.done { background: #10b981; box-shadow: 0 6px 0 #047857; }
+    .node-btn.srs-due { background: var(--amber); color: #111827; box-shadow: 0 6px 0 #b45309; }
+    .node-label { font-size: 12px; font-weight: 700; text-align: center; margin-top: 6px; max-width: 190px; }
+    .node-sub { font-size: 11px; color: var(--muted); }
+    .offset-l { transform: translateX(-52px); }
+    .offset-r { transform: translateX(52px); }
 
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    /* Filters & Accordion */
+    .filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      white-space: nowrap; cursor: pointer;
     }
-    .pop-in { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
-
-    @keyframes softPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.72; transform: scale(1.06); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .accordion-header {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between;
+      align-items: center; font-weight: 800; font-size: 14px; color: var(--text); cursor: pointer;
+      margin-bottom: 6px;
     }
-    .badge-pulse { animation: softPulse 1.8s ease-in-out infinite; }
+    .topic-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-bottom: 8px;
+    }
+    .topic-top { display: flex; align-items: flex-start; gap: 8px; justify-content: space-between; }
+    .topic-title { font-size: 13px; font-weight: 700; flex: 1; }
+    .badge { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
+    .badge.prio { background: #fee2e2; color: #b91c1c; }
+    .prereq-tip { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .topic-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; flex-wrap: wrap; gap: 6px; }
+    .q-btns { display: flex; gap: 4px; align-items: center; }
 
-    input[type=range] { accent-color: #0F766E; }
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 68px; z-index: 50;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-ico { font-size: 19px; }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
-    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+    /* Modal / Drawer */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 60;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .drawer {
+      background: var(--card); width: 100%; max-width: 680px; max-height: 86vh;
+      border-radius: 20px 20px 0 0; padding: 16px; overflow-y: auto;
+    }
+    textarea, input[type="text"], input[type="url"] {
+      width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-family: inherit; font-size: 13px; margin-top: 6px;
+    }
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; z-index: 100;
+    }
   </style>
 </head>
-<body class="min-h-screen">
-
-  <!-- TOP HEADER -->
-  <header class="sticky top-0 z-30 h-14 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3.5 sm:px-5 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-8 h-8 rounded-lg bg-teal-700 text-white flex items-center justify-center shrink-0">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-        </svg>
-      </div>
-      <div class="min-w-0">
-        <div class="font-semibold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white truncate">Eng. Elétrica 2030</div>
-      </div>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <span>VoltTrilha</span>
     </div>
-
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <!-- XP Pill -->
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 text-xs font-semibold tabular-nums" title="Experiência acumulada">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span id="hdr-xp">0 XP</span>
-      </div>
-
-      <!-- Streak Pill -->
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums" title="Dias seguidos estudando">
-        <span class="w-2 h-2 rounded-full bg-teal-600"></span>
-        <span id="hdr-streak">0d</span>
-      </div>
-
-      <!-- Theme Toggle -->
-      <button onclick="toggleTheme()" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" aria-label="Alternar tema">
-        <svg id="theme-icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <svg id="theme-icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-        </svg>
-      </button>
+    <div class="stats-row">
+      <div class="pill" title="Sequência">🔥 <span id="stat-streak">0</span></div>
+      <div class="pill" title="XP Total">⭐ <span id="stat-xp">0</span></div>
+      <button class="icon-btn" onclick="toggleTheme()" title="Alternar tema">🌓</button>
     </div>
   </header>
 
-  <div class="flex min-h-[calc(100vh-3.5rem)] w-full">
-    <!-- DESKTOP SIDEBAR -->
-    <aside class="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:top-14 lg:bottom-0 bg-white dark:bg-[#111827] border-r border-slate-200 dark:border-slate-800 p-4 justify-between">
-      <nav class="space-y-1">
-        <button id="nav-hoje-d" onclick="switchTab('hoje')" class="w-full min-h-[42px] flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-            Hoje
-          </span>
-        </button>
-        <button id="nav-arvore-d" onclick="switchTab('arvore')" class="w-full min-h-[42px] flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5V12m0 0l-4.5 5m4.5-5l4.5 5"/></svg>
-            Árvore
-          </span>
-        </button>
-        <button id="nav-trilha-d" onclick="switchTab('trilha')" class="w-full min-h-[42px] flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h4"/></svg>
-            Trilha (167)
-          </span>
-        </button>
-        <button id="nav-revisoes-d" onclick="switchTab('revisoes')" class="w-full min-h-[42px] flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-            Revisões
-          </span>
-          <span id="badge-rev-d" class="hidden badge-pulse px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-semibold tabular-nums">0</span>
-        </button>
-        <button id="nav-lab-d" onclick="switchTab('lab')" class="w-full min-h-[42px] flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-            Lab
-          </span>
-        </button>
-      </nav>
-
-      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-        <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+  <main class="container">
+    <!-- ABA HOJE -->
+    <section id="tab-hoje">
+      <div class="card">
+        <div class="card-title">
           <span>Progresso Geral</span>
-          <span id="side-pct" class="text-teal-700 dark:text-teal-400 font-semibold tabular-nums">0%</span>
+          <span class="muted" id="overall-pct">0%</span>
         </div>
-        <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-          <div id="side-bar" class="h-full bg-teal-700 rounded-full transition-all duration-500" style="width:0%"></div>
+        <div class="progress-bar"><div class="progress-fill" id="overall-bar" style="width:0%"></div></div>
+        <div class="muted" style="margin-top:8px;" id="eta-text">Previsão: resolva questões para calcular o ritmo.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>⏱️ Pomodoro</span>
+          <span class="muted" id="pomo-mode">Foco (25m)</span>
         </div>
-        <div id="side-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 de 167 tópicos</div>
+        <div class="pomo-display" id="pomo-timer">25:00</div>
+        <div class="btn-row">
+          <button class="btn" id="pomo-toggle" onclick="togglePomo()">Iniciar</button>
+          <button class="btn secondary" onclick="resetPomo(25,'Foco (25m)')">25m</button>
+          <button class="btn secondary" onclick="resetPomo(5,'Pausa (5m)')">5m</button>
+        </div>
       </div>
-    </aside>
 
-    <!-- MAIN FLUID CONTENT -->
-    <main class="flex-1 lg:pl-60 pb-24 lg:pb-12 w-full min-w-0">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5 sm:space-y-6">
-
-        <!-- =============================================================== -->
-        <!-- ABA 1: HOJE                                                     -->
-        <!-- =============================================================== -->
-        <section id="view-hoje" class="space-y-5 view-fade">
-          <div class="space-y-1">
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Seu painel de hoje</h1>
-            <p class="text-sm text-slate-500 dark:text-slate-400">MIT, Stanford &amp; ETH Zurich — foco no próximo passo.</p>
-          </div>
-
-          <!-- 1. MISSÃO DO DIA + MODO 5 MINUTOS + TRAVEI (10 MIN) -->
-          <div class="surface-card p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
-                Missão do Dia
-              </span>
-              <span id="mission-course" class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate max-w-full"></span>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <h2 id="mission-title" class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-snug">Carregando próximo tópico...</h2>
-                <span id="mission-stuck-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-[11px] font-semibold">Travado</span>
-              </div>
-              <p id="mission-desc" class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"></p>
-            </div>
-
-            <!-- Inline Mini 5-Minute Countdown Panel (Hidden until activated) -->
-            <div id="mini5-panel" class="hidden rounded-xl bg-teal-50/70 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-xs font-semibold text-teal-800 dark:text-teal-300">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-                  Modo 5 Minutos ativo
-                </div>
-                <span id="mini5-time" class="text-lg font-bold text-teal-900 dark:text-teal-200 tabular-nums">05:00</span>
-              </div>
-              <p class="text-xs text-teal-800/80 dark:text-teal-300/90">Meta mínima para proteger seu streak hoje: resolva apenas <strong>1 questão</strong> ou revise 1 conceito deste tópico.</p>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="completeMini5()" class="flex-1 min-h-[42px] px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition-colors">
-                  +1 questão concluída
-                </button>
-                <button onclick="cancelMini5()" class="min-h-[42px] px-3.5 rounded-xl border border-teal-300 dark:border-teal-700 text-teal-800 dark:text-teal-200 text-xs font-semibold">
-                  Cancelar
-                </button>
-              </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-1">
-              <button onclick="openFocusModal()" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                Começar sessão (25 min)
-              </button>
-              <button onclick="startMini5()" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-teal-600/40 dark:border-teal-500/40 bg-teal-50/60 dark:bg-teal-900/20 hover:bg-teal-100/70 dark:hover:bg-teal-900/40 text-teal-800 dark:text-teal-300 text-sm font-semibold transition-colors">
-                Estou sem tempo hoje (1 questão / 5 min)
-              </button>
-              <button onclick="openStuckModal(suggestedTopic().id)" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-900/20 text-rose-700 dark:text-rose-400 text-sm font-medium transition-colors inline-flex items-center justify-center gap-1.5">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-                Travei (10 min)
-              </button>
-            </div>
-          </div>
-
-          <!-- 2. CONTRATO SEMANAL (BOSS SEMANAL) -->
-          <div class="surface-card p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                </div>
-                <div>
-                  <h2 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-tight">Contrato Semanal</h2>
-                  <div id="wk-deadline" class="text-xs text-slate-500 dark:text-slate-400">Meta até domingo</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                <span id="wk-seal" class="hidden px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs font-semibold">Selo Conquistado</span>
-                <button onclick="openWeeklyModal()" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline px-1.5 py-1">Ajustar meta</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="space-y-1.5">
-                <div class="flex justify-between text-xs font-medium">
-                  <span class="text-slate-600 dark:text-slate-300">Questões na semana</span>
-                  <span id="wk-q-text" class="text-slate-900 dark:text-white font-semibold tabular-nums">0 / 15</span>
-                </div>
-                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                  <div id="wk-q-bar" class="h-full bg-teal-700 rounded-full transition-all duration-500" style="width:0%"></div>
-                </div>
-              </div>
-              <div class="space-y-1.5">
-                <div class="flex justify-between text-xs font-medium">
-                  <span class="text-slate-600 dark:text-slate-300">Revisões SRS na semana</span>
-                  <span id="wk-r-text" class="text-slate-900 dark:text-white font-semibold tabular-nums">0 / 2</span>
-                </div>
-                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                  <div id="wk-r-bar" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width:0%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4 CARDS DE RESUMO -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="surface-card p-4 space-y-1">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Tópicos</div>
-              <div class="flex items-baseline gap-1">
-                <span id="kpi-done" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">0</span>
-                <span class="text-xs sm:text-sm text-slate-400">/167</span>
-              </div>
-              <div id="kpi-done-pct" class="text-xs font-medium text-teal-700 dark:text-teal-400">0% concluído</div>
-            </div>
-
-            <div class="surface-card p-4 space-y-1">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Questões</div>
-              <div class="flex items-baseline gap-1">
-                <span id="kpi-q" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">0</span>
-                <span id="kpi-q-meta" class="text-xs sm:text-sm text-slate-400">/0</span>
-              </div>
-              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-1">
-                <div id="kpi-q-bar" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width:0%"></div>
-              </div>
-            </div>
-
-            <div class="surface-card p-4 space-y-1">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Streak</div>
-              <div class="flex items-baseline justify-between gap-1">
-                <span id="kpi-streak" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">0d</span>
-                <button onclick="useShield()" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap" title="Proteger dia de hoje">
-                  <span id="kpi-shields">2</span> esc.
-                </button>
-              </div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Proteção mensal</div>
-            </div>
-
-            <button onclick="switchTab('revisoes')" class="surface-card p-4 space-y-1 text-left hover:border-teal-500 transition-colors">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Revisões</div>
-              <div class="flex items-baseline gap-1">
-                <span id="kpi-due" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">0</span>
-                <span class="text-xs sm:text-sm text-slate-400">SRS</span>
-              </div>
-              <div id="kpi-due-sub" class="text-xs font-medium text-teal-700 dark:text-teal-400">Tudo em dia</div>
-            </button>
-          </div>
-
-          <!-- 3. PREVISÃO DE QUEDA (RETENÇÃO & ENERGIA POR FASE) -->
-          <div class="surface-card p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 class="text-base font-semibold text-slate-900 dark:text-white">Progresso &amp; Retenção por Fase</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">A barra de retenção cai quando revisões SRS atrasam.</p>
-              </div>
-              <span class="text-xs font-medium text-slate-400">6 blocos</span>
-            </div>
-            <div id="phases-progress" class="space-y-4"></div>
-          </div>
-        </section>
-
-        <!-- =============================================================== -->
-        <!-- ABA 2: ÁRVORE DE PRÉ-REQUISITOS                                 -->
-        <!-- =============================================================== -->
-        <section id="view-arvore" class="hidden space-y-5 view-fade">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Árvore de Pré-requisitos</h1>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Conclua ≥ 60% de cada pré-requisito para desbloquear a próxima cadeira.</p>
-            </div>
-            <button onclick="toggleFreeMode()" class="min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium inline-flex items-center justify-between sm:justify-center gap-3 shrink-0 transition-colors">
-              <span>Modo Livre</span>
-              <span id="free-mode-pill" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">OFF</span>
-            </button>
-          </div>
-          <div id="tree-list" class="space-y-5"></div>
-        </section>
-
-        <!-- =============================================================== -->
-        <!-- ABA 3: TRILHA COMPLETA (167 TÓPICOS)                            -->
-        <!-- =============================================================== -->
-        <section id="view-trilha" class="hidden space-y-4 view-fade">
-          <div class="flex flex-wrap items-end justify-between gap-2">
-            <div class="space-y-1">
-              <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Trilha Completa</h1>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Marcar um tópico agenda R1 (+1 dia) e sorteia um bônus de XP.</p>
-            </div>
-            <span id="trilha-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">167 itens</span>
-          </div>
-
-          <div class="surface-card p-3.5 sm:p-4 space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <input id="search-input" type="text" placeholder="Buscar tópico, cadeira ou código..." oninput="renderTrilha()"
-                class="sm:col-span-2 min-h-[42px] w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
-              <select id="filter-status" onchange="renderTrilha()"
-                class="min-h-[42px] w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600">
-                <option value="Todos">Todos os status</option>
-                <option value="Pendentes">Pendentes</option>
-                <option value="Concluidos">Concluídos</option>
-                <option value="Travados">Travados (10 min)</option>
-              </select>
-            </div>
-            <div id="type-pills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
-            <div id="phase-pills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
-          </div>
-
-          <div id="accordion-list" class="space-y-3"></div>
-        </section>
-
-        <!-- =============================================================== -->
-        <!-- ABA 4: REVISÕES ESPAÇADAS (SRS)                                 -->
-        <!-- =============================================================== -->
-        <section id="view-revisoes" class="hidden space-y-5 view-fade">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Revisões Espaçadas (SRS)</h1>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Ciclo: +1d (3q) → +3d (5q) → +7d (5q) → +14d (8q) → +30d (10q).</p>
-            </div>
-            <div class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 self-start sm:self-auto">
-              <span id="sim-badge" class="px-2 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">Hoje</span>
-              <button onclick="advanceSimDays(1)" class="min-h-[34px] px-2.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-semibold text-slate-700 dark:text-slate-200">+1d</button>
-              <button onclick="advanceSimDays(3)" class="min-h-[34px] px-2.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-semibold text-slate-700 dark:text-slate-200">+3d</button>
-              <button onclick="advanceSimDays(7)" class="min-h-[34px] px-2.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-semibold text-slate-700 dark:text-slate-200">+7d</button>
-              <button id="sim-reset-btn" onclick="resetSimDays()" class="hidden min-h-[34px] px-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20">Reset</button>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold text-slate-900 dark:text-white">Vencidas agora</h2>
-              <span id="rev-due-count" class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">0 pendentes</span>
-            </div>
-            <div id="rev-due-list" class="space-y-3"></div>
-          </div>
-
-          <div class="space-y-3 pt-2">
-            <h2 class="text-base font-semibold text-slate-900 dark:text-white">Próximas revisões</h2>
-            <div id="rev-upcoming-list" class="space-y-2.5"></div>
-          </div>
-        </section>
-
-        <!-- =============================================================== -->
-        <!-- ABA 5: LAB (POMODORO, RITMO 2030 & BACKUP)                      -->
-        <!-- =============================================================== -->
-        <section id="view-lab" class="hidden space-y-5 view-fade">
-          <div class="space-y-1">
-            <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Lab &amp; Ferramentas</h1>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Foco Pomodoro, projeção até dezembro de 2030 e backup dos dados.</p>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-            <div class="surface-card p-5 sm:p-6 flex flex-col items-center space-y-5">
-              <div class="w-full flex items-center justify-between">
-                <h2 class="text-base font-semibold text-slate-900 dark:text-white">Cronômetro Pomodoro</h2>
-                <span class="text-xs text-slate-500 dark:text-slate-400">Sessões: <strong id="pomo-sessions" class="text-slate-900 dark:text-white">0</strong></span>
-              </div>
-
-              <div class="w-full flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 gap-1">
-                <button id="pm-focus" onclick="setPomoMode('focus')" class="flex-1 min-h-[38px] rounded-lg text-xs font-semibold transition-colors">Foco 25m</button>
-                <button id="pm-short" onclick="setPomoMode('short')" class="flex-1 min-h-[38px] rounded-lg text-xs font-semibold transition-colors">Pausa 5m</button>
-                <button id="pm-long" onclick="setPomoMode('long')" class="flex-1 min-h-[38px] rounded-lg text-xs font-semibold transition-colors">Longa 15m</button>
-              </div>
-
-              <div id="pomo-display" class="text-5xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums py-2">25:00</div>
-
-              <div class="w-full flex gap-2.5">
-                <button id="pomo-start" onclick="togglePomodoro()" class="flex-1 min-h-[44px] rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition-colors">Iniciar</button>
-                <button onclick="resetPomodoro()" class="min-h-[44px] px-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium transition-colors">Reset</button>
-              </div>
-            </div>
-
-            <div class="surface-card p-5 sm:p-6 flex flex-col justify-between space-y-5">
-              <div class="space-y-4">
-                <div class="flex items-center justify-between">
-                  <h2 class="text-base font-semibold text-slate-900 dark:text-white">Ritmo até 2030</h2>
-                  <span class="text-xs font-medium text-teal-700 dark:text-teal-400">Meta: Dez/2030</span>
-                </div>
-
-                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5 text-sm">
-                  <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Tópicos restantes</span><strong id="pace-items-rem" class="tabular-nums">0</strong></div>
-                  <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Mínimo tópicos / sem</span><strong id="pace-items-wk" class="text-teal-700 dark:text-teal-400 tabular-nums">0</strong></div>
-                  <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Questões restantes</span><strong id="pace-q-rem" class="tabular-nums">0</strong></div>
-                  <div class="flex justify-between pt-2 border-t border-slate-200 dark:border-slate-700"><span class="text-slate-500 dark:text-slate-400">Mínimo questões / sem</span><strong id="pace-q-wk" class="text-blue-600 dark:text-blue-400 tabular-nums">0</strong></div>
-                </div>
-
-                <div class="space-y-2">
-                  <div class="flex justify-between text-xs font-medium">
-                    <span class="text-slate-500 dark:text-slate-400">Simular seu ritmo semanal</span>
-                    <span id="pace-slider-lbl" class="text-slate-900 dark:text-white font-semibold tabular-nums">20 q/sem</span>
-                  </div>
-                  <input id="pace-slider" type="range" min="5" max="80" step="5" value="20" oninput="updatePace()" class="w-full cursor-pointer" />
-                </div>
-              </div>
-
-              <div id="pace-eta" class="rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 px-4 py-3 text-center text-sm font-semibold text-teal-800 dark:text-teal-300">
-                Previsão: —
-              </div>
-            </div>
-          </div>
-
-          <div class="surface-card p-5 sm:p-6 space-y-4">
-            <div>
-              <h2 class="text-base font-semibold text-slate-900 dark:text-white">Backup e Dados</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Salvamento automático no navegador (<code class="font-mono">ee_lab_2030_v5</code>).</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              <button onclick="exportJSON()" class="min-h-[44px] px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium text-left transition-colors">Exportar JSON</button>
-              <label class="min-h-[44px] px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium text-left cursor-pointer transition-colors flex items-center">
-                Importar JSON
-                <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
-              </label>
-              <button onclick="exportCSV()" class="min-h-[44px] px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium text-left transition-colors">Exportar CSV</button>
-              <button onclick="openResetModal()" class="min-h-[44px] px-4 py-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-900/20 hover:bg-rose-100 dark:hover:bg-rose-900/30 text-sm font-semibold text-rose-700 dark:text-rose-400 text-left transition-colors">Resetar progresso</button>
-            </div>
-          </div>
-        </section>
-
+      <div class="card">
+        <div class="card-title">
+          <span>📌 Foco da Semana</span>
+          <button class="btn sm amber" onclick="flashReview()">⚡ Revisão 5m</button>
+        </div>
+        <div id="pinned-list" class="muted">Fixe tópicos na Trilha ou Lista para aparecerem aqui.</div>
       </div>
-    </main>
-  </div>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 h-16 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 flex items-center justify-around">
-    <button id="nav-hoje-m" onclick="switchTab('hoje')" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium transition-colors">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-      <span>Hoje</span>
-    </button>
-    <button id="nav-arvore-m" onclick="switchTab('arvore')" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium transition-colors">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5V12m0 0l-4.5 5m4.5-5l4.5 5"/></svg>
-      <span>Árvore</span>
-    </button>
-    <button id="nav-trilha-m" onclick="switchTab('trilha')" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium transition-colors">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
-      <span>Trilha</span>
-    </button>
-    <button id="nav-revisoes-m" onclick="switchTab('revisoes')" class="relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium transition-colors">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-      <span>Revisões</span>
-      <span id="badge-rev-m" class="hidden badge-pulse absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-semibold flex items-center justify-center tabular-nums">0</span>
-    </button>
-    <button id="nav-lab-m" onclick="switchTab('lab')" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium transition-colors">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-      <span>Lab</span>
-    </button>
+      <div class="card">
+        <div class="card-title"><span>🟩 Consistência (12 semanas)</span></div>
+        <div class="heatmap" id="heatmap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>💾 Backup & Segurança</span></div>
+        <div class="btn-row" style="justify-content:flex-start;">
+          <button class="btn sm secondary" onclick="exportJSON()">Exportar JSON</button>
+          <label class="btn sm secondary" style="cursor:pointer;">
+            Importar JSON
+            <input type="file" accept=".json" style="display:none" onchange="importJSON(event)" />
+          </label>
+          <button class="btn sm secondary" onclick="if(confirm('Zerar todo o progresso?')) resetAll()">Zerar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA TRILHA -->
+    <section id="tab-trilha" class="hidden">
+      <div class="filter-bar">
+        <button class="chip active" onclick="setTrilhaFilter('all', this)">Todas</button>
+        <button class="chip" onclick="setTrilhaFilter('prio', this)">Prioridade</button>
+        <button class="chip" onclick="setTrilhaFilter('srs', this)">Revisão SRS</button>
+      </div>
+      <div id="trilha-container"></div>
+    </section>
+
+    <!-- ABA LISTA -->
+    <section id="tab-lista" class="hidden">
+      <div class="filter-bar">
+        <button class="chip active" onclick="setListFilter('all', this)">Todos</button>
+        <button class="chip" onclick="setListFilter('prio', this)">Prioridade</button>
+        <button class="chip" onclick="setListFilter('pending', this)">Pendentes</button>
+        <button class="chip" onclick="setListFilter('done', this)">Concluídos</button>
+      </div>
+      <div id="lista-container"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="hoje" onclick="switchTab('hoje')"><span class="nav-ico">🏠</span>Hoje</button>
+    <button class="nav-btn" data-tab="trilha" onclick="switchTab('trilha')"><span class="nav-ico">🧭</span>Trilha</button>
+    <button class="nav-btn" data-tab="lista" onclick="switchTab('lista')"><span class="nav-ico">📋</span>Lista</button>
   </nav>
 
-  <!-- PERSONAL NOTES DRAWER -->
-  <div id="notes-overlay" onclick="closeNotes()" class="hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-[1px]"></div>
-  <aside id="notes-drawer" class="drawer-panel fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white dark:bg-[#111827] border-l border-slate-200 dark:border-slate-800 flex flex-col shadow-xl">
-    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
-      <div class="min-w-0">
-        <div id="nd-cadeira" class="text-xs font-semibold text-teal-700 dark:text-teal-400"></div>
-        <div id="nd-topico" class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 leading-snug"></div>
+  <!-- DRAWER DE MATÉRIA (TRILHA) -->
+  <div id="drawer-overlay" class="overlay hidden" onclick="if(event.target===this) closeDrawer()">
+    <div class="drawer">
+      <div class="card-title">
+        <span id="drawer-title">Matéria</span>
+        <button class="icon-btn" onclick="closeDrawer()">✕</button>
       </div>
-      <button onclick="closeNotes()" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 shrink-0" aria-label="Fechar notas">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="flex-1 p-4 flex flex-col gap-2">
-      <label class="text-xs font-medium text-slate-500 dark:text-slate-400">Anotações pessoais, fórmulas e links</label>
-      <textarea id="nd-text" oninput="saveNote()" placeholder="Escreva resumos, dúvidas ou links úteis deste tópico..."
-        class="flex-1 w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 resize-none leading-relaxed"></textarea>
-    </div>
-    <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-      <span class="text-xs font-medium text-teal-700 dark:text-teal-400">Salvo automaticamente</span>
-      <button onclick="closeNotes()" class="min-h-[40px] px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold">Concluir</button>
-    </div>
-  </aside>
-
-  <!-- FOCUSED POMODORO MODAL (WITH "TRAVEI 10 MIN") -->
-  <div id="focus-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
-    <div class="surface-card max-w-sm w-full p-6 text-center space-y-5 shadow-xl pop-in">
-      <div class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">Sessão em andamento</div>
-      <div id="fm-topic" class="text-base font-semibold text-slate-900 dark:text-white leading-snug"></div>
-      <div id="fm-time" class="text-5xl font-bold text-slate-900 dark:text-white tabular-nums py-1">25:00</div>
-      <div class="flex gap-2.5">
-        <button id="fm-btn" onclick="togglePomodoro()" class="flex-1 min-h-[44px] rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold">Pausar</button>
-        <button onclick="closeFocusModal()" class="min-h-[44px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium">Minimizar</button>
-      </div>
-      <button onclick="closeFocusModal(); openStuckModal(activeFocusTopicId || suggestedTopic().id)" class="w-full min-h-[40px] px-4 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-900/20 text-rose-700 dark:text-rose-400 text-xs font-semibold inline-flex items-center justify-center gap-1.5">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-        Travei (10 min) — pular e agendar amanhã
-      </button>
+      <div id="drawer-body"></div>
     </div>
   </div>
 
-  <!-- MODAL: TRAVEI (10 MIN) -->
-  <div id="stuck-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
-    <div class="surface-card max-w-md w-full p-5 sm:p-6 space-y-4 shadow-xl pop-in">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-[11px] font-semibold">Regra dos 10 Minutos</span>
-          <h3 class="text-base font-semibold text-slate-900 dark:text-white mt-1.5">Onde você travou?</h3>
+  <!-- MODAL DE NOTAS / FÓRMULAS / LINK -->
+  <div id="topic-overlay" class="overlay hidden" onclick="if(event.target===this) closeTopicModal()">
+    <div class="drawer">
+      <div class="card-title">
+        <span id="tm-title">Tópico</span>
+        <button class="icon-btn" onclick="closeTopicModal()">✕</button>
+      </div>
+      <div class="filter-bar">
+        <button class="chip active" onclick="setTmTab('nota', this)">Notas & Erros</button>
+        <button class="chip" onclick="setTmTab('formula', this)">Fórmulas</button>
+        <button class="chip" onclick="setTmTab('questao', this)">Questão</button>
+        <button class="chip" onclick="setTmTab('link', this)">Link</button>
+      </div>
+      <div id="tm-nota">
+        <div class="btn-row" style="justify-content:flex-start; margin-bottom:6px;">
+          <button class="chip" onclick="appendTag('[Erro bobo] ')">+ Erro bobo</button>
+          <button class="chip" onclick="appendTag('[Fórmula] ')">+ Fórmula</button>
+          <button class="chip" onclick="appendTag('[Conceito] ')">+ Conceito</button>
         </div>
-        <button onclick="closeStuckModal()" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
+        <textarea id="tm-nota-input" rows="5" placeholder="Anotações e caderno de erros..."></textarea>
       </div>
-      <div id="stuck-topic-label" class="text-xs text-slate-500 dark:text-slate-400 leading-snug"></div>
-      <textarea id="stuck-note" rows="3" placeholder="Ex.: travei na substituição trigonométrica da questão 4..."
-        class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 resize-none"></textarea>
-      <p class="text-xs text-slate-500 dark:text-slate-400">O tópico receberá a tag <strong>Travado</strong>, irá para a fila de revisão de <strong>amanhã (+1 dia)</strong> e você avançará para o próximo.</p>
-      <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeStuckModal()" class="min-h-[42px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium">Cancelar</button>
-        <button onclick="confirmStuck()" class="min-h-[42px] px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Salvar e pular</button>
+      <div id="tm-formula" class="hidden">
+        <textarea id="tm-formula-input" rows="5" placeholder="Cole rápida de fórmulas-chave deste tópico..."></textarea>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL: RECOMPENSA VARIÁVEL (BAÚ DE XP) -->
-  <div id="reward-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
-    <div class="surface-card max-w-xs w-full p-6 text-center space-y-4 shadow-xl pop-in">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 flex items-center justify-center">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-      </div>
-      <div class="space-y-1">
-        <div class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Recompensa Bônus</div>
-        <h3 id="rw-title" class="text-xl font-bold text-slate-900 dark:text-white">Crítico 2x XP!</h3>
-        <p id="rw-desc" class="text-sm text-slate-500 dark:text-slate-400"></p>
-      </div>
-      <button onclick="closeRewardModal()" class="w-full min-h-[42px] rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold">Continuar</button>
-    </div>
-  </div>
-
-  <!-- MODAL: AJUSTAR CONTRATO SEMANAL -->
-  <div id="weekly-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
-    <div class="surface-card max-w-sm w-full p-6 space-y-4 shadow-xl pop-in">
-      <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Ajustar Contrato Semanal</h3>
-      <div class="space-y-3">
-        <div>
-          <label class="text-xs font-medium text-slate-500 dark:text-slate-400">Meta de questões por semana</label>
-          <input id="wk-in-q" type="number" min="1" max="200" class="mt-1 w-full min-h-[42px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+      <div id="tm-questao" class="hidden">
+        <div id="q-box" class="topic-item" style="margin-top:4px;">
+          <div class="muted" id="q-fonte">Carregando...</div>
+          <div id="q-enunciado" style="font-size:13px; font-weight:700; margin:6px 0; line-height:1.4;"></div>
+          <div id="q-dica" class="prereq-tip hidden"></div>
+          <div id="q-gabarito" class="hidden" style="margin-top:8px; padding:8px; border-radius:8px; background:var(--primary-soft); color:var(--text); font-size:12px;"></div>
         </div>
-        <div>
-          <label class="text-xs font-medium text-slate-500 dark:text-slate-400">Meta de revisões SRS por semana</label>
-          <input id="wk-in-r" type="number" min="1" max="50" class="mt-1 w-full min-h-[42px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        <div class="btn-row" style="justify-content:flex-start; margin-top:8px;">
+          <button class="btn sm secondary" onclick="toggleQEl('q-dica')">Dica</button>
+          <button class="btn sm amber" onclick="toggleQEl('q-gabarito')">Ver gabarito</button>
+          <button class="btn sm" onclick="loadNextQuestion()">Nova questão</button>
         </div>
       </div>
-      <div class="flex items-center justify-between pt-1">
-        <button onclick="resetWeeklyProgress()" class="text-xs font-semibold text-rose-600 hover:underline">Zerar semana</button>
-        <div class="flex gap-2">
-          <button onclick="closeWeeklyModal()" class="min-h-[40px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium">Cancelar</button>
-          <button onclick="saveWeeklyTarget()" class="min-h-[40px] px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold">Salvar</button>
+      <div id="tm-link" class="hidden">
+        <input type="url" id="tm-link-input" placeholder="https://ocw.mit.edu/..." />
+        <button class="btn sm secondary" style="margin-top:8px;" onclick="openTopicLink()">Abrir link</button>
+      </div>
+      <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+        <div class="muted" style="margin-bottom:6px;">🧠 <b>Avaliar revisão (SRS adaptativo)</b></div>
+        <div class="btn-row" style="justify-content:flex-start;">
+          <button class="btn sm secondary" onclick="if(activeTopicId) srsRate(activeTopicId,'hard')">Difícil (1d)</button>
+          <button class="btn sm amber" onclick="if(activeTopicId) srsRate(activeTopicId,'ok')">Médio (+60%)</button>
+          <button class="btn sm" onclick="if(activeTopicId) srsRate(activeTopicId,'easy')">Fácil (×2.5)</button>
         </div>
       </div>
+      <button class="btn" style="width:100%; margin-top:12px;" onclick="saveTopicModal()">Salvar</button>
     </div>
   </div>
 
-  <!-- RESET CONFIRM MODAL -->
-  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
-    <div class="surface-card max-w-sm w-full p-6 space-y-4 shadow-xl pop-in">
-      <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Resetar todo o progresso?</h3>
-      <p class="text-sm text-slate-500 dark:text-slate-400">Isso apagará tópicos concluídos, questões, XP, revisões SRS, contrato semanal e notas.</p>
-      <div class="flex justify-end gap-2.5 pt-1">
-        <button onclick="closeResetModal()" class="min-h-[40px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium">Cancelar</button>
-        <button onclick="confirmReset()" class="min-h-[40px] px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Resetar tudo</button>
-      </div>
-    </div>
-  </div>
+  <div id="toast" class="toast hidden"></div>
 
-  <!-- TOAST -->
-  <div id="toast" class="hidden fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto z-50 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg sm:max-w-sm"></div>
-
+  <script src="gerador.js"></script>
   <script>
-    // =========================================================================
-    // DADOS COMPLETOS — 167 TÓPICOS (MIT / STANFORD / ETH ZURICH + NORMAS)
-    // =========================================================================
     const INITIAL_DATA = [
-  // Bloco 0: Revisão Expressa de Pré-Cálculo (Sob Demanda)
-  { id: 0.1, fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "0.0 Pré-Cálculo (Revisão Expressa)", topico: "Álgebra, fatoração e frações parciais", tipo: "Base", meta: 8, feitas: 0, concluido: false, travado: false, srsNivel: 0, proximaRevisao: null, nota: "" },
-  { id: 0.2, fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "0.0 Pré-Cálculo (Revisão Expressa)", topico: "Funções, domínio, imagem e inversas", tipo: "Base", meta: 6, feitas: 0, concluido: false, travado: false, srsNivel: 0, proximaRevisao: null, nota: "" },
-  { id: 0.3, fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "0.0 Pré-Cálculo (Revisão Expressa)", topico: "Exponenciais e logaritmos (e^x, ln e decibéis)", tipo: "Base", meta: 8, feitas: 0, concluido: false, travado: false, srsNivel: 0, proximaRevisao: null, nota: "" },
-  { id: 0.4, fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "0.0 Pré-Cálculo (Revisão Expressa)", topico: "Trigonometria, identidades e círculo trigonométrico", tipo: "Base", meta: 8, feitas: 0, concluido: false, travado: false, srsNivel: 0, proximaRevisao: null, nota: "" },
+      // Fase 1: Alicerce Matemático e Computacional
+      { id: "1.01", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Limites e levantamento de indeterminações", prereq: "Revisão rápida: fatoração e racionalização", prio: false, meta: 6 },
+      { id: "1.02", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Continuidade e TVI", prereq: "Revisão rápida: domínio de funções", prio: false, meta: 4 },
+      { id: "1.03", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Regras de derivação e Regra da Cadeia", prereq: "Revisão rápida: potências, raízes e sin/cos", prio: false, meta: 8 },
+      { id: "1.04", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Derivação implícita", prereq: "Revisão rápida: isolar variável algébrica", prio: false, meta: 4 },
+      { id: "1.05", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Máximos, mínimos e otimização", prereq: "Revisão rápida: áreas/volumes básicos", prio: false, meta: 6 },
+      { id: "1.06", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Taxas relacionadas", prereq: "Revisão rápida: Pitágoras e semelhança", prio: false, meta: 4 },
+      { id: "1.07", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Série de Taylor/Maclaurin e L'Hôpital", prereq: "Revisão rápida: exponencial e^x e ln", prio: false, meta: 6 },
+      { id: "1.08", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Integração por substituição e partes", prereq: "Revisão rápida: ordem LIATE", prio: false, meta: 8 },
+      { id: "1.09", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Frações parciais e subst. trigonométrica", prereq: "Revisão rápida: sin²θ+cos²θ=1 e sistemas", prio: false, meta: 8 },
 
-      // FASE 1: ALICERCE (35)
-      { fase: "Fase 1: Alicerce", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Limites, continuidade e Teorema do Valor Intermediário", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Regras de derivação, regra da cadeia e derivação implícita", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Máximos, mínimos, otimização e taxas relacionadas", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Aproximação linear, Série de Taylor/Maclaurin e L'Hôpital", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Somas de Riemann e Teorema Fundamental do Cálculo", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Técnicas de integração (substituição, partes, frações parciais, trig.)", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Áreas, volumes de revolução, comprimento de arco e integrais impróprias", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Plotar funções, derivadas e aproximações de Taylor em Python", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Sistemas lineares e eliminação gaussiana", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Espaços vetoriais, subespaços, independência linear, base e dimensão", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Os 4 subespaços fundamentais (coluna, linha, nulo e nulo à esquerda)", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Projeções ortogonais, mínimos quadrados e Gram-Schmidt", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Determinantes e propriedades geométricas", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Autovalores, autovetores, diagonalização e matrizes simétricas", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Decomposição em Valores Singulares (SVD) e pseudoinversa", tipo: "Teoria", meta: 4 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Implementar projeções, autovetores e compressão via SVD no NumPy", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.3 Física I: Mecânica (MIT 8.01)", topico: "Cinemática vetorial em 1D, 2D e 3D", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.3 Física I: Mecânica (MIT 8.01)", topico: "Leis de Newton, atrito, forças centrais e referenciais não-inerciais", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.3 Física I: Mecânica (MIT 8.01)", topico: "Trabalho, energia cinética/potencial e conservação de energia", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.3 Física I: Mecânica (MIT 8.01)", topico: "Momento linear, impulso, colisões e centro de massa", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.3 Física I: Mecânica (MIT 8.01)", topico: "Dinâmica rotacional: torque, momento de inércia e momento angular", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.3 Física I: Mecânica (MIT 8.01)", topico: "Oscilações: MHS, oscilador amortecido e forçado/ressonância", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.3 Física I: Mecânica (MIT 8.01)", topico: "Simular resposta temporal de oscilador amortecido em Python", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.4 Lógica Digital (ETH)", topico: "Sistemas numéricos (binário, hex, complemento de 2, IEEE 754)", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.4 Lógica Digital (ETH)", topico: "Álgebra Booleana, De Morgan, formas canônicas e Karnaugh", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.4 Lógica Digital (ETH)", topico: "Lógica combinacional (MUX, DEMUX, decodificadores, somadores e ULA)", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.4 Lógica Digital (ETH)", topico: "Lógica sequencial (latches, flip-flops, registradores e contadores)", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.4 Lógica Digital (ETH)", topico: "Máquinas de Estados Finitos (Moore e Mealy)", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.4 Lógica Digital (ETH)", topico: "Montar somador completo, registradores e FSM no Logisim", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.5 Programação (MIT 6.1000)", topico: "Tipos de dados, controle de fluxo, funções e recursão", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.5 Programação (MIT 6.1000)", topico: "Complexidade algorítmica (notação Big-O: tempo e espaço)", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.5 Programação (MIT 6.1000)", topico: "Estruturas lineares (arrays, listas ligadas, pilhas, filas, hash)", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.5 Programação (MIT 6.1000)", topico: "Árvores binárias, grafos básicos e busca/ordenação", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 1: Alicerce", cadeira: "1.5 Programação (MIT 6.1000)", topico: "Programação Orientada a Objetos aplicada à modelagem", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 1: Alicerce", cadeira: "Capstone Fase 1", topico: "Construir ULA 8/16 bits no Logisim + Script Python autovetores", tipo: "Projeto", meta: 0 },
-      // FASE 2: NÚCLEO CIRCUITOS (39)
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Vetores no R³, produto escalar/vetorial, retas, planos e quádricas", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Derivadas parciais, regra da cadeia, gradiente e derivada direcional", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Otimização multivariável, matriz Hessiana e Multiplicadores de Lagrange", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Integrais duplas e triplas (cartesianas, polares, cilíndricas, esféricas)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Integrais de linha, campos conservativos e Teorema de Green", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Divergente, rotacional, integrais de superfície, Stokes e Gauss", tipo: "Teoria", meta: 14 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Plotar campos vetoriais 2D/3D e curvas de nível em Python", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.2 EDOs (MIT 18.03)", topico: "EDOs de 1ª ordem (separáveis, lineares/fator integrante e exatas)", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.2 EDOs (MIT 18.03)", topico: "EDOs lineares de 2ª ordem homogêneas (equação característica)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.2 EDOs (MIT 18.03)", topico: "Solução particular (coeficientes a determinar e variação de parâmetros)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.2 EDOs (MIT 18.03)", topico: "Sistemas de EDOs lineares de 1ª ordem via autovalores e plano de fase", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.2 EDOs (MIT 18.03)", topico: "Introdução à Transformada de Laplace para EDOs e Delta de Dirac", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Eletrostática: Lei de Coulomb, campo elétrico e Lei de Gauss", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Potencial elétrico, energia eletrostática e capacitância", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Corrente estacionária, densidade de corrente, Lei de Ohm e FEM", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Magnetostática: força de Lorentz, Biot-Savart e Lei de Ampère", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Indução eletromagnética: Faraday, Lenz e indutância", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Energia nos campos E/B, corrente de deslocamento e Maxwell no vácuo", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Variáveis de circuito, elementos passivos (R, L, C) e fontes dependentes", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Leis de Kirchhoff (LKT/LKC), análise nodal e análise de malhas", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Teoremas de redes: superposição, Thévenin, Norton e máxima transferência", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Amp-Ops ideais (inversor, não-inversor, somador, integrador, diferenciador)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Resposta transitória de 1ª ordem (RC e RL com chaveamento)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Resposta transitória de 2ª ordem (RLC série/paralelo)", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Regime permanente senoidal: fasores, impedância e potência ativa/reativa", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Simular transitórios RC/RL/RLC e resposta AC no LTspice", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.5 Métodos Numéricos (ETH)", topico: "Aritmética de ponto flutuante, erros numéricos e condicionamento", tipo: "Teoria", meta: 5 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.5 Métodos Numéricos (ETH)", topico: "Raízes de equações não-lineares (bisseção, ponto fixo, Newton-Raphson)", tipo: "Teoria", meta: 7 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.5 Métodos Numéricos (ETH)", topico: "Decomposição LU, Cholesky, QR e métodos iterativos", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.5 Métodos Numéricos (ETH)", topico: "Interpolação polinomial, splines e quadratura numérica", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.5 Métodos Numéricos (ETH)", topico: "Integração numérica de EDOs (Euler e Runge-Kutta RK4)", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.5 Métodos Numéricos (ETH)", topico: "Implementar Newton-Raphson e RK4 do zero em Python", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.6 Arquitetura Comp. (MIT 6.1910)", topico: "Arquitetura do conjunto de instruções (ISA RISC-V) e Assembly", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.6 Arquitetura Comp. (MIT 6.1910)", topico: "Projeto de datapath monociclo e multiciclo", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.6 Arquitetura Comp. (MIT 6.1910)", topico: "Pipeline de instruções, hazards de dados/controle e forwarding", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.6 Arquitetura Comp. (MIT 6.1910)", topico: "Hierarquia de memória: cache e memória virtual", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.6 Arquitetura Comp. (MIT 6.1910)", topico: "Linguagem Verilog / SystemVerilog para descrição de hardware", tipo: "Teoria", meta: 5 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "2.6 Arquitetura Comp. (MIT 6.1910)", topico: "Simular datapath RISC-V básico no GTKWave", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 2: Núcleo Circuitos", cadeira: "Capstone Fase 2", topico: "Projetar filtro ativo passa-baixa no LTspice + Núcleo RISC-V em Verilog", tipo: "Projeto", meta: 0 },
-      // FASE 3: SINAIS E ONDAS (38)
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.1 Análise Complexa e EDPs (MIT 18.04)", topico: "Números complexos, funções analíticas e Cauchy-Riemann", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.1 Análise Complexa e EDPs (MIT 18.04)", topico: "Teorema Integral de Cauchy e Fórmula Integral de Cauchy", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.1 Análise Complexa e EDPs (MIT 18.04)", topico: "Séries de Laurent, singularidades e Teorema dos Resíduos", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.1 Análise Complexa e EDPs (MIT 18.04)", topico: "Inversão de Transformadas Laplace/Z por resíduos e mapeamento conforme", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.1 Análise Complexa e EDPs (MIT 18.04)", topico: "EDPs por separação de variáveis: Equação do Calor, Onda e Laplace", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.1 Análise Complexa e EDPs (MIT 18.04)", topico: "Resolver Equação de Laplace 2D por diferenças finitas em Python", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Sinais contínuos/discretos, impulso, degrau e propriedades de sistemas", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Sistemas LTI: convolução, causalidade e estabilidade BIBO", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Séries de Fourier (contínua e discreta) e resposta em frequência", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Transformada de Fourier (CTFT e DTFT), propriedades e convolução", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Amostragem (Nyquist-Shannon), aliasing, DFT e algoritmo FFT", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Transformada de Laplace e Transformada Z (ROC, polos e zeros)", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Aplicar FFT e projetar filtros digitais FIR/IIR no SciPy", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.3 Semicondutores (Stanford EE 116)", topico: "Estrutura cristalina, bandas de energia e estatística de Fermi-Dirac", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.3 Semicondutores (Stanford EE 116)", topico: "Semicondutores intrínsecos/extrínsecos (dopagem N/P) e portadores", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.3 Semicondutores (Stanford EE 116)", topico: "Transporte de carga: deriva, difusão (Einstein) e continuidade", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.3 Semicondutores (Stanford EE 116)", topico: "Junção PN: depleção, equação de Shockley, capacitância e ruptura", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.3 Semicondutores (Stanford EE 116)", topico: "Transistor BJT: física da injeção, modos, efeito Early e híbrido-pi", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.3 Semicondutores (Stanford EE 116)", topico: "Capacitor MOS e MOSFET: acúmulo, depleção, inversão, Vth e curvas I-V", tipo: "Teoria", meta: 7 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.3 Semicondutores (Stanford EE 116)", topico: "Plotar perfil de banda, depleção e curvas I-V do MOSFET em Python", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.4 Eletromagnetismo (MIT 6.2300)", topico: "Equações de Maxwell completas e condições de contorno entre meios", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.4 Eletromagnetismo (MIT 6.2300)", topico: "Ondas planas: equação de onda, impedância intrínseca, polarização, Poynting", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.4 Eletromagnetismo (MIT 6.2300)", topico: "Reflexão e refração (Snell, ângulo de Brewster e reflexão total)", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.4 Eletromagnetismo (MIT 6.2300)", topico: "Linhas de transmissão: equações do telegrafista, reflexão e VSWR", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.4 Eletromagnetismo (MIT 6.2300)", topico: "Carta de Smith e casamento de impedâncias (stubs e λ/4)", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.4 Eletromagnetismo (MIT 6.2300)", topico: "Guias de onda (modos TE/TM) e fundamentos de antenas", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.4 Eletromagnetismo (MIT 6.2300)", topico: "Simular linhas de transmissão e casamento no SimSmith", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.5 Prob. e Estocásticos (MIT 6.3700)", topico: "Espaços de probabilidade, probabilidade condicional, Bayes e independência", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.5 Prob. e Estocásticos (MIT 6.3700)", topico: "Variáveis aleatórias discretas/contínuas (PDF, CDF, esperança, variância)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.5 Prob. e Estocásticos (MIT 6.3700)", topico: "Variáveis conjuntas, covariância, correlação e Teorema Central do Limite", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.5 Prob. e Estocásticos (MIT 6.3700)", topico: "Processos estocásticos: estacionariedade (WSS), ergodicidade e autocorrelação", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.5 Prob. e Estocásticos (MIT 6.3700)", topico: "Densidade Espectral de Potência (PSD), ruído AWGN e Cadeias de Markov", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.5 Prob. e Estocásticos (MIT 6.3700)", topico: "Simular ruído AWGN atravessando filtro LTI e estimar PSD em Python", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.6 Termodinâmica e Mat. (ETH)", topico: "Leis da Termodinâmica, entropia e energia livre de Gibbs/Helmholtz", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.6 Termodinâmica e Mat. (ETH)", topico: "Transferência de calor (condução, convecção, radiação) e resistência térmica", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.6 Termodinâmica e Mat. (ETH)", topico: "Propriedades dielétricas (rigidez, perdas) e magnéticas (histerese)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "3.6 Termodinâmica e Mat. (ETH)", topico: "Dimensionar dissipador térmico para transistor de potência real", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 3: Sinais e Ondas", cadeira: "Capstone Fase 3", topico: "Analisador de espectro de áudio em tempo real em Python com filtragem", tipo: "Projeto", meta: 0 },
-      // FASE 4: SISTEMAS E ELETRÔNICA (25)
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.1 Eletrônica Analógica (Stanford EE 114)", topico: "Circuitos com diodos (retificadores, grampeadores, ceifadores, Zener)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.1 Eletrônica Analógica (Stanford EE 114)", topico: "Polarização DC e modelos de pequenos sinais de BJT e MOSFET", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.1 Eletrônica Analógica (Stanford EE 114)", topico: "Amplificadores de 1 estágio (Emissor/Fonte, Seguidor, Base/Porta Comum)", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.1 Eletrônica Analógica (Stanford EE 114)", topico: "Espelhos de corrente, cargas ativas e pares diferenciais (CMRR)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.1 Eletrônica Analógica (Stanford EE 114)", topico: "Resposta em frequência: capacitâncias parasitas, Miller e GBW", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.1 Eletrônica Analógica (Stanford EE 114)", topico: "Realimentação negativa: topologias, margem de fase/ganho e compensação", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.1 Eletrônica Analógica (Stanford EE 114)", topico: "Simular amplificador diferencial no LTspice e desenhar PCB no KiCad", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.2 Controle (Stanford EE 263)", topico: "Modelagem de sistemas eletromecânicos e linearização", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.2 Controle (Stanford EE 263)", topico: "Função de transferência em malha fechada, erro estacionário e PID", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.2 Controle (Stanford EE 263)", topico: "Estabilidade: critério de Routh-Hurwitz e Lugar das Raízes (Root Locus)", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.2 Controle (Stanford EE 263)", topico: "Resposta em frequência: Diagramas de Bode e Critério de Nyquist", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.2 Controle (Stanford EE 263)", topico: "Espaço de Estados, controlabilidade, observabilidade e alocação de polos", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.2 Controle (Stanford EE 263)", topico: "Sintetizar controlador PID e em espaço de estados no Python Control", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.3 Sistemas de Energia (MIT 6.2210)", topico: "Circuitos trifásicos equilibrados/desequilibrados e sistema pu", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.3 Sistemas de Energia (MIT 6.2210)", topico: "Transformadores: circuito equivalente, ensaios, rendimento e regulação", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.3 Sistemas de Energia (MIT 6.2210)", topico: "Máquinas elétricas: CC, síncrona e motor de indução trifásico", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.3 Sistemas de Energia (MIT 6.2210)", topico: "Análise de sistemas de potência: fluxo de potência e curto-circuito", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.3 Sistemas de Energia (MIT 6.2210)", topico: "Eletrônica de Potência: conversores CC-CC (Buck, Boost) e inversores PWM", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.3 Sistemas de Energia (MIT 6.2210)", topico: "Simular conversor Buck e motor de indução no PLECS/LTspice", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.4 Comunicações (Stanford EE 179)", topico: "Transmissão em banda base, ISI e critério de Nyquist", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.4 Comunicações (Stanford EE 179)", topico: "Modulação analógica: AM, DSB-SC, SSB, FM e PM", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.4 Comunicações (Stanford EE 179)", topico: "Modulação digital (ASK, FSK, PSK, QAM), espaço de sinais e filtro casado", tipo: "Teoria", meta: 12 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.4 Comunicações (Stanford EE 179)", topico: "Desempenho sob ruído: cálculo de BER em AWGN e link budget", tipo: "Teoria", meta: 10 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "4.4 Comunicações (Stanford EE 179)", topico: "Simular constelação 16-QAM e curva BER vs SNR em Python", tipo: "Simulacao", meta: 0 },
-      { fase: "Fase 4: Sistemas e Eletrônica", cadeira: "Capstone Fase 4", topico: "Projeto completo (cálculo + LTspice + PCB KiCad) de fonte Buck ou PID motor", tipo: "Projeto", meta: 0 },
-      // FASE 5: ESPECIALIZAÇÃO (16)
-      { fase: "Fase 5: Especialização", cadeira: "Trilha A: Otimização Convexa (Stanford EE 364A)", topico: "Conjuntos convexos e funções convexas", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha A: Otimização Convexa (Stanford EE 364A)", topico: "Formulação de problemas LP, QP, SOCP e SDP", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha A: Otimização Convexa (Stanford EE 364A)", topico: "Dualidade de Lagrange e condições de otimalidade KKT", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha A: Otimização Convexa (Stanford EE 364A)", topico: "Algoritmos de gradiente e métodos de pontos interiores + CVXPY", tipo: "Teoria", meta: 6 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha B: Potência Avançada (MIT 6.2220)", topico: "Modelagem média no espaço de estados de conversores", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha B: Potência Avançada (MIT 6.2220)", topico: "Controle em modo corrente/tensão e comutação suave (ZVS/ZCS)", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha B: Potência Avançada (MIT 6.2220)", topico: "Projeto magnético de alta frequência (indutores e transformadores)", tipo: "Teoria", meta: 7 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha B: Potência Avançada (MIT 6.2220)", topico: "Inversores conectados à rede (PLL, transformada dq0) e microrredes", tipo: "Teoria", meta: 7 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha C: Microeletrônica VLSI (Berkeley EE 140)", topico: "Projeto analógico CMOS nanométrico e amplificadores OTA", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha C: Microeletrônica VLSI (Berkeley EE 140)", topico: "Referências Bandgap e análise de ruído térmico / 1/f", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha C: Microeletrônica VLSI (Berkeley EE 140)", topico: "Conversores de dados A/D e D/A (SAR, Sigma-Delta, Flash)", tipo: "Teoria", meta: 7 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha C: Microeletrônica VLSI (Berkeley EE 140)", topico: "Layout físico CMOS e fluxo ASIC digital no OpenLane/Magic", tipo: "Teoria", meta: 7 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha D: Teoria da Informação (Stanford EE 276)", topico: "Entropia de Shannon, divergência KL e informação mútua", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha D: Teoria da Informação (Stanford EE 276)", topico: "Compressão sem perdas (Huffman, Lempel-Ziv) e Teorema da Fonte", tipo: "Teoria", meta: 7 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha D: Teoria da Informação (Stanford EE 276)", topico: "Capacidade de canal gaussiano e códigos LDPC/Polar", tipo: "Teoria", meta: 8 },
-      { fase: "Fase 5: Especialização", cadeira: "Trilha D: Teoria da Informação (Stanford EE 276)", topico: "Comunicações sem fio modernas: desvanecimento, MIMO e OFDM", tipo: "Teoria", meta: 7 },
-      // CAMADA PROFISSIONAL (14)
-      { fase: "Camada Profissional", cadeira: "M1. Segurança (NR-10)", topico: "Análise preliminar de risco (APR) e medidas de controle (LOTO)", tipo: "Normas", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M1. Segurança (NR-10)", topico: "Zonas de risco, controlada e livre e especificação de EPI/EPC", tipo: "Normas", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M1. Segurança (NR-10)", topico: "Prontuário de Instalações Elétricas (PIE) e emergência", tipo: "Normas", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M2. Baixa Tensão (NBR 5410)", topico: "Dimensionamento de condutores (corrente, queda de tensão, curto-circuito)", tipo: "Normas", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M2. Baixa Tensão (NBR 5410)", topico: "Coordenação de proteção: disjuntores (B, C, D), fusíveis, IDR e DPS", tipo: "Normas", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M2. Baixa Tensão (NBR 5410)", topico: "Esquemas de aterramento (TN-S, TN-C, TT, IT) e equipotencialização", tipo: "Normas", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M2. Baixa Tensão (NBR 5410)", topico: "Dimensionar quadro de distribuição completo com memorial de cálculo", tipo: "Projeto", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M3. Média Tensão e SPDA", topico: "Arquitetura de subestações consumidoras e seletividade (NBR 14039)", tipo: "Normas", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M3. Média Tensão e SPDA", topico: "Gerenciamento de risco e métodos de proteção SPDA (NBR 5419)", tipo: "Normas", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M3. Média Tensão e SPDA", topico: "Malha de aterramento e medição de resistividade do solo", tipo: "Normas", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M4. Engenharia Econômica", topico: "VPL, TIR, Payback simples/descontado e TCO (Custo Total de Propriedade)", tipo: "Negocios", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M4. Engenharia Econômica", topico: "Análise tarifária (Grupo A e B, demanda contratada, horossazonalidade)", tipo: "Negocios", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M4. Engenharia Econômica", topico: "Correção de fator de potência (banco de capacitores e multas)", tipo: "Negocios", meta: 0 },
-      { fase: "Camada Profissional", cadeira: "M4. Engenharia Econômica", topico: "Estudo de viabilidade: custo de aquisição vs perdas elétricas em 10 anos", tipo: "Projeto", meta: 0 }
+      { id: "1.10", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Sistemas lineares e eliminação gaussiana", prio: false, meta: 6 },
+      { id: "1.11", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Espaços vetoriais, base e dimensão", prio: false, meta: 6 },
+      { id: "1.12", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Ortogonalidade e projeções (Gram-Schmidt)", prio: false, meta: 6 },
+      { id: "1.13", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Autovalores, autovetores e SVD", prio: false, meta: 8 },
+
+      { id: "1.14", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.3 Física I (MIT 8.01)", topico: "Cinemática e Leis de Newton", prio: false, meta: 6 },
+      { id: "1.15", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.3 Física I (MIT 8.01)", topico: "Trabalho, energia e momento linear", prio: false, meta: 6 },
+      { id: "1.16", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.3 Física I (MIT 8.01)", topico: "Rotação, torque e oscilações", prio: false, meta: 6 },
+
+      { id: "1.17", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.4 Lógica Digital + Python (MIT 6.1000)", topico: "Álgebra booleana e Mapa de Karnaugh", prio: true, meta: 6 },
+      { id: "1.18", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.4 Lógica Digital + Python (MIT 6.1000)", topico: "Máquinas de estado e ULA 8/16 bits", prio: true, meta: 6 },
+      { id: "1.19", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.4 Lógica Digital + Python (MIT 6.1000)", topico: "Python com NumPy/SciPy (autovetores)", prio: false, meta: 5 },
+
+      // Fase 2: Núcleo de Circuitos e Arquitetura
+      { id: "2.01", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Derivadas parciais e gradiente", prio: false, meta: 6 },
+      { id: "2.02", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Integrais múltiplas e Teoremas de Stokes/Gauss", prio: false, meta: 8 },
+      { id: "2.03", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.2 EDOs (MIT 18.03)", topico: "EDOs de 1ª e 2ª ordem lineares", prio: true, meta: 8 },
+      { id: "2.04", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.2 EDOs (MIT 18.03)", topico: "Transformada de Laplace em EDOs", prereq: "Revisão rápida: frações parciais", prio: true, meta: 8 },
+      { id: "2.05", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Lei de Gauss, potencial e capacitância", prio: false, meta: 6 },
+      { id: "2.06", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Biot-Savart, Ampère e Faraday-Lenz", prio: false, meta: 6 },
+      { id: "2.07", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Kirchhoff, análise nodal e de malhas", prio: true, meta: 10 },
+      { id: "2.08", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Thévenin, Norton e máxima transferência", prio: true, meta: 8 },
+      { id: "2.09", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Transientes RC, RL e RLC", prio: true, meta: 8 },
+      { id: "2.10", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Fasores, impedância e potência CA", prereq: "Revisão rápida: números complexos", prio: true, meta: 10 },
+      { id: "2.11", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.5 Métodos Numéricos & RISC-V", topico: "Newton-Raphson e Runge-Kutta (RK4)", prio: false, meta: 5 },
+      { id: "2.12", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.5 Métodos Numéricos & RISC-V", topico: "Pipeline RISC-V e Verilog básico", prio: true, meta: 6 },
+
+      // Fase 3: Sinais, Semicondutores e Ondas
+      { id: "3.01", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.1 Análise Complexa & EDPs (MIT 18.04)", topico: "Funções analíticas, resíduos e EDPs", prio: false, meta: 6 },
+      { id: "3.02", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Convolução, Série e Transformada de Fourier", prereq: "Revisão rápida: e^jθ (Euler)", prio: true, meta: 10 },
+      { id: "3.03", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Transformada Z e analisador FFT", prio: true, meta: 8 },
+      { id: "3.04", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.3 Semicondutores (Stanford EE 116)", topico: "Junção PN, diodos e física de MOSFET", prio: true, meta: 8 },
+      { id: "3.05", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.4 Eletromagnetismo & Ondas (MIT 6.2300)", topico: "Linhas de transmissão e Carta de Smith", prio: true, meta: 8 },
+      { id: "3.06", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.5 Probabilidade & Termodinâmica", topico: "Variáveis aleatórias e ruído térmico", prio: false, meta: 6 },
+
+      // Fase 4: Sistemas Dinâmicos e Eletrônica Real
+      { id: "4.01", fase: "Fase 4: Sistemas Dinâmicos e Eletrônica Real", cadeira: "4.1 Eletrônica Analógica", topico: "Amplificadores operacionais e filtros ativos", prio: true, meta: 10 },
+      { id: "4.02", fase: "Fase 4: Sistemas Dinâmicos e Eletrônica Real", cadeira: "4.1 Eletrônica Analógica", topico: "Transistores BJT e MOSFET (polarização/ganho)", prio: true, meta: 10 },
+      { id: "4.03", fase: "Fase 4: Sistemas Dinâmicos e Eletrônica Real", cadeira: "4.2 Controle Realimentado (EE 263)", topico: "Diagrama de Bode, Nyquist e PID", prereq: "Revisão rápida: decibéis (log10)", prio: true, meta: 10 },
+      { id: "4.04", fase: "Fase 4: Sistemas Dinâmicos e Eletrônica Real", cadeira: "4.3 Energia, Máquinas e Comunicações", topico: "Transformadores, motores e fonte Buck", prio: true, meta: 8 },
+
+      // Fase 5: Especialização Avançada
+      { id: "5.01", fase: "Fase 5: Especialização Avançada", cadeira: "5.1 Trilha Avançada (Escolha Livre)", topico: "Projeto final: Potência, VLSI, Otimização ou Info", prio: true, meta: 10 },
+
+      // Camada Profissional: Normas e Economia
+      { id: "6.01", fase: "Camada Profissional: Normas e Economia", cadeira: "6.1 Normas Técnicas", topico: "NR-10 (Segurança em Eletricidade)", prio: true, meta: 6 },
+      { id: "6.02", fase: "Camada Profissional: Normas e Economia", cadeira: "6.1 Normas Técnicas", topico: "NBR 5410 (Baixa Tensão)", prio: true, meta: 8 },
+      { id: "6.03", fase: "Camada Profissional: Normas e Economia", cadeira: "6.1 Normas Técnicas", topico: "NBR 14039 e NBR 5419 (MT e SPDA)", prio: true, meta: 6 },
+      { id: "6.04", fase: "Camada Profissional: Normas e Economia", cadeira: "6.2 Engenharia Econômica", topico: "VPL, TIR, Payback, TCO e Tarifação", prio: true, meta: 6 }
     ];
 
-    const PREREQS = {
-      "2.1 Cálculo Multivariável (MIT 18.02)": ["1.1 Cálculo I (MIT 18.01)", "1.2 Álgebra Linear (MIT 18.06)"],
-      "2.2 EDOs (MIT 18.03)": ["1.1 Cálculo I (MIT 18.01)", "1.2 Álgebra Linear (MIT 18.06)"],
-      "2.3 Física II: E&M (MIT 8.02)": ["1.3 Física I: Mecânica (MIT 8.01)", "1.1 Cálculo I (MIT 18.01)"],
-      "2.4 Teoria de Circuitos (MIT 6.2000)": ["1.1 Cálculo I (MIT 18.01)", "1.3 Física I: Mecânica (MIT 8.01)"],
-      "2.5 Métodos Numéricos (ETH)": ["1.2 Álgebra Linear (MIT 18.06)", "1.5 Programação (MIT 6.1000)"],
-      "2.6 Arquitetura Comp. (MIT 6.1910)": ["1.4 Lógica Digital (ETH)", "1.5 Programação (MIT 6.1000)"],
-      "Capstone Fase 2": ["2.4 Teoria de Circuitos (MIT 6.2000)", "2.6 Arquitetura Comp. (MIT 6.1910)"],
-      "3.1 Análise Complexa e EDPs (MIT 18.04)": ["2.1 Cálculo Multivariável (MIT 18.02)", "2.2 EDOs (MIT 18.03)"],
-      "3.2 Sinais e Sistemas (MIT 6.3000)": ["2.2 EDOs (MIT 18.03)", "2.4 Teoria de Circuitos (MIT 6.2000)"],
-      "3.3 Semicondutores (Stanford EE 116)": ["2.3 Física II: E&M (MIT 8.02)", "2.4 Teoria de Circuitos (MIT 6.2000)"],
-      "3.4 Eletromagnetismo (MIT 6.2300)": ["2.1 Cálculo Multivariável (MIT 18.02)", "2.3 Física II: E&M (MIT 8.02)"],
-      "3.5 Prob. e Estocásticos (MIT 6.3700)": ["2.1 Cálculo Multivariável (MIT 18.02)"],
-      "3.6 Termodinâmica e Mat. (ETH)": ["2.3 Física II: E&M (MIT 8.02)"],
-      "Capstone Fase 3": ["3.2 Sinais e Sistemas (MIT 6.3000)"],
-      "4.1 Eletrônica Analógica (Stanford EE 114)": ["2.4 Teoria de Circuitos (MIT 6.2000)", "3.3 Semicondutores (Stanford EE 116)"],
-      "4.2 Controle (Stanford EE 263)": ["3.2 Sinais e Sistemas (MIT 6.3000)"],
-      "4.3 Sistemas de Energia (MIT 6.2210)": ["2.4 Teoria de Circuitos (MIT 6.2000)", "3.4 Eletromagnetismo (MIT 6.2300)"],
-      "4.4 Comunicações (Stanford EE 179)": ["3.2 Sinais e Sistemas (MIT 6.3000)", "3.5 Prob. e Estocásticos (MIT 6.3700)"],
-      "Capstone Fase 4": ["4.1 Eletrônica Analógica (Stanford EE 114)", "4.2 Controle (Stanford EE 263)"],
-      "Trilha A: Otimização Convexa (Stanford EE 364A)": ["3.5 Prob. e Estocásticos (MIT 6.3700)"],
-      "Trilha B: Potência Avançada (MIT 6.2220)": ["4.2 Controle (Stanford EE 263)", "4.3 Sistemas de Energia (MIT 6.2210)"],
-      "Trilha C: Microeletrônica VLSI (Berkeley EE 140)": ["4.1 Eletrônica Analógica (Stanford EE 114)"],
-      "Trilha D: Teoria da Informação (Stanford EE 276)": ["4.4 Comunicações (Stanford EE 179)"],
-      "M2. Baixa Tensão (NBR 5410)": ["M1. Segurança (NR-10)"],
-      "M3. Média Tensão e SPDA": ["M2. Baixa Tensão (NBR 5410)"]
+    
+    const DEFAULT_LINKS = {
+      "1.01": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "1.02": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "1.03": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "1.04": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "1.05": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "1.06": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "1.07": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "1.08": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "1.09": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "1.10": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "1.11": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "1.12": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "1.13": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "1.14": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "1.15": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "1.16": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "1.17": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "1.18": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "1.19": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/",
+      "2.01": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+      "2.02": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+      "2.03": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+      "2.04": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+      "2.05": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/",
+      "2.06": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/",
+      "2.07": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+      "2.08": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+      "2.09": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+      "2.10": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+      "2.11": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/",
+      "2.12": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "3.01": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/",
+      "3.02": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/",
+      "3.03": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/",
+      "3.04": "https://online.stanford.edu/",
+      "3.05": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/",
+      "3.06": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+      "4.01": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+      "4.02": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+      "4.03": "https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/",
+      "4.04": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/",
+      "5.01": "https://ocw.mit.edu/departments/electrical-engineering-and-computer-science/",
+      "6.01": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-10-nr-10",
+      "6.02": "https://www.abntcatalogo.com.br/",
+      "6.03": "https://www.abntcatalogo.com.br/",
+      "6.04": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/"
     };
 
-    const SRS_LADDER = [
-      { label: 'R1', days: 1, quota: 3 },
-      { label: 'R2', days: 3, quota: 5 },
-      { label: 'R3', days: 7, quota: 5 },
-      { label: 'R4', days: 14, quota: 8 },
-      { label: 'R5', days: 30, quota: 10 }
-    ];
-
-    const PHASES = [
-      "Fase 1: Alicerce",
-      "Fase 2: Núcleo Circuitos",
-      "Fase 3: Sinais e Ondas",
-      "Fase 4: Sistemas e Eletrônica",
-      "Fase 5: Especialização",
-      "Camada Profissional"
-    ];
-
-    const TYPE_STYLES = {
-      Teoria: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
-      Simulacao: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
-      Projeto: 'bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300',
-      Normas: 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300',
-      Negocios: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
+    const STORE_KEY = 'volttrilha_state_v1';
+    let state = {
+      items: {},
+      xp: 0,
+      streak: 0,
+      lastDay: null,
+      history: {}, // 'YYYY-MM-DD': count
+      theme: 'light'
     };
-
-    const STORE_KEY = 'ee_lab_2030_v5';
-
-    let app = {
-      items: [],
-      meta: {
-        theme: 'light',
-        xp: 0,
-        streak: 0,
-        lastActiveDate: null,
-        shieldsLeft: 2,
-        shieldsMonth: '',
-        freeMode: false,
-        pomoSessions: 0,
-        simDayOffset: 0,
-        weekly: {
-          weekKey: '',
-          targetQ: 15,
-          targetR: 2,
-          doneQ: 0,
-          doneR: 0,
-          sealEarned: false
-        }
-      }
-    };
-
-    let currentTab = 'hoje';
-    let selectedPhase = 'Fase 1: Alicerce';
-    let selectedType = 'Todos';
-    let openCadeiras = new Set(['1.1 Cálculo I (MIT 18.01)']);
-    let activeNoteId = null;
-    let activeStuckId = null;
-    let activeFocusTopicId = null;
-
-    let pomoMode = 'focus';
+    let trilhaFilter = 'all';
+    let listFilter = 'all';
+    let openCadeiras = {};
+    let activeTopicId = null;
     let pomoSec = 25 * 60;
-    let pomoTotal = 25 * 60;
-    let pomoTimer = null;
-    let pomoRunning = false;
-
-    let mini5Timer = null;
-    let mini5Sec = 5 * 60;
-
-    // =========================================================================
-    // TEMA
-    // =========================================================================
-    function applyTheme() {
-      const isDark = app.meta.theme === 'dark';
-      document.documentElement.classList.toggle('dark', isDark);
-      document.getElementById('theme-icon-moon').classList.toggle('hidden', isDark);
-      document.getElementById('theme-icon-sun').classList.toggle('hidden', !isDark);
-    }
-    function toggleTheme() {
-      app.meta.theme = app.meta.theme === 'dark' ? 'light' : 'dark';
-      applyTheme();
-      save();
-    }
-
-    // =========================================================================
-    // DATAS, SEMANA & PERSISTÊNCIA
-    // =========================================================================
-    function todayDate() {
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      d.setDate(d.getDate() + (app.meta.simDayOffset || 0));
-      return d;
-    }
-    function iso(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-    function addDays(base, n) {
-      const d = new Date(base);
-      d.setDate(d.getDate() + n);
-      return iso(d);
-    }
-    function diffDays(isoStr) {
-      if (!isoStr) return null;
-      return Math.round((new Date(isoStr + 'T00:00:00') - todayDate()) / 86400000);
-    }
-    function currentWeekKey() {
-      const d = todayDate();
-      const day = d.getDay() || 7;
-      d.setDate(d.getDate() - day + 1);
-      return iso(d);
-    }
-    function daysUntilSunday() {
-      const day = todayDate().getDay();
-      return day === 0 ? 0 : 7 - day;
-    }
-
-    function normalize(base, idx, old = {}) {
-      return {
-        id: idx + 1,
-        ...base,
-        feitas: Number(old.feitas) || 0,
-        concluido: Boolean(old.concluido),
-        travado: Boolean(old.travado),
-        nota: typeof old.nota === 'string' ? old.nota : '',
-        reviewLevel: Number(old.reviewLevel) || 0,
-        nextReviewDate: old.nextReviewDate || null,
-        lastStudiedDate: old.lastStudiedDate || null,
-        reviewHistory: Array.isArray(old.reviewHistory) ? old.reviewHistory : []
-      };
-    }
+    let pomoInt = null;
 
     function load() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.items) && parsed.items.length === INITIAL_DATA.length) {
-            app.items = INITIAL_DATA.map((b, i) => normalize(b, i, parsed.items[i]));
-            app.meta = { ...app.meta, ...(parsed.meta || {}) };
-            app.meta.weekly = { ...app.meta.weekly, ...(parsed.meta?.weekly || {}) };
-          }
-        }
+        if (raw) state = Object.assign(state, JSON.parse(raw));
       } catch (e) {}
-      if (app.items.length !== INITIAL_DATA.length) {
-        app.items = INITIAL_DATA.map((b, i) => normalize(b, i));
-      }
-      const m = iso(todayDate()).slice(0, 7);
-      if (app.meta.shieldsMonth !== m) {
-        app.meta.shieldsMonth = m;
-        app.meta.shieldsLeft = 2;
-      }
-      const wk = currentWeekKey();
-      if (app.meta.weekly.weekKey !== wk) {
-        app.meta.weekly.weekKey = wk;
-        app.meta.weekly.doneQ = 0;
-        app.meta.weekly.doneR = 0;
-        app.meta.weekly.sealEarned = false;
-      }
-      save();
-    }
-
-    function save() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(app)); } catch (e) {}
-    }
-
-    function logActivity() {
-      const t = iso(todayDate());
-      if (app.meta.lastActiveDate !== t) {
-        if (!app.meta.lastActiveDate) app.meta.streak = 1;
-        else {
-          const diff = Math.round((new Date(t + 'T00:00:00') - new Date(app.meta.lastActiveDate + 'T00:00:00')) / 86400000);
-          if (diff === 1) app.meta.streak += 1;
-          else if (diff === 2 && app.meta.shieldsLeft > 0) {
-            app.meta.shieldsLeft -= 1;
-            app.meta.streak += 1;
-            toast('Escudo mensal ativado para proteger seu streak!');
-          } else if (diff > 1) app.meta.streak = 1;
+      INITIAL_DATA.forEach(it => {
+        if (!state.items[it.id]) {
+          state.items[it.id] = { feitas: 0, done: false, pinned: false, nota: '', formula: '', link: DEFAULT_LINKS[it.id] || '', lastDone: null, srsDays: 7 };
         }
-        app.meta.lastActiveDate = t;
+      });
+      INITIAL_DATA.forEach(it => {
+        if (!state.items[it.id].link && DEFAULT_LINKS[it.id]) state.items[it.id].link = DEFAULT_LINKS[it.id];
+        if (!state.items[it.id].srsDays) state.items[it.id].srsDays = 7;
+      });
+      document.documentElement.setAttribute('data-theme', state.theme || 'light');
+    }
+    function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+    function vib() { if (navigator.vibrate) navigator.vibrate(15); }
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
+
+    function recordActivity(q = 1) {
+      const d = todayStr();
+      state.history[d] = (state.history[d] || 0) + q;
+      if (state.lastDay !== d) {
+        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = (state.lastDay === y) ? state.streak + 1 : 1;
+        state.lastDay = d;
       }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
       save();
     }
 
-    function trackWeekly(qDelta = 0, rDelta = 0) {
-      app.meta.weekly.doneQ += qDelta;
-      app.meta.weekly.doneR += rDelta;
-      if (!app.meta.weekly.sealEarned &&
-          app.meta.weekly.doneQ >= app.meta.weekly.targetQ &&
-          app.meta.weekly.doneR >= app.meta.weekly.targetR) {
-        app.meta.weekly.sealEarned = true;
-        app.meta.xp += 100;
-        toast('Contrato Semanal cumprido! +100 XP e Selo da Semana!');
-      }
-      save();
-    }
-
-    // =========================================================================
-    // MECÂNICA 2: RECOMPENSA VARIÁVEL (BAÚ DE XP / ESCUDOS)
-    // =========================================================================
-    function rollVariableReward(baseXP = 20, contextLabel = 'Ação concluída') {
-      const r = Math.random();
-      let title = '';
-      let desc = '';
-      let xpGain = baseXP;
-
-      if (r < 0.16) {
-        xpGain = baseXP * 2;
-        title = 'Crítico 2x XP!';
-        desc = `${contextLabel}. Sorte grande: você ganhou +${xpGain} XP!`;
-      } else if (r < 0.30) {
-        app.meta.shieldsLeft += 1;
-        xpGain = baseXP + 10;
-        title = '+1 Escudo de Streak!';
-        desc = `${contextLabel}. Você ganhou +1 escudo mensal e +${xpGain} XP.`;
-      } else if (r < 0.58) {
-        xpGain = baseXP + 25;
-        title = 'Bônus de Velocidade!';
-        desc = `${contextLabel}. Ritmo forte: +${xpGain} XP adicionados.`;
-      } else {
-        xpGain = baseXP + 15;
-        title = '+15 XP Extra!';
-        desc = `${contextLabel}. Recompensa bônus: total de +${xpGain} XP.`;
-      }
-
-      app.meta.xp = (app.meta.xp || 0) + xpGain;
-      save();
-      document.getElementById('rw-title').textContent = title;
-      document.getElementById('rw-desc').textContent = desc;
-      document.getElementById('reward-modal').classList.remove('hidden');
-      updateChrome();
-    }
-    function closeRewardModal() { document.getElementById('reward-modal').classList.add('hidden'); }
-
-    function useShield() {
-      if (app.meta.shieldsLeft <= 0) return toast('Você não tem mais escudos neste mês.');
-      const t = iso(todayDate());
-      if (app.meta.lastActiveDate === t) return toast('Seu streak de hoje já está garantido.');
-      app.meta.shieldsLeft -= 1;
-      app.meta.lastActiveDate = t;
-      save();
-      refresh();
-      toast(`Escudo ativado! Restam ${app.meta.shieldsLeft}.`);
-    }
-
-    function advanceSimDays(n) {
-      app.meta.simDayOffset = (app.meta.simDayOffset || 0) + n;
-      save();
-      refresh();
-      toast(`Simulando dia +${app.meta.simDayOffset}`);
-    }
-    function resetSimDays() {
-      app.meta.simDayOffset = 0;
-      save();
-      refresh();
-      toast('Data restaurada para hoje.');
-    }
-
-    // =========================================================================
-    // ESTATÍSTICAS, PRÉ-REQUISITOS & PREVISÃO DE QUEDA (RETENÇÃO)
-    // =========================================================================
-    function getCourseProg(cad) {
-      const list = app.items.filter(i => i.cadeira === cad);
-      const done = list.filter(i => i.concluido).length;
-      return { done, total: list.length, pct: list.length ? Math.round((done / list.length) * 100) : 0 };
-    }
-
-    function getPhaseRetention(ph) {
-      const list = app.items.filter(i => i.fase === ph);
-      const started = list.filter(i => i.concluido || i.feitas > 0 || i.travado);
-      if (started.length === 0) return null;
-      const overdue = list.filter(i => i.nextReviewDate && diffDays(i.nextReviewDate) <= 0).length;
-      const stuck = list.filter(i => i.travado).length;
-      const daysSince = app.meta.lastActiveDate
-        ? Math.max(0, Math.round((todayDate() - new Date(app.meta.lastActiveDate + 'T00:00:00')) / 86400000))
-        : 0;
-      const peak = 96;
-      const drop = overdue * 7 + stuck * 5 + Math.min(20, daysSince * 3);
-      const current = Math.max(35, peak - drop);
-      return { peak, current, overdue, stuck, dropping: current < 85 };
-    }
-
-    function getLock(cad) {
-      if (app.meta.freeMode) return { locked: false, missing: [] };
-      const reqs = PREREQS[cad];
-      if (!reqs) return { locked: false, missing: [] };
-      const missing = [];
-      for (const r of reqs) {
-        const p = getCourseProg(r);
-        if (p.pct < 60) missing.push({ name: r, pct: p.pct });
-      }
-      return { locked: missing.length > 0, missing };
-    }
-
-    function getDue() {
-      return app.items.filter(i => (i.concluido || i.travado) && i.nextReviewDate && diffDays(i.nextReviewDate) <= 0);
-    }
-
-    function getStats() {
-      const total = app.items.length;
-      const done = app.items.filter(i => i.concluido).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      const qMeta = app.items.reduce((a, b) => a + b.meta, 0);
-      const qDone = app.items.reduce((a, b) => a + b.feitas, 0);
-      const qPct = qMeta ? Math.min(100, Math.round((qDone / qMeta) * 100)) : 0;
-      const due = getDue().length;
-      return { total, done, pct, qMeta, qDone, qPct, due };
-    }
-
-    function suggestedTopic() {
-      return app.items.find(i => !i.concluido && !i.travado && !getLock(i.cadeira).locked)
-        || app.items.find(i => !i.concluido && !getLock(i.cadeira).locked)
-        || app.items.find(i => !i.concluido)
-        || app.items[0];
-    }
-
-    // =========================================================================
-    // NAVEGAÇÃO
-    // =========================================================================
     function switchTab(tab) {
-      currentTab = tab;
-      ['hoje', 'arvore', 'trilha', 'revisoes', 'lab'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        const d = document.getElementById(`nav-${t}-d`);
-        const m = document.getElementById(`nav-${t}-m`);
-        if (t === tab) {
-          d.className = 'w-full min-h-[42px] flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 transition-colors';
-          m.className = 'relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-400 transition-colors';
-        } else {
-          d.className = 'w-full min-h-[42px] flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors';
-          m.className = 'relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors';
-        }
+      ['hoje', 'trilha', 'lista'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      refresh();
-    }
-
-    function updateChrome() {
-      const s = getStats();
-      document.getElementById('hdr-xp').textContent = `${app.meta.xp || 0} XP`;
-      document.getElementById('hdr-streak').textContent = `${app.meta.streak}d`;
-      document.getElementById('side-pct').textContent = `${s.pct}%`;
-      document.getElementById('side-bar').style.width = `${s.pct}%`;
-      document.getElementById('side-sub').textContent = `${s.done} de ${s.total} tópicos`;
-
-      const bd = document.getElementById('badge-rev-d');
-      const bm = document.getElementById('badge-rev-m');
-      if (s.due > 0) {
-        bd.textContent = s.due; bd.classList.remove('hidden');
-        bm.textContent = s.due; bm.classList.remove('hidden');
-      } else {
-        bd.classList.add('hidden');
-        bm.classList.add('hidden');
-      }
-
-      document.getElementById('sim-badge').textContent = app.meta.simDayOffset ? `Dia +${app.meta.simDayOffset}` : 'Hoje';
-      document.getElementById('sim-reset-btn').classList.toggle('hidden', !app.meta.simDayOffset);
-    }
-
-    function refresh() {
-      updateChrome();
-      if (currentTab === 'hoje') renderHoje();
-      if (currentTab === 'arvore') renderArvore();
-      if (currentTab === 'trilha') renderTrilha();
-      if (currentTab === 'revisoes') renderRevisoes();
-      if (currentTab === 'lab') {
-        document.getElementById('pomo-sessions').textContent = app.meta.pomoSessions || 0;
-        updatePace();
-      }
-    }
-
-    // =========================================================================
-    // RENDER: ABA HOJE
-    // =========================================================================
-    function renderHoje() {
-      const s = getStats();
-      const sug = suggestedTopic();
-
-      document.getElementById('mission-course').textContent = sug.cadeira;
-      document.getElementById('mission-title').textContent = sug.topico;
-      document.getElementById('mission-stuck-badge').classList.toggle('hidden', !sug.travado);
-      document.getElementById('mission-desc').textContent = s.due > 0
-        ? `Você tem ${s.due} ${s.due === 1 ? 'revisão pendente' : 'revisões pendentes'}. Faça uma sessão rápida ou use o Modo 5 Minutos.`
-        : `Nenhuma revisão vencida. Avance neste tópico (${sug.feitas}/${sug.meta || 'prática'}).`;
-
-      // Contrato Semanal
-      const wk = app.meta.weekly;
-      const dSun = daysUntilSunday();
-      document.getElementById('wk-deadline').textContent = dSun === 0
-        ? 'Último dia! Meta vence hoje (domingo)'
-        : `${dSun} ${dSun === 1 ? 'dia restante' : 'dias restantes'} até domingo`;
-      const qPct = Math.min(100, Math.round((wk.doneQ / Math.max(1, wk.targetQ)) * 100));
-      const rPct = Math.min(100, Math.round((wk.doneR / Math.max(1, wk.targetR)) * 100));
-      document.getElementById('wk-q-text').textContent = `${wk.doneQ} / ${wk.targetQ}`;
-      document.getElementById('wk-r-text').textContent = `${wk.doneR} / ${wk.targetR}`;
-      document.getElementById('wk-q-bar').style.width = `${qPct}%`;
-      document.getElementById('wk-r-bar').style.width = `${rPct}%`;
-      document.getElementById('wk-seal').classList.toggle('hidden', !wk.sealEarned);
-
-      // KPIs
-      document.getElementById('kpi-done').textContent = s.done;
-      document.getElementById('kpi-done-pct').textContent = `${s.pct}% concluído`;
-      document.getElementById('kpi-q').textContent = s.qDone;
-      document.getElementById('kpi-q-meta').textContent = `/${s.qMeta}`;
-      document.getElementById('kpi-q-bar').style.width = `${s.qPct}%`;
-      document.getElementById('kpi-streak').textContent = `${app.meta.streak}d`;
-      document.getElementById('kpi-shields').textContent = app.meta.shieldsLeft;
-      document.getElementById('kpi-due').textContent = s.due;
-      document.getElementById('kpi-due-sub').textContent = s.due > 0 ? 'Resolver agora →' : 'Tudo em dia';
-      document.getElementById('kpi-due-sub').className = s.due > 0
-        ? 'text-xs font-semibold text-rose-600 dark:text-rose-400'
-        : 'text-xs font-medium text-teal-700 dark:text-teal-400';
-
-      // Progresso & Retenção por Fase
-      document.getElementById('phases-progress').innerHTML = PHASES.map(ph => {
-        const list = app.items.filter(i => i.fase === ph);
-        const done = list.filter(i => i.concluido).length;
-        const pct = Math.round((done / list.length) * 100);
-        const ret = getPhaseRetention(ph);
-
-        const retHtml = ret
-          ? `<div class="flex items-center justify-between text-[11px] pt-0.5">
-              <span class="font-medium ${ret.dropping ? 'text-amber-700 dark:text-amber-400' : 'text-teal-700 dark:text-teal-400'}">
-                Retenção: ${ret.peak}% → <strong>${ret.current}%</strong>${ret.overdue > 0 ? ` · ${ret.overdue} rev. atrasada(s)` : ''}
-              </span>
-              <span class="w-20 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden shrink-0">
-                <span class="block h-full rounded-full ${ret.current < 70 ? 'bg-rose-500' : ret.current < 85 ? 'bg-amber-500' : 'bg-teal-600'}" style="width:${ret.current}%"></span>
-              </span>
-            </div>`
-          : '';
-
-        return `<div class="space-y-1.5">
-          <div class="flex items-center justify-between text-sm">
-            <span class="font-medium text-slate-800 dark:text-slate-200">${ph}</span>
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">${done}/${list.length} (${pct}%)</span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full bg-teal-700 rounded-full transition-all duration-500" style="width:${pct}%"></div>
-          </div>
-          ${retHtml}
-        </div>`;
-      }).join('');
-    }
-
-    // =========================================================================
-    // MECÂNICA 1: MODO 5 MINUTOS (ANTI-PREGUIÇA)
-    // =========================================================================
-    function startMini5() {
-      clearInterval(mini5Timer);
-      mini5Sec = 5 * 60;
-      document.getElementById('mini5-panel').classList.remove('hidden');
-      document.getElementById('mini5-time').textContent = fmtTime(mini5Sec);
-      mini5Timer = setInterval(() => {
-        mini5Sec--;
-        document.getElementById('mini5-time').textContent = fmtTime(Math.max(0, mini5Sec));
-        if (mini5Sec <= 0) {
-          clearInterval(mini5Timer);
-          toast('5 minutos concluídos! Clique em "+1 questão concluída" para salvar.');
-        }
-      }, 1000);
-    }
-    function cancelMini5() {
-      clearInterval(mini5Timer);
-      document.getElementById('mini5-panel').classList.add('hidden');
-    }
-    function completeMini5() {
-      clearInterval(mini5Timer);
-      document.getElementById('mini5-panel').classList.add('hidden');
-      const sug = suggestedTopic();
-      sug.feitas += 1;
-      sug.lastStudiedDate = iso(todayDate());
-      logActivity();
-      trackWeekly(1, 0);
-      if (sug.meta > 0 && sug.feitas >= sug.meta && !sug.concluido) {
-        sug.concluido = true;
-        sug.travado = false;
-        sug.reviewLevel = 0;
-        sug.nextReviewDate = addDays(todayDate(), SRS_LADDER[0].days);
-      }
-      save();
-      refresh();
-      rollVariableReward(15, `Modo 5 Minutos em ${sug.cadeira}`);
-    }
-
-    // =========================================================================
-    // MECÂNICA 4: BOTÃO "TRAVEI (10 MIN)"
-    // =========================================================================
-    function openStuckModal(id) {
-      activeStuckId = id;
-      const i = app.items.find(x => x.id === id);
-      if (!i) return;
-      document.getElementById('stuck-topic-label').textContent = `${i.cadeira} — ${i.topico}`;
-      document.getElementById('stuck-note').value = '';
-      document.getElementById('stuck-modal').classList.remove('hidden');
-    }
-    function closeStuckModal() {
-      document.getElementById('stuck-modal').classList.add('hidden');
-      activeStuckId = null;
-    }
-    function confirmStuck() {
-      const i = app.items.find(x => x.id === activeStuckId);
-      if (!i) return;
-      const reason = document.getElementById('stuck-note').value.trim();
-      const stamp = `[Travado ${iso(todayDate())}] `;
-      i.nota = (i.nota ? i.nota + '\n' : '') + stamp + (reason || 'Revisei por 10 min e decidi pular para retomar amanhã.');
-      i.travado = true;
-      i.reviewLevel = 0;
-      i.nextReviewDate = addDays(todayDate(), 1);
-      logActivity();
-      save();
-      closeStuckModal();
-      refresh();
-      toast('Tópico marcado como Travado e agendado para revisão amanhã (+1d).');
-    }
-
-    // Contrato semanal modal
-    function openWeeklyModal() {
-      document.getElementById('wk-in-q').value = app.meta.weekly.targetQ;
-      document.getElementById('wk-in-r').value = app.meta.weekly.targetR;
-      document.getElementById('weekly-modal').classList.remove('hidden');
-    }
-    function closeWeeklyModal() { document.getElementById('weekly-modal').classList.add('hidden'); }
-    function saveWeeklyTarget() {
-      app.meta.weekly.targetQ = Math.max(1, Number(document.getElementById('wk-in-q').value) || 15);
-      app.meta.weekly.targetR = Math.max(1, Number(document.getElementById('wk-in-r').value) || 2);
-      app.meta.weekly.sealEarned = app.meta.weekly.doneQ >= app.meta.weekly.targetQ && app.meta.weekly.doneR >= app.meta.weekly.targetR;
-      save();
-      closeWeeklyModal();
-      refresh();
-      toast('Contrato semanal atualizado!');
-    }
-    function resetWeeklyProgress() {
-      app.meta.weekly.doneQ = 0;
-      app.meta.weekly.doneR = 0;
-      app.meta.weekly.sealEarned = false;
-      save();
-      closeWeeklyModal();
-      refresh();
-      toast('Contadores da semana zerados.');
-    }
-
-    // =========================================================================
-    // RENDER: ABA ÁRVORE
-    // =========================================================================
-    function toggleFreeMode() {
-      app.meta.freeMode = !app.meta.freeMode;
-      save();
-      renderArvore();
-      toast(app.meta.freeMode ? 'Modo Livre ativado — todas as cadeiras liberadas.' : 'Pré-requisitos reativados.');
-    }
-
-    function renderArvore() {
-      const pill = document.getElementById('free-mode-pill');
-      pill.textContent = app.meta.freeMode ? 'ON' : 'OFF';
-      pill.className = app.meta.freeMode
-        ? 'px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-700 text-white'
-        : 'px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
-
-      document.getElementById('tree-list').innerHTML = PHASES.map(ph => {
-        const ret = getPhaseRetention(ph);
-        const cads = [...new Set(app.items.filter(i => i.fase === ph).map(i => i.cadeira))];
-        const cards = cads.map(c => {
-          const p = getCourseProg(c);
-          const lock = getLock(c);
-          const safe = c.replace(/'/g, "\\'");
-          const badge = lock.locked
-            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Bloqueada</span>`
-            : p.pct === 100
-              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300">Concluída</span>`
-              : p.pct > 0
-                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">Em andamento</span>`
-                : `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Desbloqueada</span>`;
-
-          return `<button onclick="openCourse('${ph}','${safe}')" ${lock.locked ? 'disabled' : ''}
-            class="w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111827] ${lock.locked ? 'opacity-65 cursor-not-allowed' : 'hover:border-teal-600 transition-colors'} space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="font-semibold text-sm text-slate-900 dark:text-white leading-snug">${c}</div>
-              ${badge}
-            </div>
-            ${lock.locked ? `<div class="text-xs text-slate-500 dark:text-slate-400">Requer ≥ 60% em: ${lock.missing.map(m => `${m.name.split(' (')[0]} (${m.pct}%)`).join(', ')}</div>` : ''}
-            <div class="flex items-center gap-2.5">
-              <div class="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full ${p.pct === 100 ? 'bg-teal-700' : 'bg-blue-600'} rounded-full" style="width:${p.pct}%"></div>
-              </div>
-              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums shrink-0">${p.done}/${p.total}</span>
-            </div>
-          </button>`;
-        }).join('');
-
-        return `<div class="space-y-2.5">
-          <div class="flex items-center justify-between px-1 gap-2">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">${ph}</h2>
-            ${ret ? `<span class="text-[11px] font-semibold ${ret.dropping ? 'text-amber-600 dark:text-amber-400' : 'text-teal-700 dark:text-teal-400'}">Retenção ${ret.current}%</span>` : ''}
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${cards}</div>
-        </div>`;
-      }).join('');
-    }
-
-    function openCourse(ph, cad) {
-      if (getLock(cad).locked) return;
-      selectedPhase = ph;
-      openCadeiras.add(cad);
-      renderFilterPills();
-      switchTab('trilha');
-    }
-
-    // =========================================================================
-    // RENDER: ABA TRILHA
-    // =========================================================================
-    function renderFilterPills() {
-      const types = ['Todos', 'Teoria', 'Simulacao', 'Projeto', 'Normas', 'Negocios'];
-      document.getElementById('type-pills').innerHTML = types.map(t => {
-        const active = selectedType === t;
-        return `<button onclick="setType('${t}')" class="shrink-0 min-h-[34px] px-3 rounded-full text-xs font-medium border transition-colors ${active ? 'bg-teal-700 text-white border-teal-700' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${t}</button>`;
-      }).join('');
-
-      document.getElementById('phase-pills').innerHTML = ['Todas', ...PHASES].map(p => {
-        const active = selectedPhase === p;
-        const lbl = p === 'Todas' ? 'Todas as fases' : p.replace(/^Fase \d+: /, '');
-        return `<button onclick="setPhase('${p}')" class="shrink-0 min-h-[34px] px-3 rounded-full text-xs font-medium border transition-colors ${active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${lbl}</button>`;
-      }).join('');
-    }
-
-    function setType(t) { selectedType = t; renderFilterPills(); renderTrilha(); }
-    function setPhase(p) { selectedPhase = p; renderFilterPills(); renderTrilha(); }
-    function toggleCad(c) { openCadeiras.has(c) ? openCadeiras.delete(c) : openCadeiras.add(c); renderTrilha(); }
-
-    function renderTrilha() {
-      const q = document.getElementById('search-input').value.trim().toLowerCase();
-      const st = document.getElementById('filter-status').value;
-      const filtered = app.items.filter(i => {
-        if (selectedPhase !== 'Todas' && i.fase !== selectedPhase) return false;
-        if (selectedType !== 'Todos' && i.tipo !== selectedType) return false;
-        if (st === 'Pendentes' && i.concluido) return false;
-        if (st === 'Concluidos' && !i.concluido) return false;
-        if (st === 'Travados' && !i.travado) return false;
-        if (q && !`${i.fase} ${i.cadeira} ${i.topico} ${i.tipo}`.toLowerCase().includes(q)) return false;
-        return true;
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
       });
-      document.getElementById('trilha-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'itens'}`;
+      renderAll();
+    }
 
-      const groups = {};
-      filtered.forEach(i => {
-        if (!groups[i.cadeira]) groups[i.cadeira] = { fase: i.fase, cadeira: i.cadeira, items: [] };
-        groups[i.cadeira].items.push(i);
-      });
-
-      document.getElementById('accordion-list').innerHTML = Object.values(groups).map(g => {
-        const lock = getLock(g.cadeira);
-        const open = q.length > 0 || st === 'Travados' || openCadeiras.has(g.cadeira);
-        const done = g.items.filter(i => i.concluido).length;
-        const pct = Math.round((done / g.items.length) * 100);
-        const safe = g.cadeira.replace(/'/g, "\\'");
-
-        const rows = open ? g.items.map(i => {
-          const badgeCls = TYPE_STYLES[i.tipo] || TYPE_STYLES.Teoria;
-          const diff = i.nextReviewDate ? diffDays(i.nextReviewDate) : null;
-          const srsPill = diff !== null
-            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${diff <= 0 ? 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300' : 'bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300'}">${SRS_LADDER[Math.min(i.reviewLevel, 4)].label} · ${diff <= 0 ? 'vencida' : `em ${diff}d`}</span>`
-            : '';
-          const stuckPill = i.travado
-            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">Travado</span>`
-            : '';
-          const hasNote = i.nota && i.nota.trim().length > 0;
-
-          return `<div class="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-3 ${i.concluido ? 'bg-slate-50/70 dark:bg-slate-800/20' : ''}">
-            <div class="flex items-start gap-3">
-              <input type="checkbox" ${i.concluido ? 'checked' : ''} ${lock.locked ? 'disabled' : ''} onchange="toggleDone(${i.id})" class="clean-check mt-0.5" />
-              <div class="min-w-0 flex-1 space-y-1.5">
-                <div class="text-sm leading-relaxed ${i.concluido ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">${i.topico}</div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${badgeCls}">${i.tipo}</span>
-                  ${stuckPill}
-                  ${srsPill}
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${!i.concluido && !lock.locked ? `<button onclick="openStuckModal(${i.id})" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-600 hover:border-rose-300 flex items-center justify-center transition-colors" title="Travei (10 min)" aria-label="Travei">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-                </button>` : ''}
-                <button onclick="openNotes(${i.id})" class="w-9 h-9 rounded-lg border ${hasNote ? 'border-teal-600 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300' : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'} flex items-center justify-center transition-colors" aria-label="Abrir notas">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                </button>
-              </div>
-            </div>
-            ${i.meta > 0 ? `<div class="flex items-center justify-between gap-2 pl-8">
-              <span class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">Questões: <strong class="text-slate-800 dark:text-slate-200">${i.feitas}/${i.meta}</strong></span>
-              <div class="inline-flex items-center gap-1.5">
-                <button onclick="updateQuestions(${i.id},-1)" ${lock.locked ? 'disabled' : ''} class="min-h-[38px] min-w-[38px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700">−</button>
-                <button onclick="updateQuestions(${i.id},1)" ${lock.locked ? 'disabled' : ''} class="min-h-[38px] px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-700">+1</button>
-                <button onclick="updateQuestions(${i.id},5)" ${lock.locked ? 'disabled' : ''} class="min-h-[38px] px-3 rounded-lg bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-900/50">+5</button>
-              </div>
-            </div>` : ''}
-          </div>`;
-        }).join('') : '';
-
-        return `<div class="surface-card overflow-hidden ${lock.locked ? 'opacity-70' : ''}">
-          <button onclick="toggleCad('${safe}')" class="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-            <div class="min-w-0">
-              <div class="text-xs text-slate-500 dark:text-slate-400">${g.fase}${lock.locked ? ' · Bloqueada' : ''}</div>
-              <div class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white leading-snug mt-0.5">${g.cadeira}</div>
-            </div>
-            <div class="flex items-center gap-2.5 shrink-0">
-              <span class="text-xs font-semibold ${pct === 100 ? 'text-teal-700 dark:text-teal-400' : 'text-slate-500 dark:text-slate-400'} tabular-nums">${done}/${g.items.length}</span>
-              <svg class="w-4 h-4 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-            </div>
-          </button>
-          ${rows}
-        </div>`;
-      }).join('') || `<div class="surface-card p-8 text-center text-sm text-slate-500 dark:text-slate-400">Nenhum tópico encontrado com esses filtros.</div>`;
+    function addQ(id, delta) {
+      const st = state.items[id];
+      const base = INITIAL_DATA.find(x => x.id === id);
+      st.feitas = Math.max(0, st.feitas + delta);
+      if (delta > 0) {
+        state.xp += delta * 5;
+        recordActivity(delta);
+        vib();
+      }
+      if (st.feitas >= base.meta && !st.done) {
+        st.done = true; st.lastDone = todayStr();
+        state.xp += 25; toast('Tópico concluído! +25 XP');
+      }
+      save(); renderAll();
     }
 
     function toggleDone(id) {
-      const i = app.items.find(x => x.id === id);
-      if (!i || getLock(i.cadeira).locked) return;
-      i.concluido = !i.concluido;
-      if (i.concluido) {
-        i.travado = false;
-        const added = (i.meta > 0 && i.feitas === 0) ? i.meta : 0;
-        if (added > 0) i.feitas = i.meta;
-        i.reviewLevel = 0;
-        i.nextReviewDate = addDays(todayDate(), SRS_LADDER[0].days);
-        i.lastStudiedDate = iso(todayDate());
-        logActivity();
-        trackWeekly(added, 0);
-        save();
-        refresh();
-        rollVariableReward(25, `Tópico concluído em ${i.cadeira}`);
-      } else {
-        i.nextReviewDate = null;
-        i.reviewLevel = 0;
-        save();
-        refresh();
+      const st = state.items[id];
+      st.done = !st.done;
+      if (st.done) {
+        st.lastDone = todayStr();
+        state.xp += 25;
+        recordActivity(1);
+        vib();
       }
+      save(); renderAll();
     }
 
-    function updateQuestions(id, delta) {
-      const i = app.items.find(x => x.id === id);
-      if (!i || getLock(i.cadeira).locked) return;
-      const wasDone = i.concluido;
-      i.feitas = Math.max(0, i.feitas + delta);
-      if (delta > 0) {
-        i.lastStudiedDate = iso(todayDate());
-        app.meta.xp = (app.meta.xp || 0) + delta * 5;
-        logActivity();
-        trackWeekly(delta, 0);
+    function togglePin(id) {
+      state.items[id].pinned = !state.items[id].pinned;
+      toast(state.items[id].pinned ? 'Fixado no Hoje!' : 'Removido do Hoje');
+      save(); renderAll();
+    }
+
+    function isSrsDue(st) {
+      if (!st.done || !st.lastDone) return false;
+      const interval = st.srsDays || 7;
+      const diff = (Date.now() - new Date(st.lastDone).getTime()) / 86400000;
+      return diff >= interval;
+    }
+    function srsRate(id, level) {
+      const st = state.items[id];
+      const cur = st.srsDays || 7;
+      if (level === 'hard') st.srsDays = 1;
+      else if (level === 'ok') st.srsDays = Math.min(30, Math.round(cur * 1.6));
+      else st.srsDays = Math.min(90, Math.round(cur * 2.5));
+      st.done = true;
+      st.lastDone = todayStr();
+      state.xp += 10;
+      recordActivity(1);
+      vib();
+      save();
+      renderAll();
+      toast(`SRS atualizado: revisar em ${st.srsDays} dia(s)`);
+    }
+
+    function renderStats() {
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-xp').textContent = state.xp;
+      const doneCount = INITIAL_DATA.filter(i => state.items[i.id].done).length;
+      const pct = Math.round((doneCount / INITIAL_DATA.length) * 100);
+      document.getElementById('overall-pct').textContent = `${doneCount}/${INITIAL_DATA.length} (${pct}%)`;
+      document.getElementById('overall-bar').style.width = pct + '%';
+
+      // ETA
+      const totalQ = Object.values(state.history).reduce((a, b) => a + b, 0);
+      const remQ = INITIAL_DATA.reduce((sum, it) => sum + Math.max(0, it.meta - state.items[it.id].feitas), 0);
+      if (totalQ > 0) {
+        const weekly = Math.max(5, Math.round(totalQ / Math.max(1, Object.keys(state.history).length) * 5));
+        const weeks = Math.ceil(remQ / weekly);
+        document.getElementById('eta-text').textContent = `Faltam ~${remQ} questões (~${weeks} semanas no ritmo de ${weekly}/sem).`;
       }
-      if (i.meta > 0 && i.feitas >= i.meta && !wasDone) {
-        i.concluido = true;
-        i.travado = false;
-        i.reviewLevel = 0;
-        i.nextReviewDate = addDays(todayDate(), SRS_LADDER[0].days);
-        save();
-        refresh();
-        rollVariableReward(25, `Meta batida em ${i.cadeira}`);
+
+      // Pinned
+      const pinned = INITIAL_DATA.filter(i => state.items[i.id].pinned);
+      const pEl = document.getElementById('pinned-list');
+      if (!pinned.length) {
+        pEl.innerHTML = 'Fixe tópicos na Trilha ou Lista para aparecerem aqui.';
+      } else {
+        pEl.innerHTML = pinned.map(it => renderTopicCard(it)).join('');
+      }
+
+      // Heatmap 12 weeks
+      const hm = document.getElementById('heatmap');
+      let html = '';
+      for (let w = 11; w >= 0; w--) {
+        html += '<div class="hm-col">';
+        for (let d = 6; d >= 0; d--) {
+          const dt = new Date(Date.now() - (w * 7 + d) * 86400000).toISOString().slice(0, 10);
+          const c = state.history[dt] || 0;
+          const cls = c === 0 ? '' : c < 3 ? 'hm-1' : c < 8 ? 'hm-2' : 'hm-3';
+          html += `<div class="hm-cell ${cls}" title="${dt}: ${c} questões"></div>`;
+        }
+        html += '</div>';
+      }
+      hm.innerHTML = html;
+    }
+
+    function renderTopicCard(it) {
+      const st = state.items[it.id];
+      return `
+        <div class="topic-item">
+          <div class="topic-top">
+            <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleDone('${it.id}')" style="transform:scale(1.25); margin-top:2px;" />
+            <div class="topic-title">${it.topico}</div>
+            ${it.prio ? '<span class="badge prio">Prio</span>' : '<span class="badge">Base</span>'}
+          </div>
+          ${it.prereq ? `<div class="prereq-tip">💡 ${it.prereq}</div>` : ''}
+          <div class="topic-actions">
+            <div class="muted">Questões: <b>${st.feitas}/${it.meta}</b></div>
+            <div class="q-btns">
+              <button class="btn sm secondary" onclick="addQ('${it.id}', -1)">-</button>
+              <button class="btn sm" onclick="addQ('${it.id}', 1)">+1</button>
+              <button class="btn sm" onclick="addQ('${it.id}', 5)">+5</button>
+              <button class="btn sm secondary" onclick="togglePin('${it.id}')">${st.pinned ? '📌' : '📍'}</button>
+              <button class="btn sm secondary" onclick="openTopicModal('${it.id}')">📝</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function setTrilhaFilter(f, btn) {
+      trilhaFilter = f;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderTrilha();
+    }
+
+    function renderTrilha() {
+      const container = document.getElementById('trilha-container');
+      const phases = [...new Set(INITIAL_DATA.map(i => i.fase))];
+      let html = '';
+      phases.forEach(fase => {
+        const phaseItems = INITIAL_DATA.filter(i => i.fase === fase);
+        const cadeiras = [...new Set(phaseItems.map(i => i.cadeira))];
+        const visibleCadeiras = cadeiras.filter(c => {
+          const items = phaseItems.filter(x => x.cadeira === c);
+          if (trilhaFilter === 'prio') return items.some(x => x.prio);
+          if (trilhaFilter === 'srs') return items.some(x => isSrsDue(state.items[x.id]));
+          return true;
+        });
+        if (!visibleCadeiras.length) return;
+        html += `<div class="phase-banner"><h3>${fase}</h3><p>${visibleCadeiras.length} módulos</p></div><div class="path-wrap">`;
+        visibleCadeiras.forEach((cad, idx) => {
+          const items = phaseItems.filter(x => x.cadeira === cad);
+          const done = items.filter(x => state.items[x.id].done).length;
+          const allDone = done === items.length;
+          const srs = items.some(x => isSrsDue(state.items[x.id]));
+          const offset = idx % 3 === 1 ? 'offset-r' : idx % 3 === 2 ? 'offset-l' : '';
+          html += `
+            <div class="node-row ${offset}">
+              <button class="node-btn ${allDone ? 'done' : ''} ${srs ? 'srs-due' : ''}" onclick="openDrawer('${cad.replace(/'/g, "\'")}')">
+                ${allDone ? '✓' : done > 0 ? done : '★'}
+              </button>
+              <div class="node-label">${cad}</div>
+              <div class="node-sub">${done}/${items.length} tópicos</div>
+            </div>`;
+        });
+        html += '</div>';
+      });
+      container.innerHTML = html || '<div class="muted" style="text-align:center; padding:20px;">Nenhum módulo neste filtro.</div>';
+    }
+
+    function openDrawer(cadeira) {
+      document.getElementById('drawer-title').textContent = cadeira;
+      const items = INITIAL_DATA.filter(i => i.cadeira === cadeira);
+      document.getElementById('drawer-body').innerHTML = items.map(renderTopicCard).join('');
+      document.getElementById('drawer-overlay').classList.remove('hidden');
+    }
+    function closeDrawer() { document.getElementById('drawer-overlay').classList.add('hidden'); }
+
+    function setListFilter(f, btn) {
+      listFilter = f;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderLista();
+    }
+
+    function renderLista() {
+      const container = document.getElementById('lista-container');
+      const cadeiras = [...new Set(INITIAL_DATA.map(i => i.cadeira))];
+      let html = '';
+      cadeiras.forEach(cad => {
+        let items = INITIAL_DATA.filter(i => i.cadeira === cad);
+        if (listFilter === 'prio') items = items.filter(i => i.prio);
+        if (listFilter === 'pending') items = items.filter(i => !state.items[i.id].done);
+        if (listFilter === 'done') items = items.filter(i => state.items[i.id].done);
+        if (!items.length) return;
+        const done = items.filter(i => state.items[i.id].done).length;
+        const isOpen = !!openCadeiras[cad];
+        html += `
+          <button class="accordion-header" onclick="toggleCad('${cad.replace(/'/g, "\'")}')">
+            <span>${cad}</span>
+            <span class="muted">${done}/${items.length} ${isOpen ? '▲' : '▼'}</span>
+          </button>
+          <div class="${isOpen ? '' : 'hidden'}">${items.map(renderTopicCard).join('')}</div>`;
+      });
+      container.innerHTML = html || '<div class="muted" style="text-align:center; padding:20px;">Nada encontrado neste filtro.</div>';
+    }
+    function toggleCad(cad) { openCadeiras[cad] = !openCadeiras[cad]; renderLista(); }
+
+    function openTopicModal(id) {
+      activeTopicId = id;
+      const it = INITIAL_DATA.find(x => x.id === id);
+      const st = state.items[id];
+      document.getElementById('tm-title').textContent = it.topico;
+      document.getElementById('tm-nota-input').value = st.nota || '';
+      document.getElementById('tm-formula-input').value = st.formula || '';
+      document.getElementById('tm-link-input').value = st.link || '';
+      document.getElementById('topic-overlay').classList.remove('hidden');
+    }
+    function closeTopicModal() { document.getElementById('topic-overlay').classList.add('hidden'); activeTopicId = null; }
+    function setTmTab(tab, btn) {
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      ['nota', 'formula', 'questao', 'link'].forEach(t => document.getElementById('tm-' + t).classList.toggle('hidden', t !== tab));
+      if (tab === 'questao') loadNextQuestion();
+    }
+    function appendTag(tag) {
+      const el = document.getElementById('tm-nota-input');
+      el.value = (el.value ? el.value + '
+' : '') + tag;
+      el.focus();
+    }
+    
+    let Q_BANK = {};
+    fetch('./questoes.json').then(r => r.json()).then(d => { Q_BANK = d; }).catch(() => {});
+    function toggleQEl(elId) { document.getElementById(elId).classList.toggle('hidden'); }
+    function loadNextQuestion() {
+      if (!activeTopicId) return;
+      document.getElementById('q-dica').classList.add('hidden');
+      document.getElementById('q-gabarito').classList.add('hidden');
+      let q = null;
+      const bankList = Q_BANK[activeTopicId] || [];
+      const hasGen = window.VoltGerador && window.VoltGerador.hasGenerator(activeTopicId);
+      if (hasGen && (Math.random() < 0.6 || !bankList.length)) {
+        q = window.VoltGerador.generate(activeTopicId);
+      } else if (bankList.length) {
+        q = bankList[Math.floor(Math.random() * bankList.length)];
+      } else if (hasGen) {
+        q = window.VoltGerador.generate(activeTopicId);
+      }
+      if (!q) {
+        document.getElementById('q-fonte').textContent = 'Sem questão cadastrada';
+        document.getElementById('q-enunciado').textContent = 'Adicione este tópico no questoes.json.';
+        document.getElementById('q-dica').textContent = '';
+        document.getElementById('q-gabarito').textContent = '';
         return;
       }
-      save();
-      refresh();
+      document.getElementById('q-fonte').textContent = q.fonte || 'VoltTrilha';
+      document.getElementById('q-enunciado').textContent = q.enunciado;
+      document.getElementById('q-dica').textContent = q.dica ? '💡 ' + q.dica : '';
+      document.getElementById('q-gabarito').textContent = '✅ ' + q.gabarito;
     }
 
-    // =========================================================================
-    // RENDER: ABA REVISÕES (SRS)
-    // =========================================================================
-    function renderRevisoes() {
-      const due = getDue();
-      const up = app.items
-        .filter(i => (i.concluido || i.travado) && i.nextReviewDate && diffDays(i.nextReviewDate) > 0)
-        .sort((a, b) => a.nextReviewDate.localeCompare(b.nextReviewDate));
-
-      document.getElementById('rev-due-count').textContent = `${due.length} ${due.length === 1 ? 'pendente' : 'pendentes'}`;
-
-      document.getElementById('rev-due-list').innerHTML = due.length === 0
-        ? `<div class="surface-card p-6 text-center text-sm text-slate-500 dark:text-slate-400">Nenhuma revisão vencida agora. Marque tópicos na Trilha ou use +1d acima para testar.</div>`
-        : due.map(i => {
-          const st = SRS_LADDER[Math.min(i.reviewLevel, 4)];
-          const diff = diffDays(i.nextReviewDate);
-          return `<div class="surface-card p-4 sm:p-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium">
-                <span class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 font-semibold">${st.label}</span>
-                ${i.travado ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-semibold">Travado</span>` : ''}
-                <span class="px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 font-semibold">${diff === 0 ? 'Vence hoje' : `Atrasada ${Math.abs(diff)}d`}</span>
-                <span class="text-slate-500 dark:text-slate-400">${i.cadeira}</span>
-              </div>
-              <button onclick="openNotes(${i.id})" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">Notas</button>
-            </div>
-            <div class="font-semibold text-base text-slate-900 dark:text-white leading-snug">${i.topico}</div>
-            <div class="text-sm text-slate-600 dark:text-slate-300">Resolva <strong>${st.quota} questões</strong> para avançar o nível de memória.</div>
-            <div class="flex flex-col sm:flex-row gap-2 pt-1">
-              <button onclick="completeSRS(${i.id})" class="flex-1 min-h-[42px] px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition-colors">Feito! (+${st.quota} questões)</button>
-              <button onclick="failSRS(${i.id})" class="min-h-[42px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors">Travei / Errei</button>
-            </div>
-          </div>`;
-        }).join('');
-
-      document.getElementById('rev-upcoming-list').innerHTML = up.length === 0
-        ? `<div class="surface-card p-5 text-center text-sm text-slate-500 dark:text-slate-400">Nenhuma revisão futura agendada ainda.</div>`
-        : up.map(i => {
-          const d = diffDays(i.nextReviewDate);
-          const st = SRS_LADDER[Math.min(i.reviewLevel, 4)];
-          return `<div class="surface-card p-3.5 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${i.cadeira} · em ${d} ${d === 1 ? 'dia' : 'dias'}${i.travado ? ' · Travado' : ''}</div>
-              <div class="text-sm font-medium text-slate-900 dark:text-white truncate mt-0.5">${i.topico}</div>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">${st.label}</span>
-          </div>`;
-        }).join('');
+    function openTopicLink() {
+      const u = document.getElementById('tm-link-input').value.trim();
+      if (u) window.open(u, '_blank');
+    }
+    function saveTopicModal() {
+      if (!activeTopicId) return;
+      const st = state.items[activeTopicId];
+      st.nota = document.getElementById('tm-nota-input').value;
+      st.formula = document.getElementById('tm-formula-input').value;
+      st.link = document.getElementById('tm-link-input').value.trim();
+      save(); closeTopicModal(); toast('Salvo!');
     }
 
-    function completeSRS(id) {
-      const i = app.items.find(x => x.id === id);
-      if (!i) return;
-      const st = SRS_LADDER[Math.min(i.reviewLevel, 4)];
-      if (i.meta > 0) i.feitas += st.quota;
-      i.travado = false;
-      i.reviewHistory.push({ date: iso(todayDate()), level: i.reviewLevel, ok: true });
-      i.reviewLevel = Math.min(4, i.reviewLevel + 1);
-      const nx = SRS_LADDER[i.reviewLevel];
-      i.nextReviewDate = addDays(todayDate(), nx.days);
-      i.lastStudiedDate = iso(todayDate());
-      logActivity();
-      trackWeekly(st.quota, 1);
-      save();
-      refresh();
-      rollVariableReward(30, `Revisão ${st.label} concluída! Próxima em +${nx.days}d`);
+    function flashReview() {
+      const pool = INITIAL_DATA.filter(i => state.items[i.id].done || isSrsDue(state.items[i.id]));
+      const src = pool.length ? pool : INITIAL_DATA;
+      const picks = [...src].sort(() => Math.random() - 0.5).slice(0, 3);
+      document.getElementById('drawer-title').textContent = '⚡ Revisão Relâmpago (5m)';
+      document.getElementById('drawer-body').innerHTML = picks.map(renderTopicCard).join('');
+      document.getElementById('drawer-overlay').classList.remove('hidden');
     }
 
-    function failSRS(id) {
-      const i = app.items.find(x => x.id === id);
-      if (!i) return;
-      i.reviewHistory.push({ date: iso(todayDate()), level: i.reviewLevel, ok: false });
-      i.travado = true;
-      i.reviewLevel = 0;
-      i.nextReviewDate = addDays(todayDate(), 1);
-      logActivity();
-      save();
-      refresh();
-      toast('Reagendada para R1 amanhã (+1 dia).');
-    }
-
-    // =========================================================================
-    // POMODORO, RITMO 2030, NOTAS & BACKUP
-    // =========================================================================
-    function fmtTime(sec) {
-      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-    }
-
-    function setPomoMode(mode) {
-      pomoMode = mode;
-      clearInterval(pomoTimer);
-      pomoRunning = false;
-      pomoTotal = mode === 'focus' ? 25 * 60 : mode === 'short' ? 5 * 60 : 15 * 60;
-      pomoSec = pomoTotal;
-      ['focus', 'short', 'long'].forEach(m => {
-        document.getElementById(`pm-${m}`).className = m === mode
-          ? 'flex-1 min-h-[38px] rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-colors'
-          : 'flex-1 min-h-[38px] rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 transition-colors';
-      });
-      updatePomoUI();
-    }
-
+    // Pomodoro
     function updatePomoUI() {
-      const str = fmtTime(pomoSec);
-      document.getElementById('pomo-display').textContent = str;
-      document.getElementById('fm-time').textContent = str;
-      const lbl = pomoRunning ? 'Pausar' : 'Iniciar';
-      document.getElementById('pomo-start').textContent = lbl;
-      document.getElementById('fm-btn').textContent = lbl;
+      const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
+      const s = String(pomoSec % 60).padStart(2, '0');
+      document.getElementById('pomo-timer').textContent = `${m}:${s}`;
     }
-
-    function togglePomodoro() {
-      if (pomoRunning) {
-        clearInterval(pomoTimer);
-        pomoRunning = false;
+    function togglePomo() {
+      if (pomoInt) {
+        clearInterval(pomoInt); pomoInt = null;
+        document.getElementById('pomo-toggle').textContent = 'Iniciar';
       } else {
-        pomoRunning = true;
-        pomoTimer = setInterval(() => {
+        document.getElementById('pomo-toggle').textContent = 'Pausar';
+        pomoInt = setInterval(() => {
           pomoSec--;
-          updatePomoUI();
           if (pomoSec <= 0) {
-            clearInterval(pomoTimer);
-            pomoRunning = false;
-            if (pomoMode === 'focus') {
-              app.meta.pomoSessions = (app.meta.pomoSessions || 0) + 1;
-              logActivity();
-              save();
-              document.getElementById('pomo-sessions').textContent = app.meta.pomoSessions;
-              rollVariableReward(25, 'Sessão Pomodoro concluída!');
-              setPomoMode('short');
-            } else {
-              toast('Pausa finalizada!');
-              setPomoMode('focus');
-            }
+            clearInterval(pomoInt); pomoInt = null; pomoSec = 0;
+            toast('Tempo encerrado!'); vib();
+            document.getElementById('pomo-toggle').textContent = 'Iniciar';
           }
+          updatePomoUI();
         }, 1000);
       }
+    }
+    function resetPomo(min, label) {
+      if (pomoInt) { clearInterval(pomoInt); pomoInt = null; }
+      pomoSec = min * 60;
+      document.getElementById('pomo-mode').textContent = label;
+      document.getElementById('pomo-toggle').textContent = 'Iniciar';
       updatePomoUI();
-    }
-
-    function resetPomodoro() { setPomoMode(pomoMode); }
-
-    function openFocusModal() {
-      const sug = suggestedTopic();
-      activeFocusTopicId = sug.id;
-      document.getElementById('fm-topic').textContent = sug.topico;
-      document.getElementById('focus-modal').classList.remove('hidden');
-      if (!pomoRunning) togglePomodoro();
-    }
-    function closeFocusModal() { document.getElementById('focus-modal').classList.add('hidden'); }
-
-    function updatePace() {
-      const s = getStats();
-      const weeksTo2030 = 208;
-      const itemsRem = s.total - s.done;
-      const qRem = Math.max(0, s.qMeta - s.qDone);
-      document.getElementById('pace-items-rem').textContent = itemsRem;
-      document.getElementById('pace-items-wk').textContent = `${(itemsRem / weeksTo2030).toFixed(1)}/sem`;
-      document.getElementById('pace-q-rem').textContent = qRem;
-      document.getElementById('pace-q-wk').textContent = `${Math.ceil(qRem / weeksTo2030)}/sem`;
-
-      const rate = Number(document.getElementById('pace-slider').value);
-      document.getElementById('pace-slider-lbl').textContent = `${rate} q/sem`;
-      const wks = Math.ceil(qRem / rate);
-      const eta = new Date(); eta.setDate(eta.getDate() + wks * 7);
-      const m = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-      document.getElementById('pace-eta').textContent = qRem === 0 ? 'Todas as questões concluídas!' : `Previsão de término: ${m[eta.getMonth()]}/${eta.getFullYear()} (${wks} sem)`;
-    }
-
-    function openNotes(id) {
-      activeNoteId = id;
-      const i = app.items.find(x => x.id === id);
-      if (!i) return;
-      document.getElementById('nd-cadeira').textContent = i.cadeira;
-      document.getElementById('nd-topico').textContent = i.topico;
-      document.getElementById('nd-text').value = i.nota || '';
-      document.getElementById('notes-overlay').classList.remove('hidden');
-      document.getElementById('notes-drawer').classList.add('open');
-    }
-    function closeNotes() {
-      document.getElementById('notes-overlay').classList.add('hidden');
-      document.getElementById('notes-drawer').classList.remove('open');
-      activeNoteId = null;
-    }
-    function saveNote() {
-      if (activeNoteId === null) return;
-      const i = app.items.find(x => x.id === activeNoteId);
-      if (i) { i.nota = document.getElementById('nd-text').value; save(); }
     }
 
     function exportJSON() {
-      download('roadmap_engenharia_backup.json', JSON.stringify(app, null, 2), 'application/json');
-      toast('Backup JSON exportado!');
-    }
-    function exportCSV() {
-      const h = ['ID','Fase','Cadeira','Topico','Tipo','Meta','Feitas','Concluido','Travado','SRS_Nivel','Proxima_Revisao','Nota'];
-      const rows = app.items.map(i => [i.id,i.fase,i.cadeira,i.topico,i.tipo,i.meta,i.feitas,i.concluido?'Sim':'Nao',i.travado?'Sim':'Nao',i.reviewLevel,i.nextReviewDate||'',i.nota||''].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','));
-      download('roadmap_engenharia_progresso.csv', [h.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
-      toast('Planilha CSV exportada!');
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'volttrilha_backup.json';
+      a.click();
+      toast('Backup exportado!');
     }
     function importJSON(ev) {
-      const f = ev.target.files[0];
-      if (!f) return;
+      const f = ev.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed && Array.isArray(parsed.items) && parsed.items.length === INITIAL_DATA.length) {
-            app.items = INITIAL_DATA.map((b, i) => normalize(b, i, parsed.items[i]));
-            app.meta = { ...app.meta, ...(parsed.meta || {}) };
-            app.meta.weekly = { ...app.meta.weekly, ...(parsed.meta?.weekly || {}) };
-            applyTheme(); save(); refresh(); toast('Backup restaurado!');
-          } else toast('Arquivo inválido.');
-        } catch (err) { toast('Erro ao ler JSON.'); }
+          state = Object.assign(state, parsed);
+          save(); renderAll(); toast('Backup restaurado!');
+        } catch (err) { toast('Arquivo inválido.'); }
       };
       r.readAsText(f);
-      ev.target.value = '';
     }
-    function download(name, content, type) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([content], { type }));
-      a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
+    function resetAll() {
+      localStorage.removeItem(STORE_KEY);
+      state = { items: {}, xp: 0, streak: 0, lastDay: null, history: {}, theme: state.theme };
+      load(); renderAll(); toast('Progresso zerado.');
     }
 
-    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
-    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
-    function confirmReset() {
-      app.items = INITIAL_DATA.map((b, i) => normalize(b, i));
-      app.meta = {
-        theme: app.meta.theme, xp: 0, streak: 0, lastActiveDate: null,
-        shieldsLeft: 2, shieldsMonth: iso(todayDate()).slice(0, 7),
-        freeMode: false, pomoSessions: 0, simDayOffset: 0,
-        weekly: { weekKey: currentWeekKey(), targetQ: 15, targetR: 2, doneQ: 0, doneR: 0, sealEarned: false }
-      };
-      save(); closeResetModal(); refresh(); toast('Progresso zerado.');
-    }
-
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastT);
-      window._toastT = setTimeout(() => el.classList.add('hidden'), 2800);
+    function renderAll() {
+      renderStats();
+      renderTrilha();
+      renderLista();
+      if (!document.getElementById('drawer-overlay').classList.contains('hidden')) {
+        const title = document.getElementById('drawer-title').textContent;
+        if (!title.startsWith('⚡')) openDrawer(title);
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       load();
-      applyTheme();
-      setPomoMode('focus');
-      renderFilterPills();
-      switchTab('hoje');
+      renderAll();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     });
   </script>
-  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');</script>
 </body>
 </html>

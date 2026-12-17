@@ -1,0 +1,922 @@
+{
+  "1.01": [
+    {
+      "fonte": "[Fácil] Cálculo I (Básico)",
+      "enunciado": "Calcule lim (x→3) (x² - 9)/(x - 3).",
+      "dica": "Fatore x² - 9.",
+      "gabarito": "x + 3 em x=3 dá 6."
+    },
+    {
+      "fonte": "[Médio] Stewart / MIT 18.01",
+      "enunciado": "Calcule lim (x→0) [ (√(1+x) - √(1-x)) / x ] sem L'Hôpital.",
+      "dica": "Multiplique pelo conjugado.",
+      "gabarito": "2 / (√(1+x)+√(1-x)) em x=0 dá 1."
+    },
+    {
+      "fonte": "[Difícil] MIT 18.01 (Desafio)",
+      "enunciado": "Calcule lim (x→0) [ (1 - cos x) / x² ].",
+      "dica": "Use 1 - cos x = 2·sin²(x/2) e o limite fundamental.",
+      "gabarito": "2·(1/4) = 1/2."
+    }
+  ],
+  "1.02": [
+    {
+      "fonte": "[Fácil] Cálculo I (Básico)",
+      "enunciado": "A função f(x) = 1/(x-2) é contínua em x = 2?",
+      "dica": "Verifique se f(2) existe.",
+      "gabarito": "Não, pois o denominador zera em x = 2 (descontinuidade infinita)."
+    },
+    {
+      "fonte": "[Médio] Stewart",
+      "enunciado": "Ache c para que f(x) = { cx²+2x (x<2); x³-cx (x≥2) } seja contínua em R.",
+      "dica": "Iguale os limites laterais em x=2.",
+      "gabarito": "4c + 4 = 8 - 2c ⇒ c = 2/3."
+    },
+    {
+      "fonte": "[Difícil] TVI (Aplicação)",
+      "enunciado": "Mostre que x³ + x - 1 = 0 tem ao menos uma raiz real em (0, 1).",
+      "dica": "Avalie f(0) e f(1) e aplique o TVI.",
+      "gabarito": "f(0) = -1 < 0 e f(1) = 1 > 0; como f é contínua, existe raiz em (0,1)."
+    }
+  ],
+  "1.03": [
+    {
+      "fonte": "[Fácil] Cálculo I (Básico)",
+      "enunciado": "Derive f(x) = 3x⁴ - 5x² + 7.",
+      "dica": "Regra da potência termo a termo.",
+      "gabarito": "f'(x) = 12x³ - 10x."
+    },
+    {
+      "fonte": "[Médio] MIT 18.01",
+      "enunciado": "Determine dy/dx para y = sin(cos(x²)).",
+      "dica": "Regra da cadeia em 3 camadas.",
+      "gabarito": "-2x·sin(x²)·cos(cos(x²))."
+    },
+    {
+      "fonte": "[Difícil] MIT 18.01 (Desafio)",
+      "enunciado": "Derive y = x^x para x > 0.",
+      "dica": "Aplique ln dos dois lados antes de derivar.",
+      "gabarito": "ln y = x·ln x ⇒ y'/y = ln x + 1 ⇒ y' = x^x(ln x + 1)."
+    }
+  ],
+  "1.04": [
+    {
+      "fonte": "[Fácil] Cálculo I (Básico)",
+      "enunciado": "Em x² + y² = 25, ache dy/dx.",
+      "dica": "Derive em relação a x.",
+      "gabarito": "2x + 2yy' = 0 ⇒ y' = -x/y."
+    },
+    {
+      "fonte": "[Médio] Stewart",
+      "enunciado": "Na curva x³ + y³ = 6xy, encontre y' em (3, 3).",
+      "dica": "Regra do produto em 6xy.",
+      "gabarito": "27 + 27y' = 18 + 18y' ⇒ y' = -1."
+    },
+    {
+      "fonte": "[Difícil] Stewart (Desafio)",
+      "enunciado": "Ache a reta tangente à elipse x²/4 + y² = 1 no ponto (√2, √2/2).",
+      "dica": "Derive implicitamente para achar m.",
+      "gabarito": "y' = -x/(4y) = -1/2. Reta: y - √2/2 = -½(x - √2)."
+    }
+  ],
+  "1.05": [
+    {
+      "fonte": "[Fácil] Cálculo I (Básico)",
+      "enunciado": "Ache o vértice (mínimo) de f(x) = x² - 6x + 5.",
+      "dica": "Resolva f'(x) = 0.",
+      "gabarito": "2x - 6 = 0 ⇒ x = 3, f(3) = -4."
+    },
+    {
+      "fonte": "[Médio] Stewart",
+      "enunciado": "Cerque um campo retangular de 2400 m de cerca à beira de um rio (3 lados). Dimensões de área máxima?",
+      "dica": "2x + y = 2400, maximize xy.",
+      "gabarito": "x = 600 m e y = 1200 m (720.000 m²)."
+    },
+    {
+      "fonte": "[Difícil] Engenharia (Desafio)",
+      "enunciado": "Uma lata cilíndrica fechada deve ter volume V fixo. Qual razão h/r minimiza o material (área total)?",
+      "dica": "V = πr²h, minimize A = 2πr² + 2πrh.",
+      "gabarito": "h = 2r (altura igual ao diâmetro, h/r = 2)."
+    }
+  ],
+  "1.06": [
+    {
+      "fonte": "[Fácil] Cálculo I (Básico)",
+      "enunciado": "O raio de um círculo cresce a 2 cm/s. Com que taxa cresce a área quando r = 5 cm?",
+      "dica": "dA/dt = 2πr·dr/dt.",
+      "gabarito": "2π·5·2 = 20π cm²/s."
+    },
+    {
+      "fonte": "[Médio] Stewart",
+      "enunciado": "Escada de 5 m desliza afastando a base a 1,2 m/s. Velocidade do topo quando a base está a 3 m?",
+      "dica": "x² + y² = 25.",
+      "gabarito": "y=4 ⇒ dy/dt = -(3·1,2)/4 = -0,9 m/s."
+    },
+    {
+      "fonte": "[Difícil] Stewart (Desafio)",
+      "enunciado": "Um cone invertido (r=2 m, h=4 m) enche de água a 2 m³/min. Taxa de subida do nível quando h = 2 m?",
+      "dica": "r = h/2 ⇒ V = (π/12)h³.",
+      "gabarito": "dV/dt = (π/4)h²·dh/dt ⇒ dh/dt = 2/π m/min."
+    }
+  ],
+  "1.07": [
+    {
+      "fonte": "[Fácil] Cálculo I (Básico)",
+      "enunciado": "Calcule lim (x→0) (sin x)/x por L'Hôpital.",
+      "dica": "Derive numerador e denominador.",
+      "gabarito": "cos(0)/1 = 1."
+    },
+    {
+      "fonte": "[Médio] MIT 18.01",
+      "enunciado": "Use Maclaurin até grau 3 para e^x e ache lim (x→0) (e^x - 1 - x)/x².",
+      "dica": "e^x = 1 + x + x²/2 + ...",
+      "gabarito": "1/2."
+    },
+    {
+      "fonte": "[Difícil] Engenharia (Aproximação)",
+      "enunciado": "Use Taylor de 2ª ordem em torno de x=0 para aproximar √(1+x) e estime √(1,04).",
+      "dica": "f(x) ≈ 1 + x/2 - x²/8.",
+      "gabarito": "1 + 0,02 - 0,0002 = 1,0198."
+    }
+  ],
+  "1.08": [
+    {
+      "fonte": "[Fácil] Cálculo I (Básico)",
+      "enunciado": "Calcule ∫ 2x·cos(x²) dx.",
+      "dica": "u = x², du = 2x dx.",
+      "gabarito": "sin(x²) + C."
+    },
+    {
+      "fonte": "[Médio] MIT 18.01",
+      "enunciado": "Calcule ∫ x·e^(-2x) dx.",
+      "dica": "Partes: u = x, dv = e^(-2x)dx.",
+      "gabarito": "-(x/2)e^(-2x) - (1/4)e^(-2x) + C."
+    },
+    {
+      "fonte": "[Difícil] MIT 18.01 (Desafio)",
+      "enunciado": "Calcule ∫ ln(x) dx.",
+      "dica": "Partes: u = ln(x), dv = dx.",
+      "gabarito": "x·ln(x) - x + C."
+    }
+  ],
+  "1.09": [
+    {
+      "fonte": "[Fácil] Cálculo I (Básico)",
+      "enunciado": "Calcule ∫ sin²(x) dx.",
+      "dica": "Use sin²x = (1 - cos 2x)/2.",
+      "gabarito": "x/2 - sin(2x)/4 + C."
+    },
+    {
+      "fonte": "[Médio] MIT 18.01",
+      "enunciado": "Decomponha (3x+5)/[(x-1)(x+3)] em frações parciais.",
+      "dica": "Método de Heaviside.",
+      "gabarito": "2/(x-1) + 1/(x+3)."
+    },
+    {
+      "fonte": "[Difícil] MIT 18.01 (Desafio)",
+      "enunciado": "Calcule ∫ dx / (x² + a²).",
+      "dica": "Substituição x = a·tan(θ).",
+      "gabarito": "(1/a)·arctan(x/a) + C."
+    }
+  ],
+  "1.10": [
+    {
+      "fonte": "[Fácil] Álgebra Linear (Básico)",
+      "enunciado": "Resolva: x + y = 5 e x - y = 1.",
+      "dica": "Some as duas equações.",
+      "gabarito": "x = 3, y = 2."
+    },
+    {
+      "fonte": "[Médio] Strang (MIT 18.06)",
+      "enunciado": "Para qual k o sistema x+2y=3; 2x+ky=6 tem infinitas soluções?",
+      "dica": "Linha 2 múltipla da 1.",
+      "gabarito": "k = 4."
+    },
+    {
+      "fonte": "[Difícil] Strang (MIT 18.06)",
+      "enunciado": "O que significa uma matriz A ter um pivô nulo durante a eliminação gaussiana (sem troca de linhas)?",
+      "dica": "Relacione com posto e determinante.",
+      "gabarito": "Se não houver linha abaixo para trocar, A é singular (det = 0, posto incompleto)."
+    }
+  ],
+  "1.11": [
+    {
+      "fonte": "[Fácil] Álgebra Linear (Básico)",
+      "enunciado": "Qual a dimensão do espaço R⁴?",
+      "dica": "Número de vetores da base canônica.",
+      "gabarito": "4."
+    },
+    {
+      "fonte": "[Médio] Strang (MIT 18.06)",
+      "enunciado": "v1=(1,2,0), v2=(2,4,0), v3=(0,0,1) formam base de R³?",
+      "dica": "Verifique se são LI.",
+      "gabarito": "Não, v2 = 2v1; geram um plano (dimensão 2)."
+    },
+    {
+      "fonte": "[Difícil] Strang (Teorema do Posto)",
+      "enunciado": "Se A é 3×5 com posto r = 3, qual a dimensão do espaço nulo N(A)?",
+      "dica": "dim N(A) = n - r.",
+      "gabarito": "5 - 3 = 2."
+    }
+  ],
+  "1.12": [
+    {
+      "fonte": "[Fácil] Álgebra Linear (Básico)",
+      "enunciado": "Os vetores (1, 2) e (-2, 1) são ortogonais?",
+      "dica": "Calcule o produto interno.",
+      "gabarito": "1(-2) + 2(1) = 0 ⇒ Sim."
+    },
+    {
+      "fonte": "[Médio] Strang",
+      "enunciado": "Projete b = (1, 2) sobre a = (1, 1).",
+      "dica": "p = [(aᵀb)/(aᵀa)]a.",
+      "gabarito": "(1,5; 1,5)."
+    },
+    {
+      "fonte": "[Difícil] Strang (Mínimos Quadrados)",
+      "enunciado": "Qual a equação normal para achar x̂ quando Ax = b não tem solução?",
+      "dica": "Multiplique por Aᵀ.",
+      "gabarito": "AᵀA x̂ = Aᵀb."
+    }
+  ],
+  "1.13": [
+    {
+      "fonte": "[Fácil] Álgebra Linear (Básico)",
+      "enunciado": "Quais os autovalores da matriz diagonal diag(4, -1)?",
+      "dica": "Estão na diagonal principal.",
+      "gabarito": "λ₁ = 4, λ₂ = -1."
+    },
+    {
+      "fonte": "[Médio] Strang (MIT 18.06)",
+      "enunciado": "Ache os autovalores de A = [[2,1],[1,2]].",
+      "dica": "det(A - λI) = 0.",
+      "gabarito": "λ₁ = 3, λ₂ = 1 (autovetores ortogonais)."
+    },
+    {
+      "fonte": "[Difícil] Strang (SVD)",
+      "enunciado": "Na decomposição SVD A = UΣVᵀ, o que são os valores singulares σ_i em Σ?",
+      "dica": "Relacione com AᵀA.",
+      "gabarito": "São as raízes quadradas positivas dos autovalores de AᵀA (e AAᵀ)."
+    }
+  ],
+  "1.14": [
+    {
+      "fonte": "[Fácil] Física I (Básico)",
+      "enunciado": "Um corpo de 2 kg acelera a 3 m/s². Qual a força resultante?",
+      "dica": "F = m·a.",
+      "gabarito": "6 N."
+    },
+    {
+      "fonte": "[Médio] Halliday / MIT 8.01",
+      "enunciado": "Bloco de 5 kg em plano de 30° com μ_s = 0,6 escorrega?",
+      "dica": "Compare μ_s com tan(30°).",
+      "gabarito": "Não, pois tan(30°)≈0,577 < 0,6."
+    },
+    {
+      "fonte": "[Difícil] MIT 8.01 (Desafio)",
+      "enunciado": "Qual a tensão mínima em um fio para girar um bloco de massa m em círculo vertical de raio R sem afrouxar no topo?",
+      "dica": "No topo: mg = mv²/R.",
+      "gabarito": "T_topo = 0 quando v_min = √(gR)."
+    }
+  ],
+  "1.15": [
+    {
+      "fonte": "[Fácil] Física I (Básico)",
+      "enunciado": "Qual a energia cinética de 2 kg a 4 m/s?",
+      "dica": "K = ½mv².",
+      "gabarito": "16 J."
+    },
+    {
+      "fonte": "[Médio] MIT 8.01",
+      "enunciado": "Mola (k=200 N/m) comprimida 0,2 m lança bloco de 1 kg sem atrito. Qual v_max?",
+      "dica": "½kx² = ½mv².",
+      "gabarito": "≈ 2,83 m/s."
+    },
+    {
+      "fonte": "[Difícil] MIT 8.01 (Colisão)",
+      "enunciado": "Por que em uma colisão perfeitamente inelástica o momento se conserva mas a energia cinética não?",
+      "dica": "Forças internas vs deformação.",
+      "gabarito": "Sem forças externas resultantes, ΔP=0; parte de K vira calor/som/deformação."
+    }
+  ],
+  "1.16": [
+    {
+      "fonte": "[Fácil] Física I (Básico)",
+      "enunciado": "Uma força de 10 N é aplicada perpendicularmente a 0,5 m do eixo. Qual o torque?",
+      "dica": "τ = r·F.",
+      "gabarito": "5 N·m."
+    },
+    {
+      "fonte": "[Médio] MIT 8.01",
+      "enunciado": "Um disco sólido rolando chega à base mais rápido ou mais devagar que um bloco deslizando sem atrito?",
+      "dica": "Parte da energia vai para rotação.",
+      "gabarito": "Mais devagar: √(4gh/3) vs √(2gh)."
+    },
+    {
+      "fonte": "[Difícil] MIT 8.01 (Oscilações)",
+      "enunciado": "Qual o período de um pêndulo simples de comprimento L = 1 m (g ≈ 9,8 m/s²)?",
+      "dica": "T = 2π√(L/g).",
+      "gabarito": "≈ 2,01 s."
+    }
+  ],
+  "1.17": [
+    {
+      "fonte": "[Fácil] Digital (Básico)",
+      "enunciado": "Simplifique A + A·B pela álgebra booleana.",
+      "dica": "Coloque A em evidência.",
+      "gabarito": "A(1 + B) = A."
+    },
+    {
+      "fonte": "[Médio] Tocci",
+      "enunciado": "Simplifique F = A'B'C' + A'BC' + AB'C' + ABC'.",
+      "dica": "Isole C'.",
+      "gabarito": "F = C'."
+    },
+    {
+      "fonte": "[Difícil] De Morgan (Desafio)",
+      "enunciado": "Aplique o Teorema de De Morgan em F = (A·B + C')'.",
+      "dica": "Troque · por + e barre cada termo.",
+      "gabarito": "F = (A' + B') · C."
+    }
+  ],
+  "1.18": [
+    {
+      "fonte": "[Fácil] Digital (Básico)",
+      "enunciado": "Quantos estados distintos possui um registrador de 8 bits?",
+      "dica": "2^n.",
+      "gabarito": "256 estados (0 a 255)."
+    },
+    {
+      "fonte": "[Médio] Harris & Harris",
+      "enunciado": "Mínimo de flip-flops para contador módulo 12?",
+      "dica": "2^n ≥ 12.",
+      "gabarito": "4 flip-flops."
+    },
+    {
+      "fonte": "[Difícil] FSM (Desafio)",
+      "enunciado": "Qual a principal diferença entre uma máquina de estados Moore e uma Mealy?",
+      "dica": "Dependência da saída.",
+      "gabarito": "Moore: saída depende só do estado atual. Mealy: saída depende do estado atual E das entradas."
+    }
+  ],
+  "1.19": [
+    {
+      "fonte": "[Fácil] Python (Básico)",
+      "enunciado": "Como criar um vetor de 0 a 9 em NumPy?",
+      "dica": "Função arange.",
+      "gabarito": "np.arange(10)."
+    },
+    {
+      "fonte": "[Médio] MIT 6.1000",
+      "enunciado": "Qual a diferença entre A * B e A @ B em NumPy (2D)?",
+      "dica": "Hadamard vs matricial.",
+      "gabarito": "* é elemento a elemento; @ é multiplicação matricial."
+    },
+    {
+      "fonte": "[Difícil] SciPy (Desafio)",
+      "enunciado": "Qual função do NumPy calcula autovalores e autovetores de uma matriz A?",
+      "dica": "Submódulo linalg.",
+      "gabarito": "vals, vecs = np.linalg.eig(A)."
+    }
+  ],
+  "2.01": [
+    {
+      "fonte": "[Fácil] Cálculo III (Básico)",
+      "enunciado": "Para f(x,y) = x²y, ache ∂f/∂x.",
+      "dica": "Trate y como constante.",
+      "gabarito": "2xy."
+    },
+    {
+      "fonte": "[Médio] MIT 18.02",
+      "enunciado": "Ache ∇f(1,0) para f(x,y) = x²y + e^y.",
+      "dica": "(∂f/∂x, ∂f/∂y).",
+      "gabarito": "(0, 2)."
+    },
+    {
+      "fonte": "[Difícil] MIT 18.02 (Desafio)",
+      "enunciado": "Em que direção f(x,y) cresce mais rapidamente a partir de um ponto?",
+      "dica": "Propriedade geométrica do gradiente.",
+      "gabarito": "Na direção e sentido do vetor gradiente ∇f."
+    }
+  ],
+  "2.02": [
+    {
+      "fonte": "[Fácil] Cálculo III (Básico)",
+      "enunciado": "Em coordenadas polares, qual é o jacobiano dA = ? dr dθ?",
+      "dica": "Fator de escala polar.",
+      "gabarito": "r dr dθ."
+    },
+    {
+      "fonte": "[Médio] MIT 18.02",
+      "enunciado": "O que relaciona o Teorema da Divergência (Gauss)?",
+      "dica": "Fluxo na superfície vs volume.",
+      "gabarito": "∬ E·dA = ∭ (∇·E) dV."
+    },
+    {
+      "fonte": "[Difícil] MIT 18.02 (Stokes)",
+      "enunciado": "O que relaciona o Teorema de Stokes no eletromagnetismo?",
+      "dica": "Integral de linha fechada vs fluxo do rotacional.",
+      "gabarito": "∮ E·dl = ∬ (∇×E)·dA."
+    }
+  ],
+  "2.03": [
+    {
+      "fonte": "[Fácil] EDOs (Básico)",
+      "enunciado": "Qual a solução geral de y' = 3y?",
+      "dica": "Separação de variáveis.",
+      "gabarito": "y(t) = C·e^(3t)."
+    },
+    {
+      "fonte": "[Médio] Boyce & DiPrima",
+      "enunciado": "Classifique y'' + 4y' + 4y = 0 e escreva a solução.",
+      "dica": "r² + 4r + 4 = 0.",
+      "gabarito": "Criticamente amortecida (r=-2); y = (C₁ + C₂t)e^(-2t)."
+    },
+    {
+      "fonte": "[Difícil] MIT 18.03 (Desafio)",
+      "enunciado": "Qual a solução particular de y' + 2y = 6?",
+      "dica": "Tente y_p constante.",
+      "gabarito": "y_p = 3."
+    }
+  ],
+  "2.04": [
+    {
+      "fonte": "[Fácil] Laplace (Básico)",
+      "enunciado": "Qual a Transformada de Laplace de f(t) = e^(-at)·u(t)?",
+      "dica": "Tabela básica.",
+      "gabarito": "1 / (s + a)."
+    },
+    {
+      "fonte": "[Médio] MIT 18.03",
+      "enunciado": "Ache L⁻¹{ 1 / [s(s+2)] }.",
+      "dica": "Frações parciais.",
+      "gabarito": "½(1 - e^(-2t))·u(t)."
+    },
+    {
+      "fonte": "[Difícil] MIT 18.03 (Desafio)",
+      "enunciado": "Qual a propriedade de Laplace para a derivada y'(t)?",
+      "dica": "Inclui condição inicial.",
+      "gabarito": "s·Y(s) - y(0)."
+    }
+  ],
+  "2.05": [
+    {
+      "fonte": "[Fácil] Física II (Básico)",
+      "enunciado": "Qual a capacitância equivalente de dois capacitores de 10 µF em paralelo?",
+      "dica": "Em paralelo, soma-se.",
+      "gabarito": "20 µF."
+    },
+    {
+      "fonte": "[Médio] Sadiku / MIT 8.02",
+      "enunciado": "Por que capacitores em série resultam em C_eq menor que o menor capacitor?",
+      "dica": "Divisão de tensão.",
+      "gabarito": "1/C_eq = 1/C₁ + 1/C₂."
+    },
+    {
+      "fonte": "[Difícil] MIT 8.02 (Desafio)",
+      "enunciado": "Qual a energia armazenada em um capacitor de 100 µF carregado a 20 V?",
+      "dica": "U = ½CV².",
+      "gabarito": "0,02 J (20 mJ)."
+    }
+  ],
+  "2.06": [
+    {
+      "fonte": "[Fácil] Física II (Básico)",
+      "enunciado": "Qual a força em uma carga em repouso em um campo magnético estático B?",
+      "dica": "F = qvB sinθ.",
+      "gabarito": "Zero (v = 0)."
+    },
+    {
+      "fonte": "[Médio] MIT 8.02",
+      "enunciado": "Espira em campo B crescente para dentro da página: sentido da corrente induzida?",
+      "dica": "Lei de Lenz.",
+      "gabarito": "Anti-horário (gera B para fora)."
+    },
+    {
+      "fonte": "[Difícil] Maxwell (Desafio)",
+      "enunciado": "O que a Lei de Faraday-Lenz afirma em forma diferencial?",
+      "dica": "Rotacional de E.",
+      "gabarito": "∇ × E = -∂B/∂t."
+    }
+  ],
+  "2.07": [
+    {
+      "fonte": "[Fácil] Circuitos (Básico)",
+      "enunciado": "Três resistores de 6 Ω em paralelo equivalem a quanto?",
+      "dica": "R/n.",
+      "gabarito": "2 Ω."
+    },
+    {
+      "fonte": "[Médio] Sadiku",
+      "enunciado": "Quando usar a técnica de Supernó na análise nodal?",
+      "dica": "Fonte de tensão entre nós não-referência.",
+      "gabarito": "Agrupa os nós e aplica LKC no contorno + equação de restrição V_a - V_b = V_s."
+    },
+    {
+      "fonte": "[Difícil] Sadiku (Desafio)",
+      "enunciado": "Quantas equações de malha independentes tem um circuito planar com 5 ramos e 3 nós?",
+      "dica": "m = b - n + 1.",
+      "gabarito": "5 - 3 + 1 = 3 malhas."
+    }
+  ],
+  "2.08": [
+    {
+      "fonte": "[Fácil] Circuitos (Básico)",
+      "enunciado": "Como desligar uma fonte de tensão ideal e uma fonte de corrente ideal?",
+      "dica": "Zerar o valor.",
+      "gabarito": "Fonte de tensão → curto-circuito; Fonte de corrente → circuito aberto."
+    },
+    {
+      "fonte": "[Médio] Sadiku",
+      "enunciado": "Como calcular Rth se houver fontes dependentes?",
+      "dica": "Fonte de teste.",
+      "gabarito": "Desliga fontes independentes, mantém dependentes e aplica V_t/I_t."
+    },
+    {
+      "fonte": "[Difícil] Circuitos (Desafio)",
+      "enunciado": "Em máxima transferência de potência (RL = Rth), qual é o rendimento (eficiência) do circuito?",
+      "dica": "P_RL / P_total.",
+      "gabarito": "50% (metade se perde em Rth)."
+    }
+  ],
+  "2.09": [
+    {
+      "fonte": "[Fácil] Circuitos (Básico)",
+      "enunciado": "Em regime permanente CC, como se comportam um capacitor e um indutor ideais?",
+      "dica": "Derivadas nulas.",
+      "gabarito": "Capacitor → circuito aberto; Indutor → curto-circuito."
+    },
+    {
+      "fonte": "[Médio] MIT 6.2000",
+      "enunciado": "Em RLC série, qual relação entre α e ω₀ dá resposta criticamente amortecida?",
+      "dica": "Limite de oscilação.",
+      "gabarito": "α = ω₀."
+    },
+    {
+      "fonte": "[Difícil] MIT 6.2000 (Desafio)",
+      "enunciado": "Qual a constante de tempo τ de um circuito RL?",
+      "dica": "τ = L/R.",
+      "gabarito": "L / R (em segundos)."
+    }
+  ],
+  "2.10": [
+    {
+      "fonte": "[Fácil] Circuitos CA (Básico)",
+      "enunciado": "Qual a reatância capacitiva Xc de um capacitor?",
+      "dica": "Xc = 1/(ωC).",
+      "gabarito": "1 / (2πfC) Ω (com fase -90°)."
+    },
+    {
+      "fonte": "[Médio] Sadiku",
+      "enunciado": "Indústria com S = 100 kVA e FP = 0,6 indutivo: qual Q capacitivo leva o FP a 1,0?",
+      "dica": "sin(φ) = 0,8.",
+      "gabarito": "80 kVAr."
+    },
+    {
+      "fonte": "[Difícil] Circuitos CA (Desafio)",
+      "enunciado": "No Brasil (ANEEL), qual o fator de potência mínimo de referência para evitar cobrança de reativo excedente?",
+      "dica": "Valor clássico de tarifa.",
+      "gabarito": "0,92."
+    }
+  ],
+  "2.11": [
+    {
+      "fonte": "[Fácil] Numérico (Básico)",
+      "enunciado": "Para que serve o método de Newton-Raphson?",
+      "dica": "Raízes de f(x)=0.",
+      "gabarito": "Encontrar raízes de equações não-lineares usando a derivada f'(x)."
+    },
+    {
+      "fonte": "[Médio] Numérico",
+      "enunciado": "Por que RK4 é preferido em relação a Euler?",
+      "dica": "Ordem do erro.",
+      "gabarito": "Erro global O(h⁴) vs O(h)."
+    },
+    {
+      "fonte": "[Difícil] Numérico (Desafio)",
+      "enunciado": "Qual é o principal risco do método de Newton-Raphson?",
+      "dica": "Divisão por zero.",
+      "gabarito": "Se f'(x) ≈ 0 perto do chute inicial, o método diverge ou oscila."
+    }
+  ],
+  "2.12": [
+    {
+      "fonte": "[Fácil] RISC-V (Básico)",
+      "enunciado": "Quantos registradores de propósito geral tem o RISC-V RV32I?",
+      "dica": "x0 até x31.",
+      "gabarito": "32 registradores (sendo x0 sempre 0)."
+    },
+    {
+      "fonte": "[Médio] Patterson & Hennessy",
+      "enunciado": "Quais os 3 hazards clássicos de pipeline?",
+      "dica": "Hardware, dados e desvio.",
+      "gabarito": "Estrutural, de Dados e de Controle."
+    },
+    {
+      "fonte": "[Difícil] RISC-V (Desafio)",
+      "enunciado": "Qual técnica de hardware resolve a maioria dos hazards de dados sem inserir bolhas (stalls)?",
+      "dica": "Encaminhamento.",
+      "gabarito": "Forwarding (bypass) da saída da ULA direto para a entrada da próxima instrução."
+    }
+  ],
+  "3.01": [
+    {
+      "fonte": "[Fácil] Complexa (Básico)",
+      "enunciado": "Quanto vale j² na engenharia elétrica?",
+      "dica": "Unidade imaginária.",
+      "gabarito": "-1."
+    },
+    {
+      "fonte": "[Médio] MIT 18.04",
+      "enunciado": "O que afirma o Teorema dos Resíduos de Cauchy?",
+      "dica": "Singularidades internas.",
+      "gabarito": "∮ f(z) dz = 2πj · Σ Res(f, z_k)."
+    },
+    {
+      "fonte": "[Difícil] MIT 18.04 (Desafio)",
+      "enunciado": "Quais são as equações de Cauchy-Riemann para analiticidade de f = u + jv?",
+      "dica": "Derivadas parciais.",
+      "gabarito": "∂u/∂x = ∂v/∂y e ∂u/∂y = -∂v/∂x."
+    }
+  ],
+  "3.02": [
+    {
+      "fonte": "[Fácil] Sinais (Básico)",
+      "enunciado": "Qual a identidade de Euler para e^(jθ)?",
+      "dica": "Seno e cosseno.",
+      "gabarito": "cos(θ) + j·sin(θ)."
+    },
+    {
+      "fonte": "[Médio] Oppenheim",
+      "enunciado": "Qual a Transformada de Fourier do impulso δ(t)?",
+      "dica": "Espectro plano.",
+      "gabarito": "1."
+    },
+    {
+      "fonte": "[Difícil] Nyquist (Desafio)",
+      "enunciado": "Se um sinal tem banda máxima de 4 kHz, qual a taxa mínima de amostragem sem aliasing?",
+      "dica": "fs ≥ 2·f_max.",
+      "gabarito": "8 kHz."
+    }
+  ],
+  "3.03": [
+    {
+      "fonte": "[Fácil] DSP (Básico)",
+      "enunciado": "O que significa a sigla FFT?",
+      "dica": "Algoritmo rápido.",
+      "gabarito": "Fast Fourier Transform (Transformada Rápida de Fourier)."
+    },
+    {
+      "fonte": "[Médio] Oppenheim",
+      "enunciado": "Onde ficam os polos de H(z) em um sistema discreto causal BIBO estável?",
+      "dica": "Plano Z.",
+      "gabarito": "Estritamente dentro do círculo unitário (|z| < 1)."
+    },
+    {
+      "fonte": "[Difícil] DSP (Desafio)",
+      "enunciado": "Qual a complexidade da DFT direta vs FFT para N amostras?",
+      "dica": "Ganho computacional.",
+      "gabarito": "DFT: O(N²); FFT: O(N log N)."
+    }
+  ],
+  "3.04": [
+    {
+      "fonte": "[Fácil] Semicondutores (Básico)",
+      "enunciado": "Qual a queda de tensão típica de um diodo de silício polarizado diretamente?",
+      "dica": "Valor clássico.",
+      "gabarito": "≈ 0,7 V."
+    },
+    {
+      "fonte": "[Médio] Stanford EE 116",
+      "enunciado": "Condição de saturação para um MOSFET canal n?",
+      "dica": "V_DS vs V_GS - V_TH.",
+      "gabarito": "V_GS > V_TH e V_DS ≥ V_GS - V_TH."
+    },
+    {
+      "fonte": "[Difícil] Semicondutores (Desafio)",
+      "enunciado": "O que é o efeito de corpo (body effect) em MOSFETs?",
+      "dica": "Tensão fonte-substrato.",
+      "gabarito": "Aumento de V_TH quando V_SB > 0."
+    }
+  ],
+  "3.05": [
+    {
+      "fonte": "[Fácil] Ondas (Básico)",
+      "enunciado": "Qual o valor do coeficiente de reflexão Γ em uma linha perfeitamente casada (ZL = Z0)?",
+      "dica": "Sem onda refletida.",
+      "gabarito": "Γ = 0 (VSWR = 1:1)."
+    },
+    {
+      "fonte": "[Médio] MIT 6.2300",
+      "enunciado": "Linha de 50 Ω com carga 150 Ω: qual Γ e VSWR?",
+      "dica": "Γ = (ZL-Z0)/(ZL+Z0).",
+      "gabarito": "Γ = +0,5 | VSWR = 3:1."
+    },
+    {
+      "fonte": "[Difícil] MIT 6.2300 (Desafio)",
+      "enunciado": "O que acontece na Carta de Smith ao andar 0,25λ (quarto de onda) em uma linha sem perdas?",
+      "dica": "Giro de 180°.",
+      "gabarito": "Um curto vira circuito aberto (e a impedância normalizada se inverte: z → 1/z)."
+    }
+  ],
+  "3.06": [
+    {
+      "fonte": "[Fácil] Probabilidade (Básico)",
+      "enunciado": "Em uma variável gaussiana padrão N(0, 1), qual a média e o desvio padrão?",
+      "dica": "Definição.",
+      "gabarito": "Média = 0, Desvio padrão = 1."
+    },
+    {
+      "fonte": "[Médio] Ruído Térmico",
+      "enunciado": "Se dobrar a banda B em N = k·T·B, o que acontece com o ruído térmico?",
+      "dica": "Proporcionalidade.",
+      "gabarito": "Dobra (+3 dB)."
+    },
+    {
+      "fonte": "[Difícil] Shannon (Desafio)",
+      "enunciado": "Qual a capacidade máxima de um canal com ruído branco (Shannon-Hartley)?",
+      "dica": "C = B·log₂(1 + SNR).",
+      "gabarito": "Em bps, cresce linearmente com B e logaritmicamente com SNR."
+    }
+  ],
+  "4.01": [
+    {
+      "fonte": "[Fácil] Op-Amp (Básico)",
+      "enunciado": "Qual o ganho de tensão de um seguidor de tensão (buffer)?",
+      "dica": "Saída ligada na entrada inversora.",
+      "gabarito": "Av = 1 (alta Z_in, baixa Z_out)."
+    },
+    {
+      "fonte": "[Médio] Sedra & Smith",
+      "enunciado": "Inversor ideal com R1=10 kΩ e Rf=100 kΩ: qual Av e Z_in?",
+      "dica": "Terra virtual.",
+      "gabarito": "Av = -10 V/V e Z_in ≈ 10 kΩ."
+    },
+    {
+      "fonte": "[Difícil] Op-Amp (Desafio)",
+      "enunciado": "O que é Slew Rate em um amplificador operacional?",
+      "dica": "Limitação em alta frequência/amplitude.",
+      "gabarito": "Taxa máxima de variação da tensão de saída (dV_out/dt) em V/µs."
+    }
+  ],
+  "4.02": [
+    {
+      "fonte": "[Fácil] BJT (Básico)",
+      "enunciado": "Qual a tensão V_BE típica de um BJT NPN de silício em condução?",
+      "dica": "Junção base-emissor.",
+      "gabarito": "≈ 0,7 V."
+    },
+    {
+      "fonte": "[Médio] Sedra & Smith",
+      "enunciado": "BJT com β = 100 e Ib = 20 µA na região ativa: ache Ic e Ie.",
+      "dica": "Ic = βIb.",
+      "gabarito": "Ic = 2,0 mA | Ie = 2,02 mA."
+    },
+    {
+      "fonte": "[Difícil] BJT (Desafio)",
+      "enunciado": "O que é o efeito Early em BJTs?",
+      "dica": "Largura da base.",
+      "gabarito": "Modulação da largura da base por V_CE, gerando resistência de saída finita r_o = V_A / I_C."
+    }
+  ],
+  "4.03": [
+    {
+      "fonte": "[Fácil] Controle (Básico)",
+      "enunciado": "Qual ação de controle (P, I ou D) zera o erro em regime permanente para entrada degrau?",
+      "dica": "Ação acumulativa.",
+      "gabarito": "Integral (I)."
+    },
+    {
+      "fonte": "[Médio] Ogata",
+      "enunciado": "No Diagrama de Bode, onde são medidas a Margem de Fase (MF) e a Margem de Ganho (MG)?",
+      "dica": "0 dB e -180°.",
+      "gabarito": "MF em 0 dB; MG em -180°."
+    },
+    {
+      "fonte": "[Difícil] Controle (Desafio)",
+      "enunciado": "Em um PID, qual o efeito colateral de aumentar demais o ganho derivativo (Kd)?",
+      "dica": "Ruído de alta frequência.",
+      "gabarito": "Amplifica ruído de medição e pode saturar o atuador."
+    }
+  ],
+  "4.04": [
+    {
+      "fonte": "[Fácil] Potência (Básico)",
+      "enunciado": "Em um transformador ideal com N1=100 e N2=200, V1=120 V. Qual V2?",
+      "dica": "V2/V1 = N2/N1.",
+      "gabarito": "240 V (elevador)."
+    },
+    {
+      "fonte": "[Médio] Eletrônica de Potência",
+      "enunciado": "Conversor Buck ideal em CCM com Vin=24 V e D=0,25. Qual Vout?",
+      "dica": "Vout = D·Vin.",
+      "gabarito": "6 V."
+    },
+    {
+      "fonte": "[Difícil] Máquinas (Desafio)",
+      "enunciado": "O que é escorregamento (s) em um motor de indução trifásico?",
+      "dica": "Velocidade síncrona vs rotor.",
+      "gabarito": "s = (n_s - n_r) / n_s."
+    }
+  ],
+  "5.01": [
+    {
+      "fonte": "[Fácil] Especialização (Básico)",
+      "enunciado": "Por que definir métricas quantitativas antes de iniciar um projeto final?",
+      "dica": "Critério de sucesso.",
+      "gabarito": "Para medir se o projeto realmente atende aos requisitos."
+    },
+    {
+      "fonte": "[Médio] Projeto Integrador",
+      "enunciado": "Qual o principal trade-off da sua trilha escolhida?",
+      "dica": "Custo vs desempenho.",
+      "gabarito": "Em VLSI: PPA (Power, Performance, Area); em Potência: η, THD e R$/kW."
+    },
+    {
+      "fonte": "[Difícil] Projeto Integrador",
+      "enunciado": "Qual ferramenta de simulação você deve validar antes de fabricar/montar?",
+      "dica": "Evitar retrabalho.",
+      "gabarito": "LTspice/KiCad (analógico), SimSmith (RF), Python Control ou Verilator/FPGA (digital)."
+    }
+  ],
+  "6.01": [
+    {
+      "fonte": "[Fácil] NR-10 (Básico)",
+      "enunciado": "Qual a tensão limite de Alta Tensão (AT) em corrente alternada segundo a NR-10?",
+      "dica": "Acima de 1000 V.",
+      "gabarito": "Superior a 1000 V (1 kV) em CA (ou 1500 V em CC)."
+    },
+    {
+      "fonte": "[Médio] NR-10 (Concurso)",
+      "enunciado": "Qual a ordem obrigatória dos 6 passos de desenergização na NR-10?",
+      "dica": "Passo a passo clássico.",
+      "gabarito": "1) Seccionamento; 2) Impedimento de reenergização; 3) Constatação ausência de tensão; 4) Aterramento temporário; 5) Proteção elementos energizados; 6) Sinalização."
+    },
+    {
+      "fonte": "[Difícil] NR-10 (Desafio)",
+      "enunciado": "O que é o Prontuário de Instalações Elétricas (PIE) e a partir de qual carga instalada é obrigatório?",
+      "dica": "Acima de 75 kW.",
+      "gabarito": "Documento obrigatório para estabelecimentos com carga instalada > 75 kW."
+    }
+  ],
+  "6.02": [
+    {
+      "fonte": "[Fácil] NBR 5410 (Básico)",
+      "enunciado": "Qual a seção mínima de condutores de cobre para circuitos de iluminação e força (tomadas)?",
+      "dica": "Tabela clássica NBR 5410.",
+      "gabarito": "1,5 mm² (iluminação) e 2,5 mm² (força)."
+    },
+    {
+      "fonte": "[Médio] NBR 5410",
+      "enunciado": "Onde o DR de alta sensibilidade (I_Δn ≤ 30 mA) é obrigatório?",
+      "dica": "Áreas molhadas/externas.",
+      "gabarito": "Banheiros (chuveiro/banheira), tomadas externas e áreas internas laváveis."
+    },
+    {
+      "fonte": "[Difícil] NBR 5410 (Desafio)",
+      "enunciado": "Qual a diferença entre os esquemas de aterramento TN-S e TN-C?",
+      "dica": "Separação de N e PE.",
+      "gabarito": "No TN-S, neutro (N) e proteção (PE) são separados em toda a instalação; no TN-C são combinados (PEN)."
+    }
+  ],
+  "6.03": [
+    {
+      "fonte": "[Fácil] NBR 14039 (Básico)",
+      "enunciado": "Qual faixa de tensão a NBR 14039 abrange?",
+      "dica": "Média tensão.",
+      "gabarito": "Acima de 1,0 kV até 36,2 kV em CA."
+    },
+    {
+      "fonte": "[Médio] NBR 5419",
+      "enunciado": "Qual parte da NBR 5419 trata do gerenciamento de risco do SPDA?",
+      "dica": "1 a 4.",
+      "gabarito": "Parte 2 (Gerenciamento de risco)."
+    },
+    {
+      "fonte": "[Difícil] NBR 5419 (Desafio)",
+      "enunciado": "Quais os 3 métodos aceitos na Parte 3 para posicionamento dos captores?",
+      "dica": "Geometria de proteção.",
+      "gabarito": "Ângulo de proteção (Franklin), esfera rolante (eletrogeométrico) e malha (Gaiola de Faraday)."
+    }
+  ],
+  "6.04": [
+    {
+      "fonte": "[Fácil] Eng. Econômica (Básico)",
+      "enunciado": "O que significa um projeto ter VPL = 0?",
+      "dica": "Retorno igual à TMA.",
+      "gabarito": "O projeto paga exatamente a TMA exigida (ponto de indiferença)."
+    },
+    {
+      "fonte": "[Médio] Eng. Econômica",
+      "enunciado": "Se VPL_A > VPL_B mas TIR_B > TIR_A (mutuamente excludentes), qual escolher?",
+      "dica": "Critério de riqueza.",
+      "gabarito": "Projeto A (VPL prevalece porque assume reinvestimento à TMA)."
+    },
+    {
+      "fonte": "[Difícil] Tarifação (Desafio)",
+      "enunciado": "Qual a diferença entre Tarifa Verde e Tarifa Azul no Grupo A?",
+      "dica": "Demanda de ponta.",
+      "gabarito": "Verde: demanda única + energia diferenciada na ponta/fora ponta. Azul: duas demandas (ponta e fora ponta) + energia."
+    }
+  ]
+}
