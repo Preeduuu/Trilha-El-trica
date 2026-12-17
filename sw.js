@@ -1,12 +1,15 @@
-const CACHE_NAME = 'volttrilha-v4';
+const CACHE_NAME = 'volttrilha-v7';
 const ASSETS = [
   './',
   './index.html',
+  './styles.css',
+  './data.js',
+  './gerador.js',
+  './app.js',
+  './questoes.json',
   './manifest.json',
   './icon.png',
-  './icon-192.png',
-  './gerador.js',
-  './questoes.json'
+  './icon-192.png'
 ];
 
 self.addEventListener('install', (event) => {

@@ -4,881 +4,244 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>VoltTrilha</title>
-  <meta name="theme-color" content="#0F766E" />
+  <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
-  <style>
-    :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #0f766e;
-      --primary-light: #14b8a6;
-      --primary-soft: #ccfbf1;
-      --amber: #f59e0b;
-      --amber-soft: #fef3c7;
-      --danger: #ef4444;
-      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-      --node-shadow: 0 6px 0 #0d5c56;
-    }
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --card: #131c31;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #1e293b;
-      --primary: #14b8a6;
-      --primary-light: #2dd4bf;
-      --primary-soft: #134e4a;
-      --amber: #fbbf24;
-      --amber-soft: #451a03;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      --node-shadow: 0 6px 0 #0f766e;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-    }
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
-    .brand-icon {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: linear-gradient(135deg, #0f766e, #14b8a6);
-      display: flex; align-items: center; justify-content: center; color: #fde047; font-size: 16px;
-    }
-    .stats-row { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
-    .pill {
-      background: var(--bg); border: 1px solid var(--border);
-      padding: 4px 9px; border-radius: 999px; display: flex; align-items: center; gap: 4px;
-    }
-    .icon-btn {
-      background: none; border: 1px solid var(--border); color: var(--text);
-      border-radius: 8px; padding: 5px 8px; cursor: pointer; font-size: 14px;
-    }
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
-    .hidden { display: none !important; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-    .card-title { font-size: 15px; font-weight: 800; margin: 0 0 8px 0; display: flex; justify-content: space-between; align-items: center; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .progress-bar {
-      height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 6px;
-    }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); transition: width 0.25s ease; }
-
-    /* Pomodoro */
-    .pomo-display { font-size: 38px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 10px; }
-    .btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      background: var(--primary); color: #fff; border: none; border-radius: 12px;
-      padding: 9px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
-    }
-    .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .btn.amber { background: var(--amber); color: #111827; }
-    .btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
-
-    /* Heatmap */
-    .heatmap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
-    .hm-col { display: flex; flex-direction: column; gap: 4px; }
-    .hm-cell { aspect-ratio: 1; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); }
-    .hm-1 { background: #99f6e4; border-color: #5eead4; }
-    .hm-2 { background: #2dd4bf; border-color: #14b8a6; }
-    .hm-3 { background: #0f766e; border-color: #0d5c56; }
-
-    /* Trilha Visual (Winding Path) */
-    .phase-banner {
-      background: linear-gradient(135deg, #0f766e, #0d9488);
-      color: #fff; border-radius: 16px; padding: 14px 16px; margin: 18px 0 14px;
-      box-shadow: 0 5px 0 #115e59;
-    }
-    .phase-banner h3 { margin: 0; font-size: 15px; font-weight: 800; }
-    .phase-banner p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
-    .path-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 8px 0 16px; }
-    .node-row { display: flex; flex-direction: column; align-items: center; width: 100%; position: relative; }
-    .node-btn {
-      width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--card);
-      background: var(--primary); color: #fff; font-weight: 900; font-size: 20px;
-      cursor: pointer; box-shadow: var(--node-shadow);
-      display: flex; align-items: center; justify-content: center; transition: transform 0.1s;
-    }
-    .node-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0d5c56; }
-    .node-btn.done { background: #10b981; box-shadow: 0 6px 0 #047857; }
-    .node-btn.srs-due { background: var(--amber); color: #111827; box-shadow: 0 6px 0 #b45309; }
-    .node-label { font-size: 12px; font-weight: 700; text-align: center; margin-top: 6px; max-width: 190px; }
-    .node-sub { font-size: 11px; color: var(--muted); }
-    .offset-l { transform: translateX(-52px); }
-    .offset-r { transform: translateX(52px); }
-
-    /* Filters & Accordion */
-    .filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
-    .chip {
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      white-space: nowrap; cursor: pointer;
-    }
-    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .accordion-header {
-      width: 100%; background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between;
-      align-items: center; font-weight: 800; font-size: 14px; color: var(--text); cursor: pointer;
-      margin-bottom: 6px;
-    }
-    .topic-item {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px; margin-bottom: 8px;
-    }
-    .topic-top { display: flex; align-items: flex-start; gap: 8px; justify-content: space-between; }
-    .topic-title { font-size: 13px; font-weight: 700; flex: 1; }
-    .badge { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
-    .badge.prio { background: #fee2e2; color: #b91c1c; }
-    .prereq-tip { font-size: 11px; color: var(--muted); margin-top: 4px; }
-    .topic-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; flex-wrap: wrap; gap: 6px; }
-    .q-btns { display: flex; gap: 4px; align-items: center; }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 68px; z-index: 50;
-      background: var(--card); border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; align-items: center;
-    }
-    .nav-btn {
-      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-    }
-    .nav-btn.active { color: var(--primary); }
-    .nav-ico { font-size: 19px; }
-
-    /* Modal / Drawer */
-    .overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 60;
-      display: flex; align-items: flex-end; justify-content: center;
-    }
-    .drawer {
-      background: var(--card); width: 100%; max-width: 680px; max-height: 86vh;
-      border-radius: 20px 20px 0 0; padding: 16px; overflow-y: auto;
-    }
-    textarea, input[type="text"], input[type="url"] {
-      width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-family: inherit; font-size: 13px; margin-top: 6px;
-    }
-    .toast {
-      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; z-index: 100;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">⚡</div>
-      <span>VoltTrilha</span>
-    </div>
-    <div class="stats-row">
-      <div class="pill" title="Sequência">🔥 <span id="stat-streak">0</span></div>
-      <div class="pill" title="XP Total">⭐ <span id="stat-xp">0</span></div>
-      <button class="icon-btn" onclick="toggleTheme()" title="Alternar tema">🌓</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- ABA HOJE -->
-    <section id="tab-hoje">
-      <div class="card">
-        <div class="card-title">
-          <span>Progresso Geral</span>
-          <span class="muted" id="overall-pct">0%</span>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
         </div>
-        <div class="progress-bar"><div class="progress-fill" id="overall-bar" style="width:0%"></div></div>
-        <div class="muted" style="margin-top:8px;" id="eta-text">Previsão: resolva questões para calcular o ritmo.</div>
+        <span>VoltTrilha</span>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>⏱️ Pomodoro</span>
-          <span class="muted" id="pomo-mode">Foco (25m)</span>
+      <nav class="sidebar-nav">
+        <button class="side-btn active" data-tab="hoje">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Hoje</span>
+        </button>
+        <button class="side-btn" data-tab="trilha">
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+          <span>Trilha</span>
+        </button>
+        <button class="side-btn" data-tab="lista">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          <span>Lista (46)</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stats-row" style="justify-content:space-between;">
+          <div class="pill" title="Sequência de dias"><span id="side-streak">0</span>d</div>
+          <div class="pill" title="XP Total"><span id="side-xp">0</span> XP</div>
         </div>
-        <div class="pomo-display" id="pomo-timer">25:00</div>
-        <div class="btn-row">
-          <button class="btn" id="pomo-toggle" onclick="togglePomo()">Iniciar</button>
-          <button class="btn secondary" onclick="resetPomo(25,'Foco (25m)')">25m</button>
-          <button class="btn secondary" onclick="resetPomo(5,'Pausa (5m)')">5m</button>
+        <button class="btn secondary" id="btn-theme-side" style="width:100%; justify-content:center;">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span>Alternar tema</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
         </div>
+        <span>VoltTrilha</span>
       </div>
+      <div class="stats-row">
+        <div class="pill" title="Sequência de dias"><span id="stat-streak">0</span>d</div>
+        <div class="pill" title="XP Total"><span id="stat-xp">0</span> XP</div>
+        <button class="icon-btn" id="btn-theme" title="Alternar tema">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </header>
 
-      <div class="card">
-        <div class="card-title">
-          <span>📌 Foco da Semana</span>
-          <button class="btn sm amber" onclick="flashReview()">⚡ Revisão 5m</button>
+    <!-- Main Content -->
+    <main class="main-area">
+      <div class="content-wrap">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="page-title">Painel de Hoje</h1>
+            <p class="page-subtitle">Engenharia Elétrica — MIT, Stanford &amp; Normas</p>
+          </div>
+          <div class="search-box">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="global-search" placeholder="Buscar tópico (Ctrl+K)" />
+          </div>
         </div>
-        <div id="pinned-list" class="muted">Fixe tópicos na Trilha ou Lista para aparecerem aqui.</div>
+
+        <section id="tab-hoje">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">
+                <span>Progresso Geral</span>
+                <span id="overall-pct" style="color:var(--text);">0%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="overall-bar" style="width:0%"></div></div>
+              <div class="muted" style="margin-top:10px;" id="eta-text">Resolva questões para calcular o ritmo estimado.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>Pomodoro</span>
+                <span id="pomo-mode">Foco (25m)</span>
+              </div>
+              <div class="pomo-display" id="pomo-timer">25:00</div>
+              <div class="btn-row">
+                <button class="btn" id="pomo-toggle">Iniciar</button>
+                <button class="btn secondary" id="pomo-25">25m</button>
+                <button class="btn secondary" id="pomo-5">5m</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Foco da Semana</span>
+              <button class="btn sm amber" id="btn-flash">Revisão 5m</button>
+            </div>
+            <div id="pinned-list" class="muted">Fixe tópicos na Trilha ou Lista para acompanhar aqui.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Consistência (12 semanas)</span></div>
+            <div class="heatmap" id="heatmap"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Backup Local</span></div>
+            <div class="btn-row" style="justify-content:flex-start;">
+              <button class="btn sm secondary" id="btn-export">Exportar JSON</button>
+              <label class="btn sm secondary" style="cursor:pointer;">
+                Importar JSON
+                <input type="file" id="input-import" accept=".json" style="display:none" />
+              </label>
+              <button class="btn sm secondary" id="btn-reset">Zerar</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-trilha" class="hidden">
+          <div class="filter-bar" id="trilha-filters">
+            <button class="chip active" data-filter="all">Todas</button>
+            <button class="chip" data-filter="prio">Prioridade</button>
+            <button class="chip" data-filter="srs">Revisão SRS</button>
+          </div>
+          <div id="trilha-container"></div>
+        </section>
+
+        <section id="tab-lista" class="hidden">
+          <div class="filter-bar" id="lista-filters">
+            <button class="chip active" data-filter="all">Todos</button>
+            <button class="chip" data-filter="prio">Prioridade</button>
+            <button class="chip" data-filter="pending">Pendentes</button>
+            <button class="chip" data-filter="done">Concluídos</button>
+          </div>
+          <div id="lista-container"></div>
+        </section>
       </div>
+    </main>
 
-      <div class="card">
-        <div class="card-title"><span>🟩 Consistência (12 semanas)</span></div>
-        <div class="heatmap" id="heatmap"></div>
-      </div>
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="hoje">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Hoje</span>
+      </button>
+      <button class="nav-btn" data-tab="trilha">
+        <svg class="ico" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+        <span>Trilha</span>
+      </button>
+      <button class="nav-btn" data-tab="lista">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        <span>Lista</span>
+      </button>
+    </nav>
+  </div>
 
-      <div class="card">
-        <div class="card-title"><span>💾 Backup & Segurança</span></div>
-        <div class="btn-row" style="justify-content:flex-start;">
-          <button class="btn sm secondary" onclick="exportJSON()">Exportar JSON</button>
-          <label class="btn sm secondary" style="cursor:pointer;">
-            Importar JSON
-            <input type="file" accept=".json" style="display:none" onchange="importJSON(event)" />
-          </label>
-          <button class="btn sm secondary" onclick="if(confirm('Zerar todo o progresso?')) resetAll()">Zerar</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA TRILHA -->
-    <section id="tab-trilha" class="hidden">
-      <div class="filter-bar">
-        <button class="chip active" onclick="setTrilhaFilter('all', this)">Todas</button>
-        <button class="chip" onclick="setTrilhaFilter('prio', this)">Prioridade</button>
-        <button class="chip" onclick="setTrilhaFilter('srs', this)">Revisão SRS</button>
-      </div>
-      <div id="trilha-container"></div>
-    </section>
-
-    <!-- ABA LISTA -->
-    <section id="tab-lista" class="hidden">
-      <div class="filter-bar">
-        <button class="chip active" onclick="setListFilter('all', this)">Todos</button>
-        <button class="chip" onclick="setListFilter('prio', this)">Prioridade</button>
-        <button class="chip" onclick="setListFilter('pending', this)">Pendentes</button>
-        <button class="chip" onclick="setListFilter('done', this)">Concluídos</button>
-      </div>
-      <div id="lista-container"></div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="hoje" onclick="switchTab('hoje')"><span class="nav-ico">🏠</span>Hoje</button>
-    <button class="nav-btn" data-tab="trilha" onclick="switchTab('trilha')"><span class="nav-ico">🧭</span>Trilha</button>
-    <button class="nav-btn" data-tab="lista" onclick="switchTab('lista')"><span class="nav-ico">📋</span>Lista</button>
-  </nav>
-
-  <!-- DRAWER DE MATÉRIA (TRILHA) -->
-  <div id="drawer-overlay" class="overlay hidden" onclick="if(event.target===this) closeDrawer()">
+  <!-- Drawer de Matéria -->
+  <div id="drawer-overlay" class="overlay hidden">
     <div class="drawer">
-      <div class="card-title">
+      <div class="card-title" style="color:var(--text); text-transform:none; font-size:14px;">
         <span id="drawer-title">Matéria</span>
-        <button class="icon-btn" onclick="closeDrawer()">✕</button>
+        <button class="icon-btn" id="drawer-close">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
       <div id="drawer-body"></div>
     </div>
   </div>
 
-  <!-- MODAL DE NOTAS / FÓRMULAS / LINK -->
-  <div id="topic-overlay" class="overlay hidden" onclick="if(event.target===this) closeTopicModal()">
+  <!-- Modal de Tópico -->
+  <div id="topic-overlay" class="overlay hidden">
     <div class="drawer">
-      <div class="card-title">
+      <div class="card-title" style="color:var(--text); text-transform:none; font-size:14px;">
         <span id="tm-title">Tópico</span>
-        <button class="icon-btn" onclick="closeTopicModal()">✕</button>
+        <button class="icon-btn" id="tm-close">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
-      <div class="filter-bar">
-        <button class="chip active" onclick="setTmTab('nota', this)">Notas & Erros</button>
-        <button class="chip" onclick="setTmTab('formula', this)">Fórmulas</button>
-        <button class="chip" onclick="setTmTab('questao', this)">Questão</button>
-        <button class="chip" onclick="setTmTab('link', this)">Link</button>
+      <div class="filter-bar" id="tm-tabs">
+        <button class="chip active" data-tmtab="nota">Notas &amp; Erros</button>
+        <button class="chip" data-tmtab="formula">Fórmulas</button>
+        <button class="chip" data-tmtab="questao">Questão</button>
+        <button class="chip" data-tmtab="link">Link</button>
       </div>
       <div id="tm-nota">
         <div class="btn-row" style="justify-content:flex-start; margin-bottom:6px;">
-          <button class="chip" onclick="appendTag('[Erro bobo] ')">+ Erro bobo</button>
-          <button class="chip" onclick="appendTag('[Fórmula] ')">+ Fórmula</button>
-          <button class="chip" onclick="appendTag('[Conceito] ')">+ Conceito</button>
+          <button class="chip" data-tag="[Erro bobo] ">+ Erro bobo</button>
+          <button class="chip" data-tag="[Fórmula] ">+ Fórmula</button>
+          <button class="chip" data-tag="[Conceito] ">+ Conceito</button>
         </div>
         <textarea id="tm-nota-input" rows="5" placeholder="Anotações e caderno de erros..."></textarea>
       </div>
       <div id="tm-formula" class="hidden">
-        <textarea id="tm-formula-input" rows="5" placeholder="Cole rápida de fórmulas-chave deste tópico..."></textarea>
+        <textarea id="tm-formula-input" rows="5" placeholder="Fórmulas-chave deste tópico..."></textarea>
       </div>
       <div id="tm-questao" class="hidden">
         <div id="q-box" class="topic-item" style="margin-top:4px;">
           <div class="muted" id="q-fonte">Carregando...</div>
-          <div id="q-enunciado" style="font-size:13px; font-weight:700; margin:6px 0; line-height:1.4;"></div>
-          <div id="q-dica" class="prereq-tip hidden"></div>
-          <div id="q-gabarito" class="hidden" style="margin-top:8px; padding:8px; border-radius:8px; background:var(--primary-soft); color:var(--text); font-size:12px;"></div>
+          <div id="q-enunciado" style="font-size:13px; font-weight:600; margin:6px 0; line-height:1.45;"></div>
+          <div id="q-dica" class="muted hidden" style="margin-top:6px;"></div>
+          <div id="q-gabarito" class="hidden" style="margin-top:8px; padding:8px 10px; border-radius:6px; background:var(--primary-soft); color:var(--text); font-size:12px;"></div>
         </div>
         <div class="btn-row" style="justify-content:flex-start; margin-top:8px;">
-          <button class="btn sm secondary" onclick="toggleQEl('q-dica')">Dica</button>
-          <button class="btn sm amber" onclick="toggleQEl('q-gabarito')">Ver gabarito</button>
-          <button class="btn sm" onclick="loadNextQuestion()">Nova questão</button>
+          <button class="btn sm secondary" id="btn-q-dica">Dica</button>
+          <button class="btn sm amber" id="btn-q-gab">Ver gabarito</button>
+          <button class="btn sm" id="btn-q-next">Nova questão</button>
         </div>
       </div>
       <div id="tm-link" class="hidden">
         <input type="url" id="tm-link-input" placeholder="https://ocw.mit.edu/..." />
-        <button class="btn sm secondary" style="margin-top:8px;" onclick="openTopicLink()">Abrir link</button>
+        <button class="btn sm secondary" id="btn-open-link" style="margin-top:8px;">Abrir link</button>
       </div>
-      <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
-        <div class="muted" style="margin-bottom:6px;">🧠 <b>Avaliar revisão (SRS adaptativo)</b></div>
+      <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+        <div class="muted" style="margin-bottom:6px; font-weight:600;">Avaliar revisão (SRS adaptativo)</div>
         <div class="btn-row" style="justify-content:flex-start;">
-          <button class="btn sm secondary" onclick="if(activeTopicId) srsRate(activeTopicId,'hard')">Difícil (1d)</button>
-          <button class="btn sm amber" onclick="if(activeTopicId) srsRate(activeTopicId,'ok')">Médio (+60%)</button>
-          <button class="btn sm" onclick="if(activeTopicId) srsRate(activeTopicId,'easy')">Fácil (×2.5)</button>
+          <button class="btn sm secondary" data-srs="hard">Difícil (1d)</button>
+          <button class="btn sm amber" data-srs="ok">Médio (+60%)</button>
+          <button class="btn sm" data-srs="easy">Fácil (x2.5)</button>
         </div>
       </div>
-      <button class="btn" style="width:100%; margin-top:12px;" onclick="saveTopicModal()">Salvar</button>
+      <button class="btn" id="btn-tm-save" style="width:100%; justify-content:center; margin-top:12px;">Salvar</button>
     </div>
   </div>
 
   <div id="toast" class="toast hidden"></div>
 
+  <script src="data.js"></script>
   <script src="gerador.js"></script>
-  <script>
-    const INITIAL_DATA = [
-      // Fase 1: Alicerce Matemático e Computacional
-      { id: "1.01", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Limites e levantamento de indeterminações", prereq: "Revisão rápida: fatoração e racionalização", prio: false, meta: 6 },
-      { id: "1.02", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Continuidade e TVI", prereq: "Revisão rápida: domínio de funções", prio: false, meta: 4 },
-      { id: "1.03", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Regras de derivação e Regra da Cadeia", prereq: "Revisão rápida: potências, raízes e sin/cos", prio: false, meta: 8 },
-      { id: "1.04", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Derivação implícita", prereq: "Revisão rápida: isolar variável algébrica", prio: false, meta: 4 },
-      { id: "1.05", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Máximos, mínimos e otimização", prereq: "Revisão rápida: áreas/volumes básicos", prio: false, meta: 6 },
-      { id: "1.06", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Taxas relacionadas", prereq: "Revisão rápida: Pitágoras e semelhança", prio: false, meta: 4 },
-      { id: "1.07", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Série de Taylor/Maclaurin e L'Hôpital", prereq: "Revisão rápida: exponencial e^x e ln", prio: false, meta: 6 },
-      { id: "1.08", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Integração por substituição e partes", prereq: "Revisão rápida: ordem LIATE", prio: false, meta: 8 },
-      { id: "1.09", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.1 Cálculo I (MIT 18.01)", topico: "Frações parciais e subst. trigonométrica", prereq: "Revisão rápida: sin²θ+cos²θ=1 e sistemas", prio: false, meta: 8 },
-
-      { id: "1.10", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Sistemas lineares e eliminação gaussiana", prio: false, meta: 6 },
-      { id: "1.11", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Espaços vetoriais, base e dimensão", prio: false, meta: 6 },
-      { id: "1.12", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Ortogonalidade e projeções (Gram-Schmidt)", prio: false, meta: 6 },
-      { id: "1.13", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.2 Álgebra Linear (MIT 18.06)", topico: "Autovalores, autovetores e SVD", prio: false, meta: 8 },
-
-      { id: "1.14", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.3 Física I (MIT 8.01)", topico: "Cinemática e Leis de Newton", prio: false, meta: 6 },
-      { id: "1.15", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.3 Física I (MIT 8.01)", topico: "Trabalho, energia e momento linear", prio: false, meta: 6 },
-      { id: "1.16", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.3 Física I (MIT 8.01)", topico: "Rotação, torque e oscilações", prio: false, meta: 6 },
-
-      { id: "1.17", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.4 Lógica Digital + Python (MIT 6.1000)", topico: "Álgebra booleana e Mapa de Karnaugh", prio: true, meta: 6 },
-      { id: "1.18", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.4 Lógica Digital + Python (MIT 6.1000)", topico: "Máquinas de estado e ULA 8/16 bits", prio: true, meta: 6 },
-      { id: "1.19", fase: "Fase 1: Alicerce Matemático e Computacional", cadeira: "1.4 Lógica Digital + Python (MIT 6.1000)", topico: "Python com NumPy/SciPy (autovetores)", prio: false, meta: 5 },
-
-      // Fase 2: Núcleo de Circuitos e Arquitetura
-      { id: "2.01", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Derivadas parciais e gradiente", prio: false, meta: 6 },
-      { id: "2.02", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.1 Cálculo Multivariável (MIT 18.02)", topico: "Integrais múltiplas e Teoremas de Stokes/Gauss", prio: false, meta: 8 },
-      { id: "2.03", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.2 EDOs (MIT 18.03)", topico: "EDOs de 1ª e 2ª ordem lineares", prio: true, meta: 8 },
-      { id: "2.04", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.2 EDOs (MIT 18.03)", topico: "Transformada de Laplace em EDOs", prereq: "Revisão rápida: frações parciais", prio: true, meta: 8 },
-      { id: "2.05", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Lei de Gauss, potencial e capacitância", prio: false, meta: 6 },
-      { id: "2.06", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.3 Física II: E&M (MIT 8.02)", topico: "Biot-Savart, Ampère e Faraday-Lenz", prio: false, meta: 6 },
-      { id: "2.07", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Kirchhoff, análise nodal e de malhas", prio: true, meta: 10 },
-      { id: "2.08", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Thévenin, Norton e máxima transferência", prio: true, meta: 8 },
-      { id: "2.09", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Transientes RC, RL e RLC", prio: true, meta: 8 },
-      { id: "2.10", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.4 Teoria de Circuitos (MIT 6.2000)", topico: "Fasores, impedância e potência CA", prereq: "Revisão rápida: números complexos", prio: true, meta: 10 },
-      { id: "2.11", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.5 Métodos Numéricos & RISC-V", topico: "Newton-Raphson e Runge-Kutta (RK4)", prio: false, meta: 5 },
-      { id: "2.12", fase: "Fase 2: Núcleo de Circuitos e Arquitetura", cadeira: "2.5 Métodos Numéricos & RISC-V", topico: "Pipeline RISC-V e Verilog básico", prio: true, meta: 6 },
-
-      // Fase 3: Sinais, Semicondutores e Ondas
-      { id: "3.01", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.1 Análise Complexa & EDPs (MIT 18.04)", topico: "Funções analíticas, resíduos e EDPs", prio: false, meta: 6 },
-      { id: "3.02", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Convolução, Série e Transformada de Fourier", prereq: "Revisão rápida: e^jθ (Euler)", prio: true, meta: 10 },
-      { id: "3.03", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.2 Sinais e Sistemas (MIT 6.3000)", topico: "Transformada Z e analisador FFT", prio: true, meta: 8 },
-      { id: "3.04", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.3 Semicondutores (Stanford EE 116)", topico: "Junção PN, diodos e física de MOSFET", prio: true, meta: 8 },
-      { id: "3.05", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.4 Eletromagnetismo & Ondas (MIT 6.2300)", topico: "Linhas de transmissão e Carta de Smith", prio: true, meta: 8 },
-      { id: "3.06", fase: "Fase 3: Sinais, Semicondutores e Ondas", cadeira: "3.5 Probabilidade & Termodinâmica", topico: "Variáveis aleatórias e ruído térmico", prio: false, meta: 6 },
-
-      // Fase 4: Sistemas Dinâmicos e Eletrônica Real
-      { id: "4.01", fase: "Fase 4: Sistemas Dinâmicos e Eletrônica Real", cadeira: "4.1 Eletrônica Analógica", topico: "Amplificadores operacionais e filtros ativos", prio: true, meta: 10 },
-      { id: "4.02", fase: "Fase 4: Sistemas Dinâmicos e Eletrônica Real", cadeira: "4.1 Eletrônica Analógica", topico: "Transistores BJT e MOSFET (polarização/ganho)", prio: true, meta: 10 },
-      { id: "4.03", fase: "Fase 4: Sistemas Dinâmicos e Eletrônica Real", cadeira: "4.2 Controle Realimentado (EE 263)", topico: "Diagrama de Bode, Nyquist e PID", prereq: "Revisão rápida: decibéis (log10)", prio: true, meta: 10 },
-      { id: "4.04", fase: "Fase 4: Sistemas Dinâmicos e Eletrônica Real", cadeira: "4.3 Energia, Máquinas e Comunicações", topico: "Transformadores, motores e fonte Buck", prio: true, meta: 8 },
-
-      // Fase 5: Especialização Avançada
-      { id: "5.01", fase: "Fase 5: Especialização Avançada", cadeira: "5.1 Trilha Avançada (Escolha Livre)", topico: "Projeto final: Potência, VLSI, Otimização ou Info", prio: true, meta: 10 },
-
-      // Camada Profissional: Normas e Economia
-      { id: "6.01", fase: "Camada Profissional: Normas e Economia", cadeira: "6.1 Normas Técnicas", topico: "NR-10 (Segurança em Eletricidade)", prio: true, meta: 6 },
-      { id: "6.02", fase: "Camada Profissional: Normas e Economia", cadeira: "6.1 Normas Técnicas", topico: "NBR 5410 (Baixa Tensão)", prio: true, meta: 8 },
-      { id: "6.03", fase: "Camada Profissional: Normas e Economia", cadeira: "6.1 Normas Técnicas", topico: "NBR 14039 e NBR 5419 (MT e SPDA)", prio: true, meta: 6 },
-      { id: "6.04", fase: "Camada Profissional: Normas e Economia", cadeira: "6.2 Engenharia Econômica", topico: "VPL, TIR, Payback, TCO e Tarifação", prio: true, meta: 6 }
-    ];
-
-    
-    const DEFAULT_LINKS = {
-      "1.01": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
-      "1.02": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
-      "1.03": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
-      "1.04": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
-      "1.05": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
-      "1.06": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
-      "1.07": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
-      "1.08": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
-      "1.09": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
-      "1.10": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
-      "1.11": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
-      "1.12": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
-      "1.13": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
-      "1.14": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
-      "1.15": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
-      "1.16": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
-      "1.17": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
-      "1.18": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
-      "1.19": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/",
-      "2.01": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
-      "2.02": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
-      "2.03": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
-      "2.04": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
-      "2.05": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/",
-      "2.06": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/",
-      "2.07": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
-      "2.08": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
-      "2.09": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
-      "2.10": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
-      "2.11": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/",
-      "2.12": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
-      "3.01": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/",
-      "3.02": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/",
-      "3.03": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/",
-      "3.04": "https://online.stanford.edu/",
-      "3.05": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/",
-      "3.06": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
-      "4.01": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
-      "4.02": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
-      "4.03": "https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/",
-      "4.04": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/",
-      "5.01": "https://ocw.mit.edu/departments/electrical-engineering-and-computer-science/",
-      "6.01": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-10-nr-10",
-      "6.02": "https://www.abntcatalogo.com.br/",
-      "6.03": "https://www.abntcatalogo.com.br/",
-      "6.04": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/"
-    };
-
-    const STORE_KEY = 'volttrilha_state_v1';
-    let state = {
-      items: {},
-      xp: 0,
-      streak: 0,
-      lastDay: null,
-      history: {}, // 'YYYY-MM-DD': count
-      theme: 'light'
-    };
-    let trilhaFilter = 'all';
-    let listFilter = 'all';
-    let openCadeiras = {};
-    let activeTopicId = null;
-    let pomoSec = 25 * 60;
-    let pomoInt = null;
-
-    function load() {
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (raw) state = Object.assign(state, JSON.parse(raw));
-      } catch (e) {}
-      INITIAL_DATA.forEach(it => {
-        if (!state.items[it.id]) {
-          state.items[it.id] = { feitas: 0, done: false, pinned: false, nota: '', formula: '', link: DEFAULT_LINKS[it.id] || '', lastDone: null, srsDays: 7 };
-        }
-      });
-      INITIAL_DATA.forEach(it => {
-        if (!state.items[it.id].link && DEFAULT_LINKS[it.id]) state.items[it.id].link = DEFAULT_LINKS[it.id];
-        if (!state.items[it.id].srsDays) state.items[it.id].srsDays = 7;
-      });
-      document.documentElement.setAttribute('data-theme', state.theme || 'light');
-    }
-    function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(window._tt);
-      window._tt = setTimeout(() => el.classList.add('hidden'), 2200);
-    }
-    function vib() { if (navigator.vibrate) navigator.vibrate(15); }
-    function todayStr() { return new Date().toISOString().slice(0, 10); }
-
-    function recordActivity(q = 1) {
-      const d = todayStr();
-      state.history[d] = (state.history[d] || 0) + q;
-      if (state.lastDay !== d) {
-        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        state.streak = (state.lastDay === y) ? state.streak + 1 : 1;
-        state.lastDay = d;
-      }
-    }
-
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', state.theme);
-      save();
-    }
-
-    function switchTab(tab) {
-      ['hoje', 'trilha', 'lista'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tab);
-      });
-      renderAll();
-    }
-
-    function addQ(id, delta) {
-      const st = state.items[id];
-      const base = INITIAL_DATA.find(x => x.id === id);
-      st.feitas = Math.max(0, st.feitas + delta);
-      if (delta > 0) {
-        state.xp += delta * 5;
-        recordActivity(delta);
-        vib();
-      }
-      if (st.feitas >= base.meta && !st.done) {
-        st.done = true; st.lastDone = todayStr();
-        state.xp += 25; toast('Tópico concluído! +25 XP');
-      }
-      save(); renderAll();
-    }
-
-    function toggleDone(id) {
-      const st = state.items[id];
-      st.done = !st.done;
-      if (st.done) {
-        st.lastDone = todayStr();
-        state.xp += 25;
-        recordActivity(1);
-        vib();
-      }
-      save(); renderAll();
-    }
-
-    function togglePin(id) {
-      state.items[id].pinned = !state.items[id].pinned;
-      toast(state.items[id].pinned ? 'Fixado no Hoje!' : 'Removido do Hoje');
-      save(); renderAll();
-    }
-
-    function isSrsDue(st) {
-      if (!st.done || !st.lastDone) return false;
-      const interval = st.srsDays || 7;
-      const diff = (Date.now() - new Date(st.lastDone).getTime()) / 86400000;
-      return diff >= interval;
-    }
-    function srsRate(id, level) {
-      const st = state.items[id];
-      const cur = st.srsDays || 7;
-      if (level === 'hard') st.srsDays = 1;
-      else if (level === 'ok') st.srsDays = Math.min(30, Math.round(cur * 1.6));
-      else st.srsDays = Math.min(90, Math.round(cur * 2.5));
-      st.done = true;
-      st.lastDone = todayStr();
-      state.xp += 10;
-      recordActivity(1);
-      vib();
-      save();
-      renderAll();
-      toast(`SRS atualizado: revisar em ${st.srsDays} dia(s)`);
-    }
-
-    function renderStats() {
-      document.getElementById('stat-streak').textContent = state.streak;
-      document.getElementById('stat-xp').textContent = state.xp;
-      const doneCount = INITIAL_DATA.filter(i => state.items[i.id].done).length;
-      const pct = Math.round((doneCount / INITIAL_DATA.length) * 100);
-      document.getElementById('overall-pct').textContent = `${doneCount}/${INITIAL_DATA.length} (${pct}%)`;
-      document.getElementById('overall-bar').style.width = pct + '%';
-
-      // ETA
-      const totalQ = Object.values(state.history).reduce((a, b) => a + b, 0);
-      const remQ = INITIAL_DATA.reduce((sum, it) => sum + Math.max(0, it.meta - state.items[it.id].feitas), 0);
-      if (totalQ > 0) {
-        const weekly = Math.max(5, Math.round(totalQ / Math.max(1, Object.keys(state.history).length) * 5));
-        const weeks = Math.ceil(remQ / weekly);
-        document.getElementById('eta-text').textContent = `Faltam ~${remQ} questões (~${weeks} semanas no ritmo de ${weekly}/sem).`;
-      }
-
-      // Pinned
-      const pinned = INITIAL_DATA.filter(i => state.items[i.id].pinned);
-      const pEl = document.getElementById('pinned-list');
-      if (!pinned.length) {
-        pEl.innerHTML = 'Fixe tópicos na Trilha ou Lista para aparecerem aqui.';
-      } else {
-        pEl.innerHTML = pinned.map(it => renderTopicCard(it)).join('');
-      }
-
-      // Heatmap 12 weeks
-      const hm = document.getElementById('heatmap');
-      let html = '';
-      for (let w = 11; w >= 0; w--) {
-        html += '<div class="hm-col">';
-        for (let d = 6; d >= 0; d--) {
-          const dt = new Date(Date.now() - (w * 7 + d) * 86400000).toISOString().slice(0, 10);
-          const c = state.history[dt] || 0;
-          const cls = c === 0 ? '' : c < 3 ? 'hm-1' : c < 8 ? 'hm-2' : 'hm-3';
-          html += `<div class="hm-cell ${cls}" title="${dt}: ${c} questões"></div>`;
-        }
-        html += '</div>';
-      }
-      hm.innerHTML = html;
-    }
-
-    function renderTopicCard(it) {
-      const st = state.items[it.id];
-      return `
-        <div class="topic-item">
-          <div class="topic-top">
-            <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleDone('${it.id}')" style="transform:scale(1.25); margin-top:2px;" />
-            <div class="topic-title">${it.topico}</div>
-            ${it.prio ? '<span class="badge prio">Prio</span>' : '<span class="badge">Base</span>'}
-          </div>
-          ${it.prereq ? `<div class="prereq-tip">💡 ${it.prereq}</div>` : ''}
-          <div class="topic-actions">
-            <div class="muted">Questões: <b>${st.feitas}/${it.meta}</b></div>
-            <div class="q-btns">
-              <button class="btn sm secondary" onclick="addQ('${it.id}', -1)">-</button>
-              <button class="btn sm" onclick="addQ('${it.id}', 1)">+1</button>
-              <button class="btn sm" onclick="addQ('${it.id}', 5)">+5</button>
-              <button class="btn sm secondary" onclick="togglePin('${it.id}')">${st.pinned ? '📌' : '📍'}</button>
-              <button class="btn sm secondary" onclick="openTopicModal('${it.id}')">📝</button>
-            </div>
-          </div>
-        </div>`;
-    }
-
-    function setTrilhaFilter(f, btn) {
-      trilhaFilter = f;
-      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderTrilha();
-    }
-
-    function renderTrilha() {
-      const container = document.getElementById('trilha-container');
-      const phases = [...new Set(INITIAL_DATA.map(i => i.fase))];
-      let html = '';
-      phases.forEach(fase => {
-        const phaseItems = INITIAL_DATA.filter(i => i.fase === fase);
-        const cadeiras = [...new Set(phaseItems.map(i => i.cadeira))];
-        const visibleCadeiras = cadeiras.filter(c => {
-          const items = phaseItems.filter(x => x.cadeira === c);
-          if (trilhaFilter === 'prio') return items.some(x => x.prio);
-          if (trilhaFilter === 'srs') return items.some(x => isSrsDue(state.items[x.id]));
-          return true;
-        });
-        if (!visibleCadeiras.length) return;
-        html += `<div class="phase-banner"><h3>${fase}</h3><p>${visibleCadeiras.length} módulos</p></div><div class="path-wrap">`;
-        visibleCadeiras.forEach((cad, idx) => {
-          const items = phaseItems.filter(x => x.cadeira === cad);
-          const done = items.filter(x => state.items[x.id].done).length;
-          const allDone = done === items.length;
-          const srs = items.some(x => isSrsDue(state.items[x.id]));
-          const offset = idx % 3 === 1 ? 'offset-r' : idx % 3 === 2 ? 'offset-l' : '';
-          html += `
-            <div class="node-row ${offset}">
-              <button class="node-btn ${allDone ? 'done' : ''} ${srs ? 'srs-due' : ''}" onclick="openDrawer('${cad.replace(/'/g, "\'")}')">
-                ${allDone ? '✓' : done > 0 ? done : '★'}
-              </button>
-              <div class="node-label">${cad}</div>
-              <div class="node-sub">${done}/${items.length} tópicos</div>
-            </div>`;
-        });
-        html += '</div>';
-      });
-      container.innerHTML = html || '<div class="muted" style="text-align:center; padding:20px;">Nenhum módulo neste filtro.</div>';
-    }
-
-    function openDrawer(cadeira) {
-      document.getElementById('drawer-title').textContent = cadeira;
-      const items = INITIAL_DATA.filter(i => i.cadeira === cadeira);
-      document.getElementById('drawer-body').innerHTML = items.map(renderTopicCard).join('');
-      document.getElementById('drawer-overlay').classList.remove('hidden');
-    }
-    function closeDrawer() { document.getElementById('drawer-overlay').classList.add('hidden'); }
-
-    function setListFilter(f, btn) {
-      listFilter = f;
-      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderLista();
-    }
-
-    function renderLista() {
-      const container = document.getElementById('lista-container');
-      const cadeiras = [...new Set(INITIAL_DATA.map(i => i.cadeira))];
-      let html = '';
-      cadeiras.forEach(cad => {
-        let items = INITIAL_DATA.filter(i => i.cadeira === cad);
-        if (listFilter === 'prio') items = items.filter(i => i.prio);
-        if (listFilter === 'pending') items = items.filter(i => !state.items[i.id].done);
-        if (listFilter === 'done') items = items.filter(i => state.items[i.id].done);
-        if (!items.length) return;
-        const done = items.filter(i => state.items[i.id].done).length;
-        const isOpen = !!openCadeiras[cad];
-        html += `
-          <button class="accordion-header" onclick="toggleCad('${cad.replace(/'/g, "\'")}')">
-            <span>${cad}</span>
-            <span class="muted">${done}/${items.length} ${isOpen ? '▲' : '▼'}</span>
-          </button>
-          <div class="${isOpen ? '' : 'hidden'}">${items.map(renderTopicCard).join('')}</div>`;
-      });
-      container.innerHTML = html || '<div class="muted" style="text-align:center; padding:20px;">Nada encontrado neste filtro.</div>';
-    }
-    function toggleCad(cad) { openCadeiras[cad] = !openCadeiras[cad]; renderLista(); }
-
-    function openTopicModal(id) {
-      activeTopicId = id;
-      const it = INITIAL_DATA.find(x => x.id === id);
-      const st = state.items[id];
-      document.getElementById('tm-title').textContent = it.topico;
-      document.getElementById('tm-nota-input').value = st.nota || '';
-      document.getElementById('tm-formula-input').value = st.formula || '';
-      document.getElementById('tm-link-input').value = st.link || '';
-      document.getElementById('topic-overlay').classList.remove('hidden');
-    }
-    function closeTopicModal() { document.getElementById('topic-overlay').classList.add('hidden'); activeTopicId = null; }
-    function setTmTab(tab, btn) {
-      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      ['nota', 'formula', 'questao', 'link'].forEach(t => document.getElementById('tm-' + t).classList.toggle('hidden', t !== tab));
-      if (tab === 'questao') loadNextQuestion();
-    }
-    function appendTag(tag) {
-      const el = document.getElementById('tm-nota-input');
-      el.value = (el.value ? el.value + '
-' : '') + tag;
-      el.focus();
-    }
-    
-    let Q_BANK = {};
-    fetch('./questoes.json').then(r => r.json()).then(d => { Q_BANK = d; }).catch(() => {});
-    function toggleQEl(elId) { document.getElementById(elId).classList.toggle('hidden'); }
-    function loadNextQuestion() {
-      if (!activeTopicId) return;
-      document.getElementById('q-dica').classList.add('hidden');
-      document.getElementById('q-gabarito').classList.add('hidden');
-      let q = null;
-      const bankList = Q_BANK[activeTopicId] || [];
-      const hasGen = window.VoltGerador && window.VoltGerador.hasGenerator(activeTopicId);
-      if (hasGen && (Math.random() < 0.6 || !bankList.length)) {
-        q = window.VoltGerador.generate(activeTopicId);
-      } else if (bankList.length) {
-        q = bankList[Math.floor(Math.random() * bankList.length)];
-      } else if (hasGen) {
-        q = window.VoltGerador.generate(activeTopicId);
-      }
-      if (!q) {
-        document.getElementById('q-fonte').textContent = 'Sem questão cadastrada';
-        document.getElementById('q-enunciado').textContent = 'Adicione este tópico no questoes.json.';
-        document.getElementById('q-dica').textContent = '';
-        document.getElementById('q-gabarito').textContent = '';
-        return;
-      }
-      document.getElementById('q-fonte').textContent = q.fonte || 'VoltTrilha';
-      document.getElementById('q-enunciado').textContent = q.enunciado;
-      document.getElementById('q-dica').textContent = q.dica ? '💡 ' + q.dica : '';
-      document.getElementById('q-gabarito').textContent = '✅ ' + q.gabarito;
-    }
-
-    function openTopicLink() {
-      const u = document.getElementById('tm-link-input').value.trim();
-      if (u) window.open(u, '_blank');
-    }
-    function saveTopicModal() {
-      if (!activeTopicId) return;
-      const st = state.items[activeTopicId];
-      st.nota = document.getElementById('tm-nota-input').value;
-      st.formula = document.getElementById('tm-formula-input').value;
-      st.link = document.getElementById('tm-link-input').value.trim();
-      save(); closeTopicModal(); toast('Salvo!');
-    }
-
-    function flashReview() {
-      const pool = INITIAL_DATA.filter(i => state.items[i.id].done || isSrsDue(state.items[i.id]));
-      const src = pool.length ? pool : INITIAL_DATA;
-      const picks = [...src].sort(() => Math.random() - 0.5).slice(0, 3);
-      document.getElementById('drawer-title').textContent = '⚡ Revisão Relâmpago (5m)';
-      document.getElementById('drawer-body').innerHTML = picks.map(renderTopicCard).join('');
-      document.getElementById('drawer-overlay').classList.remove('hidden');
-    }
-
-    // Pomodoro
-    function updatePomoUI() {
-      const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
-      const s = String(pomoSec % 60).padStart(2, '0');
-      document.getElementById('pomo-timer').textContent = `${m}:${s}`;
-    }
-    function togglePomo() {
-      if (pomoInt) {
-        clearInterval(pomoInt); pomoInt = null;
-        document.getElementById('pomo-toggle').textContent = 'Iniciar';
-      } else {
-        document.getElementById('pomo-toggle').textContent = 'Pausar';
-        pomoInt = setInterval(() => {
-          pomoSec--;
-          if (pomoSec <= 0) {
-            clearInterval(pomoInt); pomoInt = null; pomoSec = 0;
-            toast('Tempo encerrado!'); vib();
-            document.getElementById('pomo-toggle').textContent = 'Iniciar';
-          }
-          updatePomoUI();
-        }, 1000);
-      }
-    }
-    function resetPomo(min, label) {
-      if (pomoInt) { clearInterval(pomoInt); pomoInt = null; }
-      pomoSec = min * 60;
-      document.getElementById('pomo-mode').textContent = label;
-      document.getElementById('pomo-toggle').textContent = 'Iniciar';
-      updatePomoUI();
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'volttrilha_backup.json';
-      a.click();
-      toast('Backup exportado!');
-    }
-    function importJSON(ev) {
-      const f = ev.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          state = Object.assign(state, parsed);
-          save(); renderAll(); toast('Backup restaurado!');
-        } catch (err) { toast('Arquivo inválido.'); }
-      };
-      r.readAsText(f);
-    }
-    function resetAll() {
-      localStorage.removeItem(STORE_KEY);
-      state = { items: {}, xp: 0, streak: 0, lastDay: null, history: {}, theme: state.theme };
-      load(); renderAll(); toast('Progresso zerado.');
-    }
-
-    function renderAll() {
-      renderStats();
-      renderTrilha();
-      renderLista();
-      if (!document.getElementById('drawer-overlay').classList.contains('hidden')) {
-        const title = document.getElementById('drawer-title').textContent;
-        if (!title.startsWith('⚡')) openDrawer(title);
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      load();
-      renderAll();
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
