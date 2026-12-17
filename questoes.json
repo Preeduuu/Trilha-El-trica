@@ -61,22 +61,22 @@
   ],
   "0.04": [
     {
-      "fonte": "[Fácil] Base / Conceito",
-      "enunciado": "Explique com suas palavras o objetivo principal de 'Vetores, produto escalar, vetorial e geometria analítica' dentro da cadeira 0.1 Pré-Cálculo e Vetores.",
-      "dica": "Base: decomposição em i, j, k",
-      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+      "fonte": "[Fácil] Complexos",
+      "enunciado": "Converta Z = 3 + j4 para a forma polar (r∠θ).",
+      "dica": "r = √(3²+4²), θ = arctan(4/3).",
+      "gabarito": "5 ∠ 53,13°."
     },
     {
-      "fonte": "[Médio] Aplicação / Livro",
-      "enunciado": "Resolva um exemplo típico de 'Vetores, produto escalar, vetorial e geometria analítica' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
-      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
-      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+      "fonte": "[Médio] Complexos",
+      "enunciado": "Calcule o produto (2∠30°) · (4∠60°) e escreva na forma retangular.",
+      "dica": "Multiplique módulos e some ângulos.",
+      "gabarito": "8∠90° = j8."
     },
     {
-      "fonte": "[Difícil] Desafio / Prova",
-      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Vetores, produto escalar, vetorial e geometria analítica' em problemas reais de Engenharia Elétrica?",
-      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
-      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+      "fonte": "[Difícil] Euler",
+      "enunciado": "Usando a identidade de Euler, quanto vale e^(jπ) + 1?",
+      "dica": "e^(jπ) = cos(π) + j·sin(π).",
+      "gabarito": "-1 + 1 = 0."
     }
   ],
   "0.05": [
@@ -117,6 +117,86 @@
       "enunciado": "Uma fonte de 24 V alimenta R1 = 2 kΩ e R2 = 6 kΩ em série. Qual a tensão sobre R2?",
       "dica": "V2 = V·R2/(R1+R2).",
       "gabarito": "24 × (6/8) = 18 V."
+    }
+  ],
+  "0.07": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Grandezas elétricas: carga, corrente e tensão' em 0.2 Base de Eletricidade.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Grandezas elétricas: carga, corrente e tensão' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Grandezas elétricas: carga, corrente e tensão' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "0.08": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Potência, energia e convenção passiva de sinais' em 0.2 Base de Eletricidade.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Potência, energia e convenção passiva de sinais' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Potência, energia e convenção passiva de sinais' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "0.09": [
+    {
+      "fonte": "[Fácil] Lei de Ohm",
+      "enunciado": "Um resistor de 10 Ω é percorrido por 2 A. Qual a tensão V e a potência P?",
+      "dica": "V = R·I e P = R·I².",
+      "gabarito": "V = 20 V | P = 40 W."
+    },
+    {
+      "fonte": "[Médio] Associação",
+      "enunciado": "Dois resistores de 12 Ω em paralelo em série com um de 4 Ω equivalem a quanto?",
+      "dica": "12||12 = 6 Ω.",
+      "gabarito": "6 + 4 = 10 Ω."
+    },
+    {
+      "fonte": "[Difícil] Associação",
+      "enunciado": "Três resistores de 9 Ω em paralelo equivalem a quanto?",
+      "dica": "R/n.",
+      "gabarito": "3 Ω."
+    }
+  ],
+  "0.10": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Divisor de tensão e divisor de corrente' em 0.2 Base de Eletricidade.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Divisor de tensão e divisor de corrente' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Divisor de tensão e divisor de corrente' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
     }
   ],
   "1.01": [
@@ -541,22 +621,22 @@
   ],
   "1.22": [
     {
-      "fonte": "[Fácil] Base / Conceito",
-      "enunciado": "Explique com suas palavras o objetivo principal de 'Circuitos combinacionais (somadores, MUX e decodificadores)' dentro da cadeira 1.4 Programação & Lógica Digital.",
-      "dica": "Revise a definição fundamental.",
-      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+      "fonte": "[Fácil] Ondas",
+      "enunciado": "Qual a relação entre velocidade v, frequência f e comprimento de onda λ?",
+      "dica": "Equação fundamental da onda.",
+      "gabarito": "v = λ · f."
     },
     {
-      "fonte": "[Médio] Aplicação / Livro",
-      "enunciado": "Resolva um exemplo típico de 'Circuitos combinacionais (somadores, MUX e decodificadores)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
-      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
-      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+      "fonte": "[Médio] Ondas Estacionárias",
+      "enunciado": "Em uma corda presa nas duas pontas de comprimento L, qual o comprimento de onda do 1º harmônico (fundamental)?",
+      "dica": "Meio comprimento de onda cabe em L.",
+      "gabarito": "λ₁ = 2L."
     },
     {
-      "fonte": "[Difícil] Desafio / Prova",
-      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Circuitos combinacionais (somadores, MUX e decodificadores)' em problemas reais de Engenharia Elétrica?",
-      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
-      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+      "fonte": "[Difícil] Efeito Doppler",
+      "enunciado": "Por que a frequência percebida aumenta quando a fonte sonora se aproxima do observador?",
+      "dica": "Compressão das frentes de onda.",
+      "gabarito": "O comprimento de onda aparente diminui, elevando a frequência recebida."
     }
   ],
   "1.23": [
@@ -617,6 +697,66 @@
       "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Python com NumPy/SciPy (autovetores e gráficos)' em problemas reais de Engenharia Elétrica?",
       "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
       "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "1.26": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Máquinas de estado (Moore/Mealy) e ULA' em 1.4 Programação & Lógica Digital.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Máquinas de estado (Moore/Mealy) e ULA' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Máquinas de estado (Moore/Mealy) e ULA' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "1.27": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Programação em C (ponteiros, structs e baixo nível)' em 1.4 Programação & Lógica Digital.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Programação em C (ponteiros, structs e baixo nível)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Programação em C (ponteiros, structs e baixo nível)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "1.28": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Python com NumPy/SciPy (autovetores e gráficos)' em 1.4 Programação & Lógica Digital.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Python com NumPy/SciPy (autovetores e gráficos)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Python com NumPy/SciPy (autovetores e gráficos)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
     }
   ],
   "2.01": [
@@ -979,6 +1119,86 @@
       "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
     }
   ],
+  "2.19": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Potência CA (P, Q, S, FP) e correção de fator de potência' em 2.4 Teoria de Circuitos (MIT 6.2000).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Potência CA (P, Q, S, FP) e correção de fator de potência' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Potência CA (P, Q, S, FP) e correção de fator de potência' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "2.20": [
+    {
+      "fonte": "[Fácil] Trifásico",
+      "enunciado": "Em ligação estrela (Y) equilibrada, qual a relação entre V_L e V_F?",
+      "dica": "Fator √3.",
+      "gabarito": "V_L = √3 · V_F (e I_L = I_F)."
+    },
+    {
+      "fonte": "[Médio] Trifásico",
+      "enunciado": "Em ligação triângulo (Δ) equilibrada com V_L = 380 V, qual V_F?",
+      "dica": "Em Δ, V_F = V_L.",
+      "gabarito": "380 V (e I_L = √3 · I_F)."
+    },
+    {
+      "fonte": "[Difícil] Potência 3φ",
+      "enunciado": "Carga trifásica equilibrada com V_L = 380 V, I_L = 10 A e FP = 0,8. Qual P?",
+      "dica": "P = √3 · V_L · I_L · cos(φ).",
+      "gabarito": "≈ 5,27 kW."
+    }
+  ],
+  "2.21": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Newton-Raphson, RK4 e integração numérica (Trapézios/Simpson)' em 2.5 Métodos Numéricos & RISC-V.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Newton-Raphson, RK4 e integração numérica (Trapézios/Simpson)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Newton-Raphson, RK4 e integração numérica (Trapézios/Simpson)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "2.22": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Pipeline RISC-V, Verilog básico e hierarquia de memória/cache' em 2.5 Métodos Numéricos & RISC-V.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Pipeline RISC-V, Verilog básico e hierarquia de memória/cache' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Pipeline RISC-V, Verilog básico e hierarquia de memória/cache' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
   "3.01": [
     {
       "fonte": "[Fácil] Complexa (Básico)",
@@ -1259,6 +1479,46 @@
       "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
     }
   ],
+  "3.15": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Probabilidade, variáveis aleatórias e ruído térmico' em 3.5 Probabilidade, Termo & Química.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Probabilidade, variáveis aleatórias e ruído térmico' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Probabilidade, variáveis aleatórias e ruído térmico' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "3.16": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Termodinâmica básica e eletroquímica (baterias/corrosão)' em 3.5 Probabilidade, Termo & Química.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Termodinâmica básica e eletroquímica (baterias/corrosão)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Termodinâmica básica e eletroquímica (baterias/corrosão)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
   "4.01": [
     {
       "fonte": "[Fácil] Op-Amp (Básico)",
@@ -1499,6 +1759,146 @@
       "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
     }
   ],
+  "4.13": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Retificadores não controlados e controlados (tiristores)' em 4.4 Eletrônica de Potência.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Retificadores não controlados e controlados (tiristores)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Retificadores não controlados e controlados (tiristores)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.14": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Conversores CC-CC: Buck e Boost' em 4.4 Eletrônica de Potência.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Conversores CC-CC: Buck e Boost' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Conversores CC-CC: Buck e Boost' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.15": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Inversores CC-CA e modulação PWM' em 4.4 Eletrônica de Potência.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Inversores CC-CA e modulação PWM' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Inversores CC-CA e modulação PWM' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.16": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Fluxo de potência (sistema pu e barramento)' em 4.5 Sistemas Elétricos de Potência (SEP).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Fluxo de potência (sistema pu e barramento)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Fluxo de potência (sistema pu e barramento)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.17": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Cálculo de curto-circuito e componentes simétricas' em 4.5 Sistemas Elétricos de Potência (SEP).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Cálculo de curto-circuito e componentes simétricas' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Cálculo de curto-circuito e componentes simétricas' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.18": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Proteção básica de sistemas elétricos (relés e disjuntores)' em 4.5 Sistemas Elétricos de Potência (SEP).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Proteção básica de sistemas elétricos (relés e disjuntores)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Proteção básica de sistemas elétricos (relés e disjuntores)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.19": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Modulação AM/FM, largura de banda e relação sinal-ruído (SNR)' em 4.6 Princípios de Comunicações.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Modulação AM/FM, largura de banda e relação sinal-ruído (SNR)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Modulação AM/FM, largura de banda e relação sinal-ruído (SNR)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
   "5.01": [
     {
       "fonte": "[Fácil] Especialização (Básico)",
@@ -1597,6 +1997,46 @@
       "enunciado": "Qual a diferença entre Tarifa Verde e Tarifa Azul no Grupo A?",
       "dica": "Demanda de ponta.",
       "gabarito": "Verde: demanda única + energia diferenciada na ponta/fora ponta. Azul: duas demandas (ponta e fora ponta) + energia."
+    }
+  ],
+  "6.05": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Payback descontado e Custo Total de Propriedade (TCO)' em 6.2 Engenharia Econômica.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Payback descontado e Custo Total de Propriedade (TCO)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Payback descontado e Custo Total de Propriedade (TCO)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
+    }
+  ],
+  "6.06": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique o objetivo principal de 'Tarifação de energia no Brasil (Grupo A: Verde/Azul e Grupo B)' em 6.2 Engenharia Econômica.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Tarifação de energia no Brasil (Grupo A: Verde/Azul e Grupo B)' usando a lista/livro vinculado na aba Link.",
+      "dica": "Escreva os dados, a equação que rege o problema e confira as unidades.",
+      "gabarito": "Compare com o gabarito oficial e registre dúvidas no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal hipótese ou pegadinha ao aplicar 'Tarifação de energia no Brasil (Grupo A: Verde/Azul e Grupo B)' em um problema real de Engenharia Elétrica?",
+      "dica": "Verifique linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as condições de validade evita erros graves em prova e em projetos."
     }
   ]
 }
