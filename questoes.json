@@ -1,4 +1,124 @@
 {
+  "0.01": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Funções (afim, quadrática, exponencial e logarítmica)' dentro da cadeira 0.1 Pré-Cálculo e Vetores.",
+      "dica": "Base: gráficos, domínio e imagem",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Funções (afim, quadrática, exponencial e logarítmica)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Funções (afim, quadrática, exponencial e logarítmica)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "0.02": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Trigonometria no círculo e identidades principais' dentro da cadeira 0.1 Pré-Cálculo e Vetores.",
+      "dica": "Base: radianos, sin/cos/tan e lei dos cossenos",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Trigonometria no círculo e identidades principais' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Trigonometria no círculo e identidades principais' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "0.03": [
+    {
+      "fonte": "[Fácil] Complexos",
+      "enunciado": "Converta Z = 3 + j4 para a forma polar (r∠θ).",
+      "dica": "r = √(3²+4²), θ = arctan(4/3).",
+      "gabarito": "5 ∠ 53,13°."
+    },
+    {
+      "fonte": "[Médio] Complexos",
+      "enunciado": "Calcule o produto (2∠30°) · (4∠60°) e escreva na forma retangular.",
+      "dica": "Multiplique módulos e some ângulos.",
+      "gabarito": "8∠90° = j8."
+    },
+    {
+      "fonte": "[Difícil] Euler",
+      "enunciado": "Usando a identidade de Euler, quanto vale e^(jπ) + 1?",
+      "dica": "e^(jπ) = cos(π) + j·sin(π).",
+      "gabarito": "-1 + 1 = 0."
+    }
+  ],
+  "0.04": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Vetores, produto escalar, vetorial e geometria analítica' dentro da cadeira 0.1 Pré-Cálculo e Vetores.",
+      "dica": "Base: decomposição em i, j, k",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Vetores, produto escalar, vetorial e geometria analítica' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Vetores, produto escalar, vetorial e geometria analítica' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "0.05": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Grandezas elétricas (carga, corrente, tensão, potência e energia)' dentro da cadeira 0.2 Base de Eletricidade.",
+      "dica": "Base: convenção passiva de sinais",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Grandezas elétricas (carga, corrente, tensão, potência e energia)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Grandezas elétricas (carga, corrente, tensão, potência e energia)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "0.06": [
+    {
+      "fonte": "[Fácil] Lei de Ohm",
+      "enunciado": "Um resistor de 10 Ω é percorrido por 2 A. Qual a tensão V e a potência P?",
+      "dica": "V = R·I e P = R·I².",
+      "gabarito": "V = 20 V | P = 40 W."
+    },
+    {
+      "fonte": "[Médio] Associação",
+      "enunciado": "Dois resistores de 12 Ω em paralelo em série com um de 4 Ω equivalem a quanto?",
+      "dica": "12||12 = 6 Ω.",
+      "gabarito": "6 + 4 = 10 Ω."
+    },
+    {
+      "fonte": "[Difícil] Divisor",
+      "enunciado": "Uma fonte de 24 V alimenta R1 = 2 kΩ e R2 = 6 kΩ em série. Qual a tensão sobre R2?",
+      "dica": "V2 = V·R2/(R1+R2).",
+      "gabarito": "24 × (6/8) = 18 V."
+    }
+  ],
   "1.01": [
     {
       "fonte": "[Fácil] Cálculo I (Básico)",
@@ -379,6 +499,126 @@
       "gabarito": "vals, vecs = np.linalg.eig(A)."
     }
   ],
+  "1.20": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Sistemas de numeração (binário, hex e complemento de 2)' dentro da cadeira 1.4 Programação & Lógica Digital.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Sistemas de numeração (binário, hex e complemento de 2)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Sistemas de numeração (binário, hex e complemento de 2)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "1.21": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Álgebra booleana e Mapa de Karnaugh' dentro da cadeira 1.4 Programação & Lógica Digital.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Álgebra booleana e Mapa de Karnaugh' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Álgebra booleana e Mapa de Karnaugh' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "1.22": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Circuitos combinacionais (somadores, MUX e decodificadores)' dentro da cadeira 1.4 Programação & Lógica Digital.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Circuitos combinacionais (somadores, MUX e decodificadores)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Circuitos combinacionais (somadores, MUX e decodificadores)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "1.23": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Máquinas de estado e ULA 8/16 bits' dentro da cadeira 1.4 Programação & Lógica Digital.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Máquinas de estado e ULA 8/16 bits' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Máquinas de estado e ULA 8/16 bits' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "1.24": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Programação em C (ponteiros, structs e baixo nível)' dentro da cadeira 1.4 Programação & Lógica Digital.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Programação em C (ponteiros, structs e baixo nível)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Programação em C (ponteiros, structs e baixo nível)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "1.25": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Python com NumPy/SciPy (autovetores e gráficos)' dentro da cadeira 1.4 Programação & Lógica Digital.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Python com NumPy/SciPy (autovetores e gráficos)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Python com NumPy/SciPy (autovetores e gráficos)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
   "2.01": [
     {
       "fonte": "[Fácil] Cálculo III (Básico)",
@@ -619,6 +859,126 @@
       "gabarito": "Forwarding (bypass) da saída da ULA direto para a entrada da próxima instrução."
     }
   ],
+  "2.13": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Circuitos de 1ª ordem (transientes RC e RL)' dentro da cadeira 2.4 Teoria de Circuitos (MIT 6.2000).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Circuitos de 1ª ordem (transientes RC e RL)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Circuitos de 1ª ordem (transientes RC e RL)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "2.14": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Circuitos de 2ª ordem (RLC série e paralelo)' dentro da cadeira 2.4 Teoria de Circuitos (MIT 6.2000).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Circuitos de 2ª ordem (RLC série e paralelo)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Circuitos de 2ª ordem (RLC série e paralelo)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "2.15": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Fasores, impedância e potência CA (P, Q, S, FP)' dentro da cadeira 2.4 Teoria de Circuitos (MIT 6.2000).",
+      "dica": "Base: números complexos",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Fasores, impedância e potência CA (P, Q, S, FP)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Fasores, impedância e potência CA (P, Q, S, FP)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "2.16": [
+    {
+      "fonte": "[Fácil] Trifásico",
+      "enunciado": "Em uma ligação estrela (Y) equilibrada, qual a relação entre tensão de linha (V_L) e tensão de fase (V_F)?",
+      "dica": "Fator √3.",
+      "gabarito": "V_L = √3 · V_F (e I_L = I_F)."
+    },
+    {
+      "fonte": "[Médio] Trifásico",
+      "enunciado": "Em uma ligação triângulo (Δ) equilibrada com V_L = 380 V, qual a tensão de fase V_F?",
+      "dica": "Em Δ, V_F = V_L.",
+      "gabarito": "380 V (e I_L = √3 · I_F)."
+    },
+    {
+      "fonte": "[Difícil] Potência 3φ",
+      "enunciado": "Uma carga trifásica equilibrada tem V_L = 380 V, I_L = 10 A e FP = 0,8. Qual a potência ativa total P?",
+      "dica": "P = √3 · V_L · I_L · cos(φ).",
+      "gabarito": "≈ 1,732 × 380 × 10 × 0,8 ≈ 5,27 kW."
+    }
+  ],
+  "2.17": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Newton-Raphson, RK4 e integração numérica (Trapézios/Simpson)' dentro da cadeira 2.5 Métodos Numéricos & RISC-V.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Newton-Raphson, RK4 e integração numérica (Trapézios/Simpson)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Newton-Raphson, RK4 e integração numérica (Trapézios/Simpson)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "2.18": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Pipeline RISC-V, Verilog básico e hierarquia de memória/cache' dentro da cadeira 2.5 Métodos Numéricos & RISC-V.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Pipeline RISC-V, Verilog básico e hierarquia de memória/cache' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Pipeline RISC-V, Verilog básico e hierarquia de memória/cache' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
   "3.01": [
     {
       "fonte": "[Fácil] Complexa (Básico)",
@@ -739,6 +1099,166 @@
       "gabarito": "Em bps, cresce linearmente com B e logaritmicamente com SNR."
     }
   ],
+  "3.07": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Tecnologia de materiais elétricos (condutores, dielétricos e magnéticos)' dentro da cadeira 3.3 Materiais & Semicondutores.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Tecnologia de materiais elétricos (condutores, dielétricos e magnéticos)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Tecnologia de materiais elétricos (condutores, dielétricos e magnéticos)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "3.08": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Bandas de energia, dopagem (n/p) e junção PN' dentro da cadeira 3.3 Materiais & Semicondutores.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Bandas de energia, dopagem (n/p) e junção PN' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Bandas de energia, dopagem (n/p) e junção PN' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "3.09": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Diodos na prática (retificadores, ceifadores e Zener)' dentro da cadeira 3.3 Materiais & Semicondutores.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Diodos na prática (retificadores, ceifadores e Zener)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Diodos na prática (retificadores, ceifadores e Zener)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "3.10": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Física do MOSFET e regiões de operação' dentro da cadeira 3.3 Materiais & Semicondutores.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Física do MOSFET e regiões de operação' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Física do MOSFET e regiões de operação' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "3.11": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Equações de Maxwell e ondas planas uniformes' dentro da cadeira 3.4 Eletromagnetismo & Ondas (MIT 6.2300).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Equações de Maxwell e ondas planas uniformes' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Equações de Maxwell e ondas planas uniformes' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "3.12": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Linhas de transmissão, VSWR e Carta de Smith' dentro da cadeira 3.4 Eletromagnetismo & Ondas (MIT 6.2300).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Linhas de transmissão, VSWR e Carta de Smith' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Linhas de transmissão, VSWR e Carta de Smith' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "3.13": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Probabilidade, variáveis aleatórias e ruído térmico' dentro da cadeira 3.5 Probabilidade, Termo & Química.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Probabilidade, variáveis aleatórias e ruído térmico' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Probabilidade, variáveis aleatórias e ruído térmico' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "3.14": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Termodinâmica básica e eletroquímica (baterias/corrosão)' dentro da cadeira 3.5 Probabilidade, Termo & Química.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Termodinâmica básica e eletroquímica (baterias/corrosão)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Termodinâmica básica e eletroquímica (baterias/corrosão)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
   "4.01": [
     {
       "fonte": "[Fácil] Op-Amp (Básico)",
@@ -817,6 +1337,166 @@
       "enunciado": "O que é escorregamento (s) em um motor de indução trifásico?",
       "dica": "Velocidade síncrona vs rotor.",
       "gabarito": "s = (n_s - n_r) / n_s."
+    }
+  ],
+  "4.05": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Modelagem (função de transferência) e erro em regime permanente' dentro da cadeira 4.2 Controle Realimentado (EE 263).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Modelagem (função de transferência) e erro em regime permanente' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Modelagem (função de transferência) e erro em regime permanente' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.06": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Estabilidade de Routh-Hurwitz e Lugar das Raízes (Root Locus)' dentro da cadeira 4.2 Controle Realimentado (EE 263).",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Estabilidade de Routh-Hurwitz e Lugar das Raízes (Root Locus)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Estabilidade de Routh-Hurwitz e Lugar das Raízes (Root Locus)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.07": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Diagrama de Bode, Nyquist e sintonia PID' dentro da cadeira 4.2 Controle Realimentado (EE 263).",
+      "dica": "Base: decibéis (log10)",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Diagrama de Bode, Nyquist e sintonia PID' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Diagrama de Bode, Nyquist e sintonia PID' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.08": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Transformadores (circuito equivalente e ensaios)' dentro da cadeira 4.3 Máquinas, Potência e SEP.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Transformadores (circuito equivalente e ensaios)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Transformadores (circuito equivalente e ensaios)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.09": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Máquinas elétricas (CC, indução trifásico e síncrona)' dentro da cadeira 4.3 Máquinas, Potência e SEP.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Máquinas elétricas (CC, indução trifásico e síncrona)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Máquinas elétricas (CC, indução trifásico e síncrona)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.10": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Eletrônica de potência (retificadores, Buck, Boost e inversores)' dentro da cadeira 4.3 Máquinas, Potência e SEP.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Eletrônica de potência (retificadores, Buck, Boost e inversores)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Eletrônica de potência (retificadores, Buck, Boost e inversores)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.11": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'SEP: fluxo de potência, curto-circuito e proteção básica' dentro da cadeira 4.3 Máquinas, Potência e SEP.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'SEP: fluxo de potência, curto-circuito e proteção básica' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'SEP: fluxo de potência, curto-circuito e proteção básica' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
+    }
+  ],
+  "4.12": [
+    {
+      "fonte": "[Fácil] Base / Conceito",
+      "enunciado": "Explique com suas palavras o objetivo principal de 'Modulação AM/FM, largura de banda e relação sinal-ruído (SNR)' dentro da cadeira 4.4 Princípios de Comunicações.",
+      "dica": "Revise a definição fundamental.",
+      "gabarito": "Identifique a fórmula principal, as unidades no SI e onde esse conceito aparece na prática."
+    },
+    {
+      "fonte": "[Médio] Aplicação / Livro",
+      "enunciado": "Resolva um exemplo típico de 'Modulação AM/FM, largura de banda e relação sinal-ruído (SNR)' seguindo o livro-texto ou lista do MIT OCW vinculado na aba Link.",
+      "dica": "Escreva os dados de entrada, a equação que rege o problema e confira a coerência dimensional.",
+      "gabarito": "Compare o resultado final com o gabarito da lista oficial e registre eventuais erros no Caderno de Erros."
+    },
+    {
+      "fonte": "[Difícil] Desafio / Prova",
+      "enunciado": "Qual é a principal pegadinha ou condição de validade ao aplicar 'Modulação AM/FM, largura de banda e relação sinal-ruído (SNR)' em problemas reais de Engenharia Elétrica?",
+      "dica": "Verifique hipóteses como linearidade, regime permanente, frequência ou limites de norma.",
+      "gabarito": "Anotar as hipóteses simplificadoras evita erros graves em prova e em projetos."
     }
   ],
   "5.01": [

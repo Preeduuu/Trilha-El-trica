@@ -380,7 +380,7 @@
   }
 
   function switchTab(tab) {
-    const titles = { hoje: 'Painel de Hoje', trilha: 'Trilha de Módulos', lista: 'Lista de Tópicos (46)' };
+    const titles = { hoje: 'Painel de Hoje', trilha: 'Trilha de Módulos', lista: 'Lista de Tópicos (78)' };
     document.getElementById('page-title').textContent = titles[tab] || 'VoltTrilha';
     ['hoje', 'trilha', 'lista'].forEach(t => {
       document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);

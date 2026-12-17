@@ -1,4 +1,4 @@
-const CACHE_NAME = 'volttrilha-v7';
+const CACHE_NAME = 'volttrilha-v8';
 const ASSETS = [
   './',
   './index.html',
