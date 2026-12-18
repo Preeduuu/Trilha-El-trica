@@ -13,6 +13,8 @@
   let pomoSec = 25 * 60;
   let pomoInt = null;
   let Q_BANK = {};
+  let suggestedIdx = 0;
+  let currentSuggestedId = null;
 
   function load() {
     try {
@@ -397,7 +399,62 @@
     save();
   }
 
+
+  function getUnlockedSuggestions() {
+    const unlocked = DATA.filter(it => {
+      const st = state.items[it.id];
+      if (!st) return false;
+      const reqs = it.reqIds || [];
+      const reqsOk = reqs.every(rid => state.items[rid] && state.items[rid].done);
+      return (!st.done || isSrsDue(st)) && reqsOk;
+    });
+    unlocked.sort((a, b) => {
+      const sa = isSrsDue(state.items[a.id]) ? 0 : 1;
+      const sb = isSrsDue(state.items[b.id]) ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      const pa = a.prio ? 0 : 1;
+      const pb = b.prio ? 0 : 1;
+      return pa - pb;
+    });
+    return unlocked;
+  }
+
+  function renderNextSuggestion() {
+    const titleEl = document.getElementById('next-topic-title');
+    const metaEl = document.getElementById('next-topic-meta');
+    const badgeEl = document.getElementById('next-topic-badge');
+    if (!titleEl || !metaEl || !badgeEl) return;
+
+    const list = getUnlockedSuggestions();
+    if (!list.length) {
+      currentSuggestedId = null;
+      titleEl.textContent = 'Tudo concluído por aqui!';
+      metaEl.textContent = 'Você completou todos os tópicos destravados.';
+      badgeEl.textContent = 'OK';
+      badgeEl.className = 'badge';
+      return;
+    }
+    const idx = suggestedIdx % list.length;
+    const it = list[idx];
+    const st = state.items[it.id];
+    currentSuggestedId = it.id;
+
+    titleEl.textContent = it.topico;
+    metaEl.textContent = it.cadeira + ' • Questões: ' + st.feitas + '/' + it.meta + (list.length > 1 ? ' • ' + (idx + 1) + ' de ' + list.length + ' destravados' : '');
+    if (isSrsDue(st)) {
+      badgeEl.textContent = 'Revisão SRS';
+      badgeEl.className = 'badge';
+    } else if (it.prio) {
+      badgeEl.textContent = 'Prioridade';
+      badgeEl.className = 'badge prio';
+    } else {
+      badgeEl.textContent = 'Destravado';
+      badgeEl.className = 'badge';
+    }
+  }
+
   function renderAll() {
+    renderNextSuggestion();
     renderStats();
     renderTrilha();
     renderLista();
@@ -417,6 +474,30 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
+
+
+    const bNextOpen = document.getElementById('btn-next-open');
+    if (bNextOpen) bNextOpen.addEventListener('click', () => {
+      if (currentSuggestedId) openTopicModal(currentSuggestedId);
+    });
+    const bNextSkip = document.getElementById('btn-next-skip');
+    if (bNextSkip) bNextSkip.addEventListener('click', () => {
+      suggestedIdx++;
+      renderNextSuggestion();
+    });
+    const bNextKnow = document.getElementById('btn-next-know');
+    if (bNextKnow) bNextKnow.addEventListener('click', () => {
+      if (!currentSuggestedId) return;
+      const st = state.items[currentSuggestedId];
+      st.done = true;
+      st.lastDone = todayStr();
+      state.xp += 15;
+      recordActivity(1);
+      save();
+      toast('Marcado como dominado! Novos tópicos destravados.');
+      suggestedIdx = 0;
+      renderAll();
+    });
 
     document.getElementById('btn-theme').addEventListener('click', toggleTheme);
     const sideTheme = document.getElementById('btn-theme-side');

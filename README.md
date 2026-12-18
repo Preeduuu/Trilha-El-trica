@@ -1,6 +1,3 @@
-# VoltTrilha (v9 Desmembrado — 102 Tópicos)
+# VoltTrilha (v10 — Sugestão Inteligente de Próximo Tópico)
 
-Grade totalmente desmembrada sem tópicos compactados (incluindo Fase 0, Ondas e Oscilações, Máquinas, Eletrônica de Potência, SEP, Comunicações e Economia separados em cards próprios).
-- 102 tópicos atômicos
-- 306 questões no `questoes.json`
-- 15 geradores procedurais no `gerador.js`
+Inclui o card **O que estudar agora (destravado)** na aba Hoje com mapa de pré-requisitos (`reqIds`) para os 102 tópicos.
